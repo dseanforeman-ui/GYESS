@@ -103,6 +103,8 @@ input::placeholder{color:var(--text2)}
 .lb-tier{display:inline-block;margin-left:8px;font-size:9px;letter-spacing:1.5px;color:var(--gold2);background:rgba(0,240,255,0.1);border:1px solid rgba(0,240,255,0.4);padding:2px 6px;border-radius:4px;font-family:'Audiowide',sans-serif;vertical-align:middle}
 
 /* ===== Map overlay ===== */
+.map-open-btn{margin:0 0 0 8px;padding:5px 12px;font-size:10px;letter-spacing:2px;background:linear-gradient(135deg,rgba(0,240,255,0.18),rgba(255,0,110,0.18));border:1px solid var(--gold2);color:var(--gold2);border-radius:6px;text-shadow:0 0 8px rgba(0,240,255,0.5);box-shadow:0 0 10px rgba(0,240,255,0.18);cursor:pointer;transition:transform 0.15s, box-shadow 0.2s;font-family:'Audiowide',sans-serif}
+.map-open-btn:hover:not(:disabled){transform:translateY(-1px) scale(1.02);box-shadow:0 0 16px rgba(0,240,255,0.45);background:linear-gradient(135deg,rgba(0,240,255,0.28),rgba(255,0,110,0.28));background-position:0 0}
 .map-overlay{position:fixed;inset:0;background:rgba(10,4,19,0.92);backdrop-filter:blur(12px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;animation:mapFade 0.25s ease-out}
 @keyframes mapFade{from{opacity:0;transform:scale(0.96)} to{opacity:1;transform:scale(1)}}
 .map-overlay-inner{background:linear-gradient(160deg, var(--card), var(--bg2));border:1px solid var(--border);border-radius:14px;width:100%;max-width:980px;max-height:96vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 60px rgba(255,0,110,0.35)}
@@ -297,6 +299,7 @@ input::placeholder{color:var(--text2)}
 <div id="root"></div>
 <div class="container"><div id="app"><div class="spinner"></div></div></div>
 <nav id="bottomNav" class="bottom-nav" style="display:none"></nav>
+<div id="mapHost"></div>
 
 <script type="module">
 // Suppress CRA dev-overlay for handled API rejections so the in-app toast stays visible.
@@ -939,6 +942,7 @@ function renderLevelStrip() {
         <div class="level-num">LV ${cur.level}</div>
         <div class="level-tier">${cur.name.toUpperCase()}</div>
         <div class="level-meta">${next ? '$' + fmtCash(toNext) + ' to ' + next.name : 'MAX TIER'}</div>
+        <button class="map-open-btn" onclick="window.openMapOverlay()" data-testid="open-map-button" title="Open World Map">🗺️ MAP</button>
       </div>
       <div class="level-bar"><div class="level-bar-fill" style="width:${pct}%"></div></div>
     </div>`;
@@ -2689,7 +2693,379 @@ function startBuildTick() {
   }, 1000);
 }
 
-// ===== SW REGISTRATION =====
+// ===== INTERACTIVE WORLD MAP + FAST TRAVEL =====
+// (POI markers, legend, smooth camera pan, lock states, "you are here" pin,
+//  combat-confirm hook, FastTravel either switches game screen or teleports
+//  the player on the iso world canvas to a building's world_coordinates.)
+
+// Combat-state placeholder: this game has no combat yet, so always false.
+// FastTravel still calls this so the UX is wired the moment combat lands.
+window.inCombat = window.inCombat || (() => false);
+
+// Static POIs always exist on the map. world_coordinates are in the same
+// 0..WORLD_SIZE iso grid the rest of the game uses (WORLD_SIZE=72).
+const WORLD_POI_STATIC = [
+  // ----- Districts (game screens) -----
+  { id: 'plaza',     name: 'Central Plaza',  category: 'Districts', icon: '🏙️', gx: 36, gy: 36, screen: 'world' },
+  { id: 'gym_dist',  name: 'Gym Hall',       category: 'Districts', icon: '💪',  gx: 36, gy: 12, screen: 'gym'  },
+  { id: 'shop_dist', name: 'Neon Bazaar',    category: 'Districts', icon: '🛍️', gx: 60, gy: 36, screen: 'shop' },
+  { id: 'port_dist', name: 'Crew HQ',        category: 'Districts', icon: '📁',  gx: 12, gy: 36, screen: 'portfolio' },
+  { id: 'board_dist',name: 'Hall of Fame',   category: 'Districts', icon: '🏆',  gx: 36, gy: 60, screen: 'board' },
+
+  // ----- Locked future scenes (level-gated) -----
+  { id: 'penthouse', name: 'Sky Penthouse',  category: 'Locked',    icon: '🏙️', gx: 18, gy: 18, unlockLevel: 3 },
+  { id: 'casino',    name: 'Royal Casino',   category: 'Locked',    icon: '🎰',  gx: 54, gy: 18, unlockLevel: 5 },
+  { id: 'yacht',     name: 'Yacht Club',     category: 'Locked',    icon: '⛵',  gx: 54, gy: 54, unlockLevel: 7 }
+];
+
+function getWorldPois() {
+  const list = WORLD_POI_STATIC.map(p => ({ ...p }));
+  // Add player's owned businesses as POIs ("My Properties" category)
+  const businesses = (userData && userData.businesses) || [];
+  for (const b of businesses) {
+    const def = BUILDING_DEFS[b.id];
+    if (!def) continue;
+    const plot = plotForSlot(b.slot, b.id);
+    list.push({
+      id: `biz_${b.id}_${b.slot}`,
+      name: def.sign + (b.id === 'gym' ? ' Gym' : b.id === 'juice' ? ' Bar' : b.id === 'hotel' ? ' Hotel' : ' Mart'),
+      category: 'My Properties',
+      icon: b.id === 'gym' ? '🏋️' : b.id === 'juice' ? '🥤' : b.id === 'hotel' ? '🏨' : '🛒',
+      gx: plot.gx + def.w / 2,
+      gy: plot.gy + def.h / 2,
+      teleport: true
+    });
+  }
+  // Resolve lock state from current player level
+  const playerLevel = getLevel(userData?.lifetimeCash || 0).level;
+  for (const p of list) {
+    p.locked = !!(p.unlockLevel && playerLevel < p.unlockLevel);
+  }
+  return list;
+}
+
+// ----- Map overlay state -----
+let _mapState = {
+  open: false,
+  pois: [],
+  selected: null,
+  legendCollapsed: {},     // categoryName -> bool
+  cam: { x: 0, y: 0, zoom: 1, tx: 0, ty: 0, tzoom: 1 }, // tx/ty/tzoom = animation targets
+  rafId: null,
+  ctx: null,
+  canvas: null,
+  pinHits: []              // {id, sx, sy, r} computed each draw for hit-testing
+};
+
+window.openMapOverlay = function() {
+  if (_mapState.open) return;
+  _mapState.open = true;
+  _mapState.pois = getWorldPois();
+  _mapState.selected = null;
+  // Center camera on player by default
+  _mapState.cam.x = (playerPos?.x ?? WORLD_SIZE / 2);
+  _mapState.cam.y = (playerPos?.y ?? WORLD_SIZE / 2);
+  _mapState.cam.tx = _mapState.cam.x;
+  _mapState.cam.ty = _mapState.cam.y;
+  _mapState.cam.zoom = 1;
+  _mapState.cam.tzoom = 1;
+  renderMapOverlay();
+  setTimeout(() => initMapCanvas(), 0);
+  document.addEventListener('keydown', mapKeyHandler);
+};
+
+window.closeMapOverlay = function() {
+  _mapState.open = false;
+  if (_mapState.rafId) cancelAnimationFrame(_mapState.rafId);
+  _mapState.rafId = null;
+  const host = document.getElementById('mapHost');
+  if (host) host.innerHTML = '';
+  document.removeEventListener('keydown', mapKeyHandler);
+};
+
+function mapKeyHandler(e) {
+  if (e.key === 'Escape') { e.preventDefault(); window.closeMapOverlay(); }
+}
+
+function renderMapOverlay() {
+  const host = document.getElementById('mapHost');
+  if (!host) return;
+  const cats = {};
+  for (const p of _mapState.pois) {
+    (cats[p.category] = cats[p.category] || []).push(p);
+  }
+  const legendHtml = Object.keys(cats).map(catName => {
+    const collapsed = _mapState.legendCollapsed[catName] ? 'collapsed' : '';
+    const items = cats[catName].map(p => {
+      const sel = (_mapState.selected === p.id) ? 'selected' : '';
+      const lock = p.locked ? 'locked' : '';
+      const lockBadge = p.locked ? `<span class="legend-lock">LV ${p.unlockLevel}</span>` : '';
+      return `
+        <div class="map-legend-item ${sel} ${lock}" onclick="window.selectMapPoi('${p.id}')" data-testid="map-legend-${p.id}">
+          <span class="legend-icon">${p.icon}</span>
+          <span class="legend-name">${escapeHtml(p.name)}</span>
+          ${lockBadge}
+        </div>`;
+    }).join('');
+    return `
+      <div class="map-legend-cat ${collapsed}" data-cat="${escapeHtml(catName)}">
+        <div class="map-legend-cat-name" onclick="window.toggleMapCat('${escapeHtml(catName)}')" data-testid="map-cat-${escapeHtml(catName).replace(/\s+/g,'-')}">${escapeHtml(catName)}</div>
+        <div class="map-legend-list">${items}</div>
+      </div>`;
+  }).join('');
+
+  host.innerHTML = `
+    <div class="map-overlay" data-testid="map-overlay" onclick="if(event.target===this)window.closeMapOverlay()">
+      <div class="map-overlay-inner">
+        <div class="map-header">
+          <h2>🗺️ WORLD MAP</h2>
+          <button class="map-close" onclick="window.closeMapOverlay()" data-testid="map-close-button">✕</button>
+        </div>
+        <div class="map-body">
+          <div class="map-canvas-wrap">
+            <canvas id="mapCanvas" width="720" height="560" data-testid="map-canvas"></canvas>
+            <div id="mapInfoCard" class="map-info-card hidden"></div>
+          </div>
+          <div class="map-legend">
+            <div class="map-legend-title">LEGEND</div>
+            ${legendHtml}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+window.toggleMapCat = function(name) {
+  _mapState.legendCollapsed[name] = !_mapState.legendCollapsed[name];
+  renderMapOverlay();
+  initMapCanvas();
+};
+
+function initMapCanvas() {
+  const c = document.getElementById('mapCanvas');
+  if (!c) return;
+  _mapState.canvas = c;
+  _mapState.ctx = c.getContext('2d');
+  c.onclick = (e) => {
+    const rect = c.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (c.width / rect.width);
+    const y = (e.clientY - rect.top) * (c.height / rect.height);
+    let best = null, bestD = 22;
+    for (const h of _mapState.pinHits) {
+      const d = Math.hypot(h.sx - x, h.sy - y);
+      if (d < bestD) { bestD = d; best = h.id; }
+    }
+    if (best) window.selectMapPoi(best);
+    else { _mapState.selected = null; renderMapInfoCard(); renderMapOverlay(); /* refresh legend selection */ }
+  };
+  if (!_mapState.rafId) loopMap();
+}
+
+function loopMap() {
+  if (!_mapState.open) return;
+  // Animate camera toward target (pan + zoom)
+  const c = _mapState.cam;
+  const lerp = 0.18;
+  c.x += (c.tx - c.x) * lerp;
+  c.y += (c.ty - c.y) * lerp;
+  c.zoom += (c.tzoom - c.zoom) * lerp;
+  drawMap();
+  _mapState.rafId = requestAnimationFrame(loopMap);
+}
+
+// Convert world grid coords -> map canvas pixels (top-down, with cam pan/zoom)
+function mapWorldToScreen(gx, gy) {
+  const c = _mapState.canvas;
+  if (!c) return { x: 0, y: 0 };
+  const cam = _mapState.cam;
+  const baseScale = Math.min(c.width, c.height) / WORLD_SIZE;
+  const scale = baseScale * cam.zoom;
+  const cx = c.width / 2 + (gx - cam.x) * scale;
+  const cy = c.height / 2 + (gy - cam.y) * scale;
+  return { x: cx, y: cy, scale };
+}
+
+function drawMap() {
+  const c = _mapState.canvas, ctx = _mapState.ctx;
+  if (!c || !ctx) return;
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  // Background gradient
+  const bg = ctx.createRadialGradient(c.width/2, c.height/2, 30, c.width/2, c.height/2, c.width*0.7);
+  bg.addColorStop(0, '#1a0b2e');
+  bg.addColorStop(0.6, '#0d0420');
+  bg.addColorStop(1, '#06010f');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  // World boundary box
+  const tl = mapWorldToScreen(0, 0);
+  const br = mapWorldToScreen(WORLD_SIZE, WORLD_SIZE);
+  ctx.strokeStyle = 'rgba(0,240,255,0.35)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
+
+  // Grid lines (avenues)
+  ctx.strokeStyle = 'rgba(255,0,110,0.10)';
+  ctx.lineWidth = 0.5;
+  for (let g = 0; g <= WORLD_SIZE; g += 8) {
+    const a = mapWorldToScreen(g, 0), b = mapWorldToScreen(g, WORLD_SIZE);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    const e = mapWorldToScreen(0, g), f = mapWorldToScreen(WORLD_SIZE, g);
+    ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(f.x, f.y); ctx.stroke();
+  }
+
+  // Owned business footprints (subtle filled rectangles)
+  for (const b of (userData?.businesses || [])) {
+    const def = BUILDING_DEFS[b.id]; if (!def) continue;
+    const p = plotForSlot(b.slot, b.id);
+    const a = mapWorldToScreen(p.gx, p.gy);
+    const z = mapWorldToScreen(p.gx + def.w, p.gy + def.h);
+    ctx.fillStyle = (def.color || '#ff006e') + '33';
+    ctx.fillRect(a.x, a.y, z.x - a.x, z.y - a.y);
+    ctx.strokeStyle = (def.color || '#ff006e') + 'aa';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(a.x, a.y, z.x - a.x, z.y - a.y);
+  }
+
+  // POI pins
+  _mapState.pinHits = [];
+  for (const p of _mapState.pois) {
+    const s = mapWorldToScreen(p.gx, p.gy);
+    const r = (p.id === _mapState.selected ? 13 : 10);
+    // Halo for selected
+    if (p.id === _mapState.selected) {
+      const halo = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 28);
+      halo.addColorStop(0, 'rgba(0,240,255,0.6)');
+      halo.addColorStop(1, 'rgba(0,240,255,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(s.x, s.y, 28, 0, Math.PI*2); ctx.fill();
+    }
+    // Pin body
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, r, 0, Math.PI*2);
+    ctx.fillStyle = p.locked ? 'rgba(60,40,80,0.85)'
+                  : (p.category === 'My Properties') ? '#ffd700'
+                  : (p.category === 'Districts') ? '#ff006e'
+                  : '#9d4edd';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = p.locked ? '#ff8a8a' : '#ffffff';
+    ctx.stroke();
+    // Icon glyph
+    ctx.font = '14px serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(p.locked ? '🔒' : p.icon, s.x, s.y + 1);
+    // Label
+    ctx.font = "bold 10px 'Audiowide', sans-serif";
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = p.locked ? '#9b8aa8' : '#ffffff';
+    ctx.shadowColor = 'rgba(0,0,0,0.9)';
+    ctx.shadowBlur = 4;
+    ctx.fillText(p.name.toUpperCase(), s.x, s.y + r + 4);
+    ctx.shadowBlur = 0;
+    _mapState.pinHits.push({ id: p.id, sx: s.x, sy: s.y, r });
+  }
+
+  // "You are here" pin (player position)
+  if (playerPos) {
+    const s = mapWorldToScreen(playerPos.x, playerPos.y);
+    const t = (Date.now() % 1200) / 1200;
+    const pulse = 14 + Math.sin(t * Math.PI * 2) * 4;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, pulse, 0, Math.PI*2);
+    ctx.strokeStyle = 'rgba(0,240,255,0.85)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, 5, 0, Math.PI*2);
+    ctx.fillStyle = '#00f0ff';
+    ctx.fill();
+    ctx.font = "bold 9px 'Audiowide', sans-serif";
+    ctx.fillStyle = '#00f0ff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.shadowColor = 'rgba(0,0,0,0.9)';
+    ctx.shadowBlur = 4;
+    ctx.fillText('YOU ARE HERE', s.x, s.y - pulse - 14);
+    ctx.shadowBlur = 0;
+  }
+}
+
+window.selectMapPoi = function(id) {
+  const poi = _mapState.pois.find(p => p.id === id);
+  if (!poi) return;
+  _mapState.selected = id;
+  // Smooth pan + zoom-in to selected pin
+  _mapState.cam.tx = poi.gx;
+  _mapState.cam.ty = poi.gy;
+  _mapState.cam.tzoom = 1.6;
+  renderMapInfoCard();
+  // Update legend "selected" highlight without rebuilding canvas DOM
+  document.querySelectorAll('.map-legend-item').forEach(el => el.classList.remove('selected'));
+  const cur = document.querySelector(`[data-testid="map-legend-${id}"]`);
+  if (cur) cur.classList.add('selected');
+};
+
+function renderMapInfoCard() {
+  const card = document.getElementById('mapInfoCard');
+  if (!card) return;
+  const id = _mapState.selected;
+  if (!id) { card.classList.add('hidden'); card.innerHTML = ''; return; }
+  const poi = _mapState.pois.find(p => p.id === id);
+  if (!poi) { card.classList.add('hidden'); return; }
+  const lockedBtn = poi.locked
+    ? `<button disabled data-testid="map-travel-locked">🔒 Unlock at Level ${poi.unlockLevel}</button>`
+    : `<button onclick="window.fastTravel('${poi.id}')" data-testid="map-travel-button">⚡ Travel</button>`;
+  card.classList.remove('hidden');
+  card.innerHTML = `
+    <div class="map-card-row">
+      <div class="map-card-icon">${poi.locked ? '🔒' : poi.icon}</div>
+      <div class="map-card-name">${escapeHtml(poi.name)}</div>
+    </div>
+    <div class="map-card-cat">${escapeHtml(poi.category)}${poi.locked ? ' · LOCKED' : ''}</div>
+    ${lockedBtn}`;
+}
+
+window.fastTravel = function(id) {
+  const poi = (_mapState.pois || []).find(p => p.id === id);
+  if (!poi) return;
+  if (poi.locked) { toast(`🔒 Unlocks at Level ${poi.unlockLevel}`); return; }
+
+  // Combat-confirm hook (game has no combat yet, but the API is wired)
+  if (window.inCombat && window.inCombat()) {
+    if (!window.confirm('You are in combat. Fast travel anyway?')) return;
+  }
+
+  window.closeMapOverlay();
+
+  if (poi.screen) {
+    // FastTravel to a game screen
+    currentScreen = poi.screen;
+    if (poi.screen === 'world') {
+      // Also drop player at the plaza coords for "Central Plaza"
+      playerPos.x = poi.gx; playerPos.y = poi.gy;
+      worldTouchTarget = null;
+    }
+    showDashboard();
+    toast(`🗺️ Traveled to ${poi.name}`);
+    return;
+  }
+
+  // FastTravel to world coordinates (teleport on iso world canvas)
+  currentScreen = 'world';
+  playerPos.x = poi.gx;
+  playerPos.y = poi.gy;
+  worldTouchTarget = null;
+  showDashboard();
+  toast(`⚡ Fast traveled to ${poi.name}`);
+};
+// ===== END WORLD MAP =====
+
+
 // We ship a kill-switch SW that purges old caches and unregisters itself.
 // After it runs once, no SW intercepts traffic — the dev server is always fresh.
 if ('serviceWorker' in navigator) {

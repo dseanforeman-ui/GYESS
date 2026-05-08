@@ -9,6 +9,15 @@
 - Auth: JWT (HS256) in httpOnly `access_token` cookie, 7-day TTL. Bearer header also accepted.
 - Mongo: db `test_database`, collection `users` (single doc per user, mixes auth + game fields). Unique indexes on `email` and `id`.
 
+## What's been implemented (2026-05-08)
+- **Interactive World Map + Fast Travel** (`index.html`): full-screen overlay with `MAP` button on level strip.
+  - 8 static POIs in 2 categories (Districts: Central Plaza, Gym Hall, Neon Bazaar, Crew HQ, Hall of Fame; Locked: Sky Penthouse Lv 3, Royal Casino Lv 5, Yacht Club Lv 7) + dynamic "My Properties" POIs from `userData.businesses`.
+  - Canvas-rendered top-down map with grid avenues, owned-business footprints, POI pins, smooth camera pan + zoom-in to selected pin (`requestAnimationFrame` lerp), pulsing "YOU ARE HERE" pin at `playerPos`.
+  - Collapsible legend categories, click pin OR legend entry to select, info card slides up with Travel button.
+  - `fastTravel(id)` switches game screen for district POIs, teleports `playerPos = {x,y}` for property POIs. Locked POIs disable Travel button & show "Unlock at Level N".
+  - `inCombat()` placeholder hook + confirm() dialog if true (game has no combat yet).
+  - All elements have `data-testid` (open-map-button, map-overlay, map-canvas, map-close-button, map-legend-{id}, map-travel-button, map-travel-locked, map-cat-{name}).
+
 ## What's been implemented (2026-05-07)
 - Unzipped GYESSSS-main into `/app` and restored services (FE 200 / API 200).
 - Diagnosed login failure → Firestore quota exceeded on `gyes-7b908`.
