@@ -1,0 +1,35 @@
+{
+  "summary": "Comprehensive backend testing of the GYES FastAPI/Mongo auth + game-data API. Created /app/backend/tests/backend_test.py with 24 pytest cases across 7 classes (Health, Signup, Login, Me/Logout, UsersMe, Leaderboard, MongoIndexes). All 24 tests passed (100%). Verified bcrypt $2b$12$ hash format, unique email/id indexes, httpOnly cookie auth, forbidden-key stripping on PATCH/PUT, leaderboard sorting + auth-gating, admin auto-seed.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/auth/logout", "issue": "Cookie cleared with delete_cookie() but the original set used secure=True/samesite=lax/path=/ — delete_cookie does NOT pass those attributes by default. Some browsers (Chrome strict) require matching attributes to remove the cookie. Server-side it works (next /auth/me returns 401 because the Set-Cookie max-age=0 takes effect) but it's a latent issue worth tightening with response.delete_cookie('access_token', path='/', secure=True, samesite='lax')."},
+      {"endpoint": "CORS", "issue": "CORS_ORIGINS='*' combined with allow_credentials=True is invalid per spec — browsers will reject credentialed requests when the server returns Access-Control-Allow-Origin: *. Currently works because frontend is same-origin, but if a different origin is ever used the browser will block it. Replace '*' with explicit origin(s)."},
+      {"endpoint": "POST /api/auth/signup & /login", "issue": "No brute-force / rate limiting and no account lockout after N failures. Playbook mentions lockout-after-5-fails as a check; not implemented."},
+      {"endpoint": "PATCH/PUT /api/users/me", "issue": "Body type-validation only catches non-dict JSON. Numeric/string fields (e.g., cash) accept ANY type — a client could PATCH cash='infinity' and break later math. Consider per-field Pydantic validation for at-risk fields."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Tighten response.delete_cookie call in /api/auth/logout to pass path/secure/samesite matching the set call.",
+    "Replace CORS_ORIGINS='*' with the explicit preview/prod origin(s) since allow_credentials=True is set.",
+    "Consider adding rate-limiting / lockout on /auth/login to mitigate brute-force.",
+    "Optionally validate game-data field types on PATCH/PUT (e.g., cash must be int/float >= 0)."
+  ],
+  "critical_code_review_comments": [
+    "CORS misconfiguration: allow_origins='*' + allow_credentials=True is non-functional for cross-origin credentialed requests; works only because frontend is same-origin.",
+    "Logout delete_cookie does not pass the original cookie attributes; some browsers may not clear it.",
+    "No rate-limiting or lockout on auth endpoints (acceptable for casual game but documented as a gap vs. playbook).",
+    "server.py mixes bootstrap (load_dotenv), models, routes, and startup hooks in one ~270-line file. Below the 700-line threshold, so acceptable, but a future split (auth.py, users.py, leaderboard.py, db.py) would improve maintainability.",
+    "FORBIDDEN_KEYS filter is correctly applied on both PATCH and PUT and confirmed by tests."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py", "/app/backend/tests/__init__.py"],
+  "success_rate": {"backend": "100%", "frontend": "not tested (per request)"},
+  "test_credentials": "Admin: admin@gyes.app / admin123 (verified working). New users created with player_<ts>_<rand>@example.com / pass1234.",
+  "seed_data_creation": "Each test run creates several throw-away users with unique emails (e.g. player_<ts>_<hex>@example.com, signup_<hex>@example.com, MixedCase_<hex>@example.com). They are not cleaned up between runs — Mongo `users` collection currently has 6 docs. Email uniqueness prevents collisions across runs because each test uses uuid-suffixed emails.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend at https://extract-execute-12.preview.emergentagent.com/api is fully functional. All 24 pytest cases in /app/backend/tests/backend_test.py pass. Auth uses httpOnly access_token cookie with 7-day TTL; bearer token also accepted via Authorization header. Pydantic EmailStr blocks .test/.example TLDs — use @example.com for new signups. Forbidden keys (id, email, password_hash, role, created_at, _id) are stripped on PATCH and PUT. Mongo users collection has unique indexes on email and id. Admin auto-seeded on startup with bcrypt $2b$12$ hash. CORS is currently '*' + allow_credentials=True which is a known spec violation but works same-origin.",
+  "rca of the issue": "N/A — no functional bugs found. The four 'minor' items above are hardening recommendations, not bugs. Reproduction: pytest /app/backend/tests/backend_test.py — 24/24 pass."
+}

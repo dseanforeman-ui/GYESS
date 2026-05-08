@@ -1,0 +1,26 @@
+{
+  "name": "GYES - Goal Yield Execution System",
+  "short_name": "GYES",
+  "description": "Goal · Yield · Execution. Track streaks, build dreams, hydrate, and squad up.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0413",
+  "theme_color": "#ff006e",
+  "categories": ["lifestyle", "productivity", "health"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

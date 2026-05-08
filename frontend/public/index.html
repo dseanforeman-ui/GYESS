@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff006e">
+<meta name="description" content="GYES - Gym Yield Empire">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GYES">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>GYES - Gym-Gated Idle Tycoon</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Rajdhani:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0413; --bg2:#13072a; --card:#150b25; --input:#1f1135;
+  --border:#ff006e; --gold:#ff006e; --gold2:#00f0ff;
+  --magenta:#ff10f0; --purple:#9d4edd;
+  --text:#FFFFFF; --text2:#cdbde6; --solo:#00f0ff;
+  --green:#00ff9d; --grid:rgba(255,0,110,0.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;color:var(--text)}
+html,body{overscroll-behavior:none}
+body{
+  margin:0;background:var(--bg);
+  background-image:
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+  color:var(--text);
+  font-family:'Rajdhani','Segoe UI',sans-serif;font-weight:600;
+  min-height:100vh;
+}
+.container{max-width:480px;margin:0 auto;padding:16px;padding-bottom:96px;padding-top:max(16px,env(safe-area-inset-top))}
+.card{
+  background:linear-gradient(160deg, var(--card) 0%, rgba(31,17,53,0.85) 100%);
+  border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px;
+  box-shadow:0 0 0 1px rgba(255,0,110,0.15), 0 8px 32px rgba(255,0,110,0.18), inset 0 1px 0 rgba(255,255,255,0.04);
+  position:relative;overflow:hidden;
+}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold2), var(--gold), transparent);opacity:0.6}
+h1,h2,h3{color:var(--magenta)}
+h1{
+  font-family:'Audiowide',sans-serif;
+  background:linear-gradient(135deg, var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-align:center;margin:0;font-size:32px;letter-spacing:5px;
+  filter:drop-shadow(0 0 14px rgba(255,0,110,0.5));
+}
+.label{font-size:11px;text-transform:uppercase;color:var(--gold2);margin-bottom:10px;font-weight:700;letter-spacing:2px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mode-tag{background:linear-gradient(135deg,var(--gold),var(--magenta));color:#FFFFFF;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:1.5px;box-shadow:0 0 12px rgba(255,0,110,0.5)}
+
+button{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);
+  background-size:200% 100%;color:#FFFFFF;border:none;border-radius:8px;
+  font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;cursor:pointer;margin-top:8px;
+  transition:transform 0.15s, background-position 0.4s, box-shadow 0.2s;
+  box-shadow:0 0 20px rgba(255,0,110,0.4), 0 4px 16px rgba(0,0,0,0.4);
+  text-shadow:0 1px 2px rgba(0,0,0,0.4);
+}
+button:hover:not(:disabled){background-position:100% 0;box-shadow:0 0 30px rgba(255,16,240,0.6), 0 4px 20px rgba(0,0,0,0.4)}
+button:active:not(:disabled){transform:scale(0.97)}
+button:disabled{background:#2a1a3d;color:#cdbde6;cursor:not-allowed;box-shadow:none;text-shadow:none}
+.btn-solo{background:linear-gradient(135deg,var(--gold2) 0%, var(--purple) 100%);box-shadow:0 0 20px rgba(0,240,255,0.4), 0 4px 16px rgba(0,0,0,0.4)}
+.btn-build{background:linear-gradient(135deg,var(--gold2) 0%, var(--magenta) 100%);box-shadow:0 0 22px rgba(0,240,255,0.5), 0 4px 16px rgba(0,0,0,0.4)}
+.btn-secondary{background:var(--input);color:var(--text);border:1px solid var(--border);box-shadow:0 0 10px rgba(255,0,110,0.15)}
+.btn-secondary:hover:not(:disabled){background:linear-gradient(135deg,rgba(255,0,110,0.15),rgba(0,240,255,0.1));box-shadow:0 0 15px rgba(255,0,110,0.3)}
+.btn-small{width:auto;padding:8px 14px;font-size:11px;margin:0;letter-spacing:1.5px}
+
+input{
+  width:100%;padding:12px 14px;background:var(--input);
+  border:1px solid rgba(255,0,110,0.4);border-radius:8px;color:var(--text);
+  font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;margin:8px 0;
+}
+input:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(0,240,255,0.15)}
+input::placeholder{color:var(--text2)}
+
+.header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+.header-left h1{margin:0;font-size:28px;letter-spacing:4px}
+.user-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px 12px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid var(--border);border-radius:10px;box-shadow:0 0 14px rgba(255,0,110,0.15)}
+.avatar-initials{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Audiowide',sans-serif;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,0.6);letter-spacing:1px;box-shadow:0 0 14px rgba(255,0,110,0.4)}
+.editable-name{flex:1;cursor:pointer;font-weight:700;letter-spacing:1px;font-size:14px;color:var(--text)}
+.editable-name:hover{color:var(--gold2)}
+.logout{width:auto;padding:6px 12px;font-size:10px;background:rgba(255,0,110,0.15);color:var(--text);border:1px solid rgba(255,0,110,0.3);box-shadow:none;letter-spacing:1.5px;margin:0}
+.level-strip{margin-bottom:14px;padding:10px 14px;background:linear-gradient(135deg, rgba(0,240,255,0.08), rgba(255,0,110,0.06));border:1px solid var(--gold2);border-radius:10px;box-shadow:0 0 14px rgba(0,240,255,0.18)}
+.level-strip-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-family:'Audiowide',sans-serif;letter-spacing:2px}
+.level-num{font-size:11px;color:var(--gold2);text-shadow:0 0 8px rgba(0,240,255,0.6);padding:3px 8px;border:1px solid var(--gold2);border-radius:5px}
+.level-tier{font-size:14px;font-weight:700;background:linear-gradient(135deg,var(--gold) 0%,var(--magenta) 50%,var(--gold2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;flex:1}
+.level-meta{font-size:10px;color:var(--text2);font-family:'Rajdhani',sans-serif;letter-spacing:1.5px}
+.level-bar{height:6px;background:rgba(0,0,0,0.45);border-radius:3px;overflow:hidden;border:1px solid rgba(0,240,255,0.2)}
+.level-bar-fill{height:100%;background:linear-gradient(90deg, var(--gold2), var(--magenta), var(--gold));box-shadow:0 0 10px rgba(255,0,110,0.6);transition:width 0.5s}
+.lb-tier{display:inline-block;margin-left:8px;font-size:9px;letter-spacing:1.5px;color:var(--gold2);background:rgba(0,240,255,0.1);border:1px solid rgba(0,240,255,0.4);padding:2px 6px;border-radius:4px;font-family:'Audiowide',sans-serif;vertical-align:middle}
+
+/* ===== Map overlay ===== */
+.map-overlay{position:fixed;inset:0;background:rgba(10,4,19,0.92);backdrop-filter:blur(12px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;animation:mapFade 0.25s ease-out}
+@keyframes mapFade{from{opacity:0;transform:scale(0.96)} to{opacity:1;transform:scale(1)}}
+.map-overlay-inner{background:linear-gradient(160deg, var(--card), var(--bg2));border:1px solid var(--border);border-radius:14px;width:100%;max-width:980px;max-height:96vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 60px rgba(255,0,110,0.35)}
+.map-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,0,110,0.3);background:linear-gradient(90deg, rgba(255,0,110,0.1), transparent)}
+.map-header h2{margin:0;font-size:16px;letter-spacing:3px;color:var(--magenta);font-family:'Audiowide',sans-serif}
+.map-close{width:36px;height:36px;padding:0;background:rgba(255,0,110,0.18);border:1px solid var(--border);color:var(--text);font-size:14px;border-radius:8px;margin:0;box-shadow:none;letter-spacing:0}
+.map-body{display:flex;flex:1;min-height:0;gap:0}
+.map-canvas-wrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:14px;min-width:0}
+#mapCanvas{max-width:100%;max-height:calc(96vh - 130px);height:auto;border:1px solid rgba(0,240,255,0.3);border-radius:10px;box-shadow:inset 0 0 40px rgba(0,0,0,0.4),0 0 24px rgba(0,240,255,0.15);cursor:crosshair;background:#0a0413}
+.map-legend{width:240px;border-left:1px solid rgba(255,0,110,0.25);padding:14px 12px;overflow-y:auto;background:rgba(10,4,19,0.6)}
+.map-legend-title{font-family:'Audiowide',sans-serif;font-size:11px;letter-spacing:3px;color:var(--gold2);margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed rgba(0,240,255,0.3)}
+.map-legend-cat{margin-bottom:12px}
+.map-legend-cat-name{font-family:'Audiowide',sans-serif;font-size:10px;letter-spacing:2px;color:var(--magenta);cursor:pointer;padding:4px 0;user-select:none;transition:color 0.15s}
+.map-legend-cat-name:hover{color:var(--gold2)}
+.map-legend-cat.collapsed .map-legend-list{display:none}
+.map-legend-cat.collapsed .map-legend-cat-name::before{content:'▶ ';display:inline-block}
+.map-legend-list{margin-top:4px}
+.map-legend-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:12px;letter-spacing:0.5px;transition:background 0.15s, transform 0.1s;border:1px solid transparent}
+.map-legend-item:hover{background:rgba(255,0,110,0.12);transform:translateX(2px)}
+.map-legend-item.selected{background:rgba(0,240,255,0.18);border-color:var(--gold2);box-shadow:0 0 12px rgba(0,240,255,0.3)}
+.map-legend-item.locked{opacity:0.55}
+.map-legend-item .legend-icon{font-size:14px}
+.map-legend-item .legend-name{flex:1;color:var(--text)}
+.map-legend-item .legend-lock{font-size:9px;letter-spacing:1px;color:#ff8a8a;background:rgba(255,0,0,0.12);padding:2px 6px;border-radius:4px}
+.map-info-card{position:absolute;left:14px;right:14px;bottom:14px;background:linear-gradient(160deg, rgba(31,17,53,0.96), rgba(21,11,37,0.96));border:1px solid var(--gold2);border-radius:10px;padding:14px;box-shadow:0 0 24px rgba(0,240,255,0.35);animation:mapCardSlide 0.25s ease-out;backdrop-filter:blur(8px)}
+.map-info-card.hidden{display:none}
+@keyframes mapCardSlide{from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1}}
+.map-card-row{display:flex;align-items:center;gap:10px}
+.map-card-icon{font-size:24px}
+.map-card-name{font-family:'Audiowide',sans-serif;font-size:14px;letter-spacing:2px;color:var(--magenta);flex:1}
+.map-card-cat{font-size:10px;letter-spacing:1.5px;color:var(--gold2);margin:4px 0 10px 34px}
+.map-info-card button{margin-top:6px}
+@media (max-width:700px){
+  .map-body{flex-direction:column}
+  .map-legend{width:100%;max-height:200px;border-left:none;border-top:1px solid rgba(255,0,110,0.25)}
+  #mapCanvas{max-height:50vh}
+}
+
+.offline{background:linear-gradient(135deg,#ff0050,#ff10f0);color:#FFFFFF;padding:8px;text-align:center;border-radius:8px;margin-bottom:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:11px}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--magenta));color:#FFFFFF;padding:14px 24px;border-radius:8px;font-weight:700;letter-spacing:1.5px;z-index:9999;animation:slideDown 0.3s;box-shadow:0 0 28px rgba(255,16,240,0.6);text-transform:uppercase;font-size:12px;max-width:90%;text-align:center}
+@keyframes slideDown{from{top:-50px;opacity:0}to{top:20px;opacity:1}}
+.spinner{width:48px;height:48px;margin:100px auto;border:3px solid rgba(255,0,110,0.2);border-top:3px solid var(--gold);border-right:3px solid var(--gold2);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.login-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:85vh;padding-bottom:0}
+.login-logo{font-family:'Audiowide',sans-serif;font-size:64px;background:linear-gradient(135deg, var(--gold) 0%, var(--magenta) 50%, var(--gold2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;letter-spacing:10px;filter:drop-shadow(0 0 22px rgba(255,0,110,0.6))}
+.login-tag{font-size:9px;letter-spacing:5px;color:var(--gold2);text-transform:uppercase;margin-bottom:38px;font-weight:600}
+.login-form{width:100%;max-width:340px}
+
+.time-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:12px;background:linear-gradient(135deg, rgba(255,0,110,0.12), rgba(0,240,255,0.10));border:1px solid rgba(255,0,110,0.3);border-radius:10px;font-family:'Audiowide',sans-serif;font-size:11px;letter-spacing:1.5px;gap:6px;flex-wrap:wrap;color:var(--text)}
+.time-bar .time-now{color:var(--gold2);text-shadow:0 0 10px rgba(0,240,255,0.5)}
+.time-bar .test-badge{background:linear-gradient(135deg,var(--magenta),var(--gold));color:#FFFFFF;padding:2px 8px;border-radius:4px;font-size:8px;letter-spacing:1.5px;box-shadow:0 0 10px rgba(255,16,240,0.5);text-shadow:0 1px 2px rgba(0,0,0,0.4)}
+
+.cash-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;margin-bottom:14px;background:linear-gradient(135deg, rgba(0,240,255,0.15), rgba(255,16,240,0.12));border:1px solid var(--gold2);border-radius:12px;box-shadow:0 0 20px rgba(0,240,255,0.25), inset 0 1px 0 rgba(255,255,255,0.05)}
+.cash-label{font-size:10px;letter-spacing:2.5px;color:var(--gold2);font-family:'Audiowide',sans-serif}
+.cash-value{font-family:'Audiowide',sans-serif;font-size:26px;color:#FFFFFF;text-shadow:0 0 12px var(--gold2), 0 0 24px rgba(0,240,255,0.6);letter-spacing:1.5px}
+.cash-rate{font-family:'Audiowide',sans-serif;font-size:11px;color:var(--magenta);text-shadow:0 0 8px var(--magenta);letter-spacing:1.5px}
+
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:1000;animation:fadeIn 0.2s;padding:16px}
+.modal{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--border);border-radius:14px;padding:22px;max-width:400px;width:100%;box-shadow:0 0 40px rgba(255,0,110,0.4), 0 20px 60px rgba(0,0,0,0.6);animation:dropIn 0.3s ease-out;max-height:85vh;overflow-y:auto;color:var(--text)}
+.modal h3{font-family:'Audiowide',sans-serif;color:var(--magenta);margin:0 0 14px 0;letter-spacing:2px;font-size:18px;text-align:center;text-shadow:0 0 12px rgba(255,16,240,0.5)}
+@keyframes dropIn{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  display:flex;justify-content:space-around;align-items:stretch;
+  background:linear-gradient(180deg, rgba(20,8,30,0.92), rgba(10,4,19,1));
+  border-top:1px solid var(--border);
+  padding:8px 0 max(8px, env(safe-area-inset-bottom)) 0;
+  z-index:100;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 -8px 24px rgba(255,0,110,0.2);
+}
+.nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;padding:6px 4px;margin:0;
+  color:var(--text2);font-size:9px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;cursor:pointer;
+  box-shadow:none;text-shadow:none;border-radius:0;
+  transition:color 0.2s;
+}
+.nav-btn:hover{background:none;box-shadow:none}
+.nav-btn.active{color:var(--gold)}
+.nav-btn.active .nav-icon{filter:drop-shadow(0 0 8px var(--gold))}
+.nav-icon{font-size:20px;line-height:1}
+
+.stat-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,0,110,0.1);font-size:14px;color:var(--text)}
+.stat-row:last-child{border-bottom:none}
+.stat-row .stat-val{color:var(--gold2);font-family:'Audiowide',sans-serif;font-size:15px;letter-spacing:1px}
+
+.build-queue-card{border-color:var(--gold2);box-shadow:0 0 0 1px rgba(0,240,255,0.25), 0 8px 32px rgba(0,240,255,0.2)}
+.build-queue-card::before{background:linear-gradient(90deg, transparent, var(--magenta), var(--gold2), transparent)}
+.build-name{font-family:'Audiowide',sans-serif;font-size:18px;color:var(--gold2);text-align:center;letter-spacing:3px;margin:6px 0;text-shadow:0 0 10px rgba(0,240,255,0.5)}
+.build-portrait{display:flex;justify-content:center;margin:12px 0}
+.char-portrait-wrap{position:relative;width:160px;height:240px;background:linear-gradient(180deg,rgba(255,0,110,0.06),rgba(0,240,255,0.04));border:1px solid rgba(255,0,110,0.3);border-radius:10px;overflow:hidden;box-shadow:0 0 20px rgba(255,0,110,0.2)}
+.char-portrait-svg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:transparent}
+.char-portrait-svg svg, .char-portrait-svg .char-img{width:100%;height:100%}
+.char-img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent}
+.char-portrait-mask{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg, rgba(10,4,19,0.7) 0%, var(--bg) 30%, var(--bg) 100%);border-top:2px solid var(--gold);box-shadow:0 -4px 16px rgba(255,0,110,0.5);transition:height 0.6s ease-out}
+.char-portrait-mask::before{content:'';position:absolute;top:-2px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--magenta),var(--gold),transparent);animation:scan 2s ease-in-out infinite}
+@keyframes scan{0%,100%{opacity:0.4}50%{opacity:1}}
+.build-stage-label{text-align:center;color:var(--magenta);font-family:'Audiowide',sans-serif;font-size:12px;letter-spacing:2px;margin:8px 0;text-shadow:0 0 8px rgba(255,16,240,0.5);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:0.7}50%{opacity:1}}
+.build-progress-bar{width:100%;height:8px;background:rgba(255,0,110,0.1);border-radius:4px;overflow:hidden;margin:8px 0;border:1px solid rgba(255,0,110,0.2)}
+.build-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--magenta),var(--gold2));box-shadow:0 0 12px rgba(0,240,255,0.6);transition:width 0.5s ease-out;border-radius:4px}
+.build-progress{text-align:center;font-family:'Audiowide',sans-serif;font-size:14px;color:var(--gold2);letter-spacing:3px;text-shadow:0 0 10px rgba(0,240,255,0.4)}
+.build-eta{text-align:center;font-size:10px;color:var(--text2);letter-spacing:2px;margin-top:4px}
+
+/* World canvas — actual playable map */
+.world-wrap{position:relative;width:100%;margin-bottom:14px}
+#worldCanvas{display:block;width:100%;height:520px;border:1px solid var(--gold);border-radius:12px;box-shadow:0 0 24px rgba(255,0,110,0.25);background:#0a0413;touch-action:none;cursor:crosshair}
+.world-hud{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.world-hud-pill{font-family:'Audiowide',sans-serif;font-size:9px;letter-spacing:1.5px;padding:4px 10px;border-radius:20px;background:rgba(10,4,19,0.85);border:1px solid var(--gold2);color:var(--gold2);box-shadow:0 0 10px rgba(0,240,255,0.4)}
+.world-controls{font-family:'Audiowide',sans-serif;font-size:9px;letter-spacing:1.5px;color:var(--text2);text-align:center;padding:6px;text-transform:uppercase}
+
+/* Shop */
+.shop-tabs{display:flex;gap:8px;margin-bottom:14px}
+.shop-tab{flex:1;padding:10px;background:var(--input);border:1px solid rgba(255,0,110,0.3);color:var(--text2);font-family:'Audiowide',sans-serif;font-size:11px;letter-spacing:2px;cursor:pointer;border-radius:8px;text-transform:uppercase;text-align:center;box-shadow:none;text-shadow:none;margin:0}
+.shop-tab.active{background:linear-gradient(135deg,var(--gold),var(--magenta));color:#FFFFFF;border-color:var(--gold);box-shadow:0 0 16px rgba(255,0,110,0.5);text-shadow:0 1px 2px rgba(0,0,0,0.4)}
+.shop-item{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:10px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.25);border-radius:10px}
+.shop-item-icon{width:64px;height:80px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:30px;background:#0a0413;border-radius:10px;border:1px solid rgba(255,0,110,0.3);overflow:hidden}
+.shop-item-icon .char-img{width:100%;height:100%;object-fit:contain;object-position:center}
+.shop-item-info{flex:1;color:var(--text)}
+.shop-item-name{font-family:'Audiowide',sans-serif;font-size:14px;letter-spacing:1.5px;color:#FFFFFF;margin-bottom:2px}
+.shop-item-desc{font-size:11px;color:var(--text2);letter-spacing:0.5px;line-height:1.3}
+.shop-item-price{font-family:'Audiowide',sans-serif;color:var(--gold2);font-size:13px;letter-spacing:1px;margin-top:4px;text-shadow:0 0 8px rgba(0,240,255,0.4)}
+.shop-item button{width:auto;padding:10px 16px;font-size:11px;margin:0;flex-shrink:0;letter-spacing:1.5px}
+.coming-soon-tag{background:rgba(255,0,80,0.2);color:#ff6b9d;padding:3px 8px;border-radius:4px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;display:inline-block;margin-left:6px}
+
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.port-char{background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.3);border-radius:10px;padding:10px;text-align:center;cursor:pointer;transition:all 0.2s;color:var(--text)}
+.port-char.active{border-color:var(--gold);background:linear-gradient(135deg,rgba(255,0,110,0.15),rgba(0,240,255,0.08));box-shadow:0 0 20px rgba(255,0,110,0.4)}
+.port-char-svg{width:100%;height:160px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;background:#0a0413;border-radius:6px;overflow:hidden}
+.port-char-svg svg, .port-char-svg .char-img{height:100%;width:100%;object-fit:contain;object-position:center}
+.port-char-name{font-family:'Audiowide',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gold2);margin-bottom:4px}
+.port-char-equipped{font-size:9px;color:var(--gold);letter-spacing:1.5px;background:rgba(255,0,110,0.15);padding:2px 6px;border-radius:3px;display:inline-block}
+
+.lb-row{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:6px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.2);border-radius:8px;color:var(--text)}
+.lb-row.me{border-color:var(--gold2);background:linear-gradient(135deg,rgba(0,240,255,0.12),rgba(255,0,110,0.08));box-shadow:0 0 14px rgba(0,240,255,0.3)}
+.lb-rank{font-family:'Audiowide',sans-serif;width:32px;text-align:center;color:var(--gold);font-size:14px;letter-spacing:1px}
+.lb-rank.top1{color:#ffd700;text-shadow:0 0 10px #ffd700}
+.lb-rank.top2{color:#c0c0c0;text-shadow:0 0 8px #c0c0c0}
+.lb-rank.top3{color:#cd7f32;text-shadow:0 0 8px #cd7f32}
+.lb-name{flex:1;font-weight:700;letter-spacing:0.5px;font-size:13px;color:var(--text)}
+.lb-cash{font-family:'Audiowide',sans-serif;color:var(--gold2);font-size:13px;letter-spacing:1px}
+
+.reward-option{padding:14px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.3);border-radius:10px;margin-bottom:10px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:12px;color:var(--text)}
+.reward-option.npc{border-color:rgba(0,240,255,0.4)}
+.reward-option.disabled{opacity:0.4;cursor:not-allowed}
+.reward-icon{width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:30px;background:rgba(255,0,110,0.1);border-radius:10px;flex-shrink:0;color:var(--text)}
+.reward-text{flex:1}
+.reward-title{font-family:'Audiowide',sans-serif;font-size:14px;letter-spacing:1.5px;color:#FFFFFF;margin-bottom:2px}
+.reward-desc{font-size:11px;color:var(--text2);line-height:1.3}
+
+.char-pick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.char-pick{padding:10px;background:linear-gradient(135deg,var(--card),var(--input));border:1px solid rgba(255,0,110,0.3);border-radius:10px;cursor:pointer;text-align:center}
+.char-pick-svg{width:100%;height:140px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;background:#0a0413;border-radius:6px;overflow:hidden}
+.char-pick-svg svg, .char-pick-svg .char-img{height:100%;width:100%;object-fit:contain;object-position:center}
+.char-pick-name{font-family:'Audiowide',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gold2)}
+
+.celebrate-overlay{position:fixed;inset:0;background:radial-gradient(circle at center, var(--bg2), #000);display:flex;align-items:center;justify-content:center;z-index:99999;animation:fadeIn 0.4s}
+.celebrate-content{text-align:center;animation:dropIn 0.6s ease-out}
+.celebrate-title{font-family:'Audiowide',sans-serif;font-size:36px;background:linear-gradient(135deg,var(--gold),var(--magenta),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:6px;filter:drop-shadow(0 0 20px var(--gold));margin-bottom:8px}
+.celebrate-sub{font-size:11px;letter-spacing:4px;color:var(--gold2);text-transform:uppercase;margin-bottom:24px}
+.celebrate-portrait{width:200px;height:300px;margin:0 auto 20px;background:#0a0413;border-radius:10px;overflow:hidden}
+.celebrate-portrait .char-img{width:100%;height:100%;object-fit:contain;object-position:center}
+.celebrate-actions{display:flex;gap:10px;max-width:340px;margin:0 auto}
+.confetti{position:absolute;width:8px;height:8px;background:var(--gold);animation:confettiFall 3s linear infinite}
+@keyframes confettiFall{0%{transform:translateY(-20vh) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+.gps-list-btn{width:100%;text-align:left;padding:10px 14px;font-size:11px;margin:0 0 6px 0;letter-spacing:1px}
+.empty-state{text-align:center;padding:30px 20px;color:var(--text2);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.premium-tag{background:linear-gradient(135deg,#ffd700,#ff006e);color:#0a0413;padding:2px 8px;border-radius:4px;font-size:9px;letter-spacing:1.5px;font-weight:900;text-transform:uppercase;margin-left:6px;display:inline-block}
+
+/* Business onboarding modal */
+.biz-pick{padding:16px;background:linear-gradient(135deg,var(--card),var(--input));border:2px solid rgba(255,0,110,0.4);border-radius:12px;margin-bottom:12px;cursor:pointer;transition:all 0.2s;color:var(--text)}
+.biz-pick.juice{border-color:rgba(0,240,255,0.5)}
+.biz-pick:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(255,0,110,0.5)}
+.biz-pick.juice:hover{box-shadow:0 0 24px rgba(0,240,255,0.5)}
+.biz-pick-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.biz-pick-icon{width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-size:28px;background:rgba(255,0,110,0.15);border-radius:10px}
+.biz-pick.juice .biz-pick-icon{background:rgba(0,240,255,0.15)}
+.biz-pick-name{font-family:'Audiowide',sans-serif;font-size:16px;letter-spacing:2px;color:#FFFFFF}
+.biz-pick-cost{font-family:'Audiowide',sans-serif;font-size:11px;color:var(--gold2);letter-spacing:1.5px;margin-top:2px}
+.biz-pick-desc{font-size:12px;color:var(--text2);line-height:1.4;letter-spacing:0.5px}
+
+@media (max-width: 600px){#emergent-badge{display:none !important}}
+</style>
+</head>
+<body>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+<div id="root"></div>
+<div class="container"><div id="app"><div class="spinner"></div></div></div>
+<nav id="bottomNav" class="bottom-nav" style="display:none"></nav>
+
+<script type="module">
+// Suppress CRA dev-overlay for handled API rejections so the in-app toast stays visible.
+window.addEventListener('unhandledrejection', (ev) => { try { ev.preventDefault(); } catch (_) {} });
+
+// ===== Custom JWT Auth + Mongo-backed user doc (Firebase-compatible shim) =====
+// Same-origin: /api/* is proxied to FastAPI backend via Kubernetes ingress.
+// We send the JWT via BOTH the auth cookie AND an Authorization: Bearer header,
+// because some embeds/iframes block 3rd-party cookies — the bearer header always works.
+const API_BASE = '';
+const TOKEN_KEY = 'gyes_jwt';
+function setToken(t) { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch (_) {} }
+function getToken()  { try { return localStorage.getItem(TOKEN_KEY); } catch (_) { return null; } }
+
+async function apiFetch(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  const tok = getToken();
+  if (tok) headers['Authorization'] = 'Bearer ' + tok;
+  const res = await fetch(API_BASE + path, {
+    credentials: 'include',
+    headers,
+    ...opts,
+  });
+  let data = null;
+  try { data = await res.json(); } catch (_) { /* no body */ }
+  if (!res.ok) {
+    if (res.status === 401) { setToken(null); }   // bad/expired token → wipe so we can re-login
+    const detail = data && data.detail;
+    const msg = typeof detail === 'string' ? detail
+      : Array.isArray(detail) ? detail.map(d => d?.msg || JSON.stringify(d)).join(' ')
+      : (res.statusText || 'Request failed');
+    const err = new Error(msg);
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+const auth = { currentUser: null, _listeners: [] };
+const db  = { _kind: 'gyes-mongo' };  // marker only
+
+function _emitAuth() { for (const cb of auth._listeners) { try { cb(auth.currentUser); } catch (_) {} } }
+
+function onAuthStateChanged(_auth, cb) {
+  auth._listeners.push(cb);
+  // Probe existing session once on subscribe (only if we have a stored token)
+  if (getToken()) {
+    apiFetch('/api/auth/me')
+      .then(u => { auth.currentUser = { uid: u.id, email: u.email, _doc: u }; cb(auth.currentUser); })
+      .catch(() => { auth.currentUser = null; cb(null); });
+  } else {
+    auth.currentUser = null;
+    setTimeout(() => cb(null), 0);
+  }
+  return () => { auth._listeners = auth._listeners.filter(f => f !== cb); };
+}
+
+async function signInWithEmailAndPassword(_auth, email, password) {
+  const r = await apiFetch('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+  setToken(r.token);
+  auth.currentUser = { uid: r.user.id, email: r.user.email, _doc: r.user };
+  _emitAuth();
+  return { user: auth.currentUser };
+}
+
+async function createUserWithEmailAndPassword(_auth, email, password) {
+  const r = await apiFetch('/api/auth/signup', { method: 'POST', body: JSON.stringify({ email, password }) });
+  setToken(r.token);
+  auth.currentUser = { uid: r.user.id, email: r.user.email, _doc: r.user };
+  _emitAuth();
+  return { user: auth.currentUser };
+}
+
+async function signOut(_auth) {
+  try { await apiFetch('/api/auth/logout', { method: 'POST' }); } catch (_) {}
+  setToken(null);
+  auth.currentUser = null;
+  _emitAuth();
+}
+
+// ----- Firestore-shaped helpers backed by /api/users/me + /api/leaderboard -----
+function doc(_db, col, id)   { return { _col: col, _id: id }; }
+function collection(_db, c)  { return { _col: c }; }
+function query(coll, ...mods){ return { _col: coll._col, _mods: mods }; }
+function orderBy(field, dir) { return { _kind: 'orderBy', field, dir: dir || 'asc' }; }
+function limit(n)            { return { _kind: 'limit', n }; }
+
+async function getDoc(ref) {
+  if (ref._col !== 'users') throw new Error('Unsupported collection: ' + ref._col);
+  try {
+    const u = await apiFetch('/api/users/me');
+    return { exists: () => true, data: () => u };
+  } catch (e) {
+    if (e.status === 401) return { exists: () => false, data: () => null };
+    throw e;
+  }
+}
+async function setDoc(ref, data) {
+  if (ref._col !== 'users') throw new Error('Unsupported collection: ' + ref._col);
+  return apiFetch('/api/users/me', { method: 'PUT', body: JSON.stringify(data) });
+}
+async function updateDoc(ref, partial) {
+  if (ref._col !== 'users') throw new Error('Unsupported collection: ' + ref._col);
+  return apiFetch('/api/users/me', { method: 'PATCH', body: JSON.stringify(partial) });
+}
+async function getDocs(q) {
+  if (q._col !== 'users') throw new Error('Unsupported collection: ' + q._col);
+  const rows = await apiFetch('/api/leaderboard');
+  const docs = rows.map(r => ({ id: r.id, data: () => r }));
+  return { forEach: cb => docs.forEach(cb), docs };
+}
+
+// ===== CONFIG =====
+const APP_VERSION = 'v16.2026-01-sw-killswitch';
+const SCHEMA_VERSION = 4;          // bumped → wipes existing test users
+const STARTING_CASH = 100000;
+const TEST_FAST_TIME = true;
+const TEST_BIG_RADIUS = true;
+const TEST_PAYMENTS = true;        // flip false for real IAP at launch
+
+// Aggressive cache-buster: if the user's last-seen version doesn't match this build,
+// nuke all SW caches and reload exactly once. Guarded by sessionStorage so it can never loop.
+(async () => {
+  try {
+    if (sessionStorage.getItem('gyes_buster_done') === '1') return;
+    const last = localStorage.getItem('gyes_app_version');
+    if (last !== APP_VERSION) {
+      try { localStorage.setItem('gyes_app_version', APP_VERSION); } catch (_) {}
+      sessionStorage.setItem('gyes_buster_done', '1');
+      if (last !== null) {
+        if (window.caches) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if (navigator.serviceWorker) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+        location.reload();
+      }
+    }
+  } catch (e) { /* non-fatal */ }
+})();
+
+const DAY_MS = TEST_FAST_TIME ? 30 * 1000 : 24 * 60 * 60 * 1000;
+const BUILD_STAGE_MS = TEST_FAST_TIME ? 10 * 1000 : 60 * 60 * 1000;
+const INCOME_TICK_MS = TEST_FAST_TIME ? 1250 : 60 * 60 * 1000; // 1 game-hour
+const PROD_RADIUS_M = 200;
+const TEST_RADIUS_M = 4828;
+const RADIUS_M = TEST_BIG_RADIUS ? TEST_RADIUS_M : PROD_RADIUS_M;
+const NPC_CAP_BASE = 50;       // base NPC cap; each level above 1 adds +5 to the cap
+const NPC_CAP = NPC_CAP_BASE;  // legacy alias
+const NPC_PER_CHECKIN = 5;
+
+// ===== LEVELS / TIERS (based on lifetime cash earned) =====
+const LEVELS = [
+  { level: 1, name: 'Rookie',    minCash: 0           },
+  { level: 2, name: 'Hustler',   minCash: 100_000     },
+  { level: 3, name: 'Player',    minCash: 500_000     },
+  { level: 4, name: 'Mogul',     minCash: 2_000_000   },
+  { level: 5, name: 'Tycoon',    minCash: 8_000_000   },
+  { level: 6, name: 'Vice Lord', minCash: 30_000_000  },
+  { level: 7, name: 'Kingpin',   minCash: 100_000_000 },
+  { level: 8, name: 'Legend',    minCash: 500_000_000 }
+];
+
+// ===== MAP / FAST-TRAVEL POIs =====
+// gx, gy are world-grid coordinates on the WORLD_SIZE=72 iso map.
+const MAP_POIS = [
+  { id: 'plaza',   name: 'Vice Plaza',     icon: '✨',  cat: 'Landmarks',  gx: 36,   gy: 36,   lockLevel: 1 },
+  { id: 'palm',    name: 'Sunset Palm',    icon: '🌴',  cat: 'Landmarks',  gx: 16,   gy: 4,    lockLevel: 1 },
+  { id: 'gym',     name: 'Gym',            icon: '🏋️', cat: 'Businesses', gx: 9.5,  gy: 9.5,  lockLevel: 1 },
+  { id: 'juice',   name: 'Juice Bar',      icon: '🥤',  cat: 'Businesses', gx: 62,   gy: 9,    lockLevel: 1 },
+  { id: 'grocery', name: 'The Breeze',     icon: '🛒',  cat: 'Businesses', gx: 9,    gy: 62,   lockLevel: 2 },
+  { id: 'hotel',   name: 'The Duke Hotel', icon: '🏨',  cat: 'Businesses', gx: 61.5, gy: 61.5, lockLevel: 3 }
+];
+let mapSelectedPoi = null;
+let _mapRaf = null;
+function getLevel(lifetime) {
+  const c = lifetime || 0;
+  let cur = LEVELS[0];
+  for (const t of LEVELS) if (c >= t.minCash) cur = t;
+  const next = LEVELS.find(t => t.minCash > c) || null;
+  return { ...cur, next };
+}
+function npcCapForLevel(level) {
+  return NPC_CAP_BASE + (level - 1) * 5;       // +5 NPCs per level above 1
+}
+function effectiveNpcCap() {
+  return npcCapForLevel(getLevel(userData?.lifetimeCash || 0).level);
+}
+
+const PUBLIC_GYMS = [
+  { name: "Planet Fitness Wellington", lat: 26.655, lng: -80.227 },
+  { name: "LA Fitness Royal Palm",    lat: 26.812, lng: -80.120 },
+  { name: "Crunch Fitness",           lat: 26.705, lng: -80.058 },
+  { name: "24 Hour Fitness",          lat: 34.052, lng: -118.244 },
+  { name: "Gold's Gym",               lat: 40.713, lng: -74.006 }
+];
+
+const CHARACTERS = {
+  chris:  { name: 'Chris',  tier: 'free',    img: '/char-chris.png', tagline: 'Gym Trainer' },
+  sofia:  { name: 'Sofia',  tier: 'free',    img: '/char-sofia.png', tagline: 'Gym Trainer' },
+  fabio:  { name: 'Fabio',  tier: 'premium', img: '/char-fabio.png', price: 4.99, tagline: 'Beach Mode' },
+  nora:   { name: 'Nora',   tier: 'premium', img: '/char-nora.png',  price: 4.99, tagline: 'Beach Mode' }
+};
+
+// Businesses replace NPC income. Each business produces cash per "machine"/"blender".
+// Player starts with 1 unit. More units bought via in-game cash later.
+const BUSINESSES = {
+  gym: {
+    name: 'Gym',
+    icon: '🏋️',
+    cost: 50000,
+    incomePerHrPerUnit: 100,
+    unitLabel: 'machine',
+    tile: '#ff006e',           // pink
+    tileAccent: '#ff10f0',
+    desc: 'NPCs work out. Earn $100/hr per machine.'
+  },
+  juice: {
+    name: 'Juice Bar',
+    icon: '🥤',
+    cost: 40000,
+    incomePerHrPerUnit: 80,
+    unitLabel: 'blender',
+    tile: '#00f0ff',           // cyan
+    tileAccent: '#00ffd0',
+    desc: 'NPCs buy smoothies. Earn $80/hr per blender.'
+  },
+  hotel: {
+    name: 'The Duke Hotel',
+    icon: '🏨',
+    cost: 250000,
+    incomePerHrPerUnit: 450,
+    unitLabel: 'suite',
+    tile: '#ff8ad6',           // soft pink
+    tileAccent: '#ffd1ec',
+    desc: 'Guests check in around the clock. Earn $450/hr per suite.'
+  },
+  grocery: {
+    name: 'The Breeze',
+    icon: '🛒',
+    cost: 90000,
+    incomePerHrPerUnit: 160,
+    unitLabel: 'aisle',
+    tile: '#5fe3c0',           // mint-teal
+    tileAccent: '#a8f0dc',
+    desc: 'Locals grab groceries every hour. Earn $160/hr per aisle.'
+  }
+};
+
+const COSMETICS = [
+  { id: 'chain',  name: 'Gold Chain',   icon: '⛓️', cost: 50000,  type: 'chains',  desc: 'Apply to active character' },
+  { id: 'tattoo', name: 'Tribal Tattoo',icon: '🎨', cost: 25000,  type: 'tattoos', desc: 'Apply to active character' },
+  { id: 'poses',  name: 'Pose Pack',    icon: '🤸', cost: 100000, type: 'poses',   desc: 'Unlocks 3 idle anims' },
+  { id: 'bench',  name: 'Gym Bench',    icon: '🏋️', cost: 75000,  type: 'props',   desc: 'Adds bench to Base World' }
+];
+
+// ===== STATE =====
+let currentUser = null;
+let userData = null;
+let currentScreen = 'gym';
+let currentShopTab = 'drip';
+let timeTickInterval = null;
+let buildTickInterval = null;
+let lastSeenDayKey = null;
+let _pendingGym = null;
+
+// ===== TRANSPARENCY LOADER =====
+// Forever rule: any character image with R>240 G>240 B>240 → alpha 0.
+// Cached by URL so we only process each char once per session.
+const _imgCache = new Map(); // url -> object URL of transparency'd PNG
+async function loadTransparentImage(url) {
+  if (_imgCache.has(url)) return _imgCache.get(url);
+  try {
+    const res = await fetch(url, { cache: 'force-cache' });
+    if (!res.ok) throw new Error('fetch failed');
+    const blob = await res.blob();
+    const bitmap = await createImageBitmap(blob);
+    const canvas = document.createElement('canvas');
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(bitmap, 0, 0);
+    const imgd = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const d = imgd.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i+1], b = d[i+2];
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      // (a) pure-white halo
+      if (r > 245 && g > 245 && b > 245) { d[i+3] = 0; continue; }
+      // (b) pure-black box (bg from gen output)
+      if (r < 15 && g < 15 && b < 15) { d[i+3] = 0; continue; }
+      // (c) chroma-key green (Gemini chroma background): green dominant
+      if (g > 130 && g > r + 40 && g > b + 40) { d[i+3] = 0; continue; }
+      // (d) JPG bright-gray halo
+      if (mx > 230 && (mx - mn) < 22) { d[i+3] = 0; continue; }
+      // (e) JPG dark-gray halo
+      if (mx < 30 && (mx - mn) < 12) { d[i+3] = 0; continue; }
+      // (f) edge-soft white halo: bright & nearly-uniform
+      if (mx > 240 && (mx - mn) < 35) { d[i+3] = Math.max(0, d[i+3] - 200); }
+    }
+    ctx.putImageData(imgd, 0, 0);
+    const outBlob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    const objUrl = URL.createObjectURL(outBlob);
+    _imgCache.set(url, objUrl);
+    return objUrl;
+  } catch(e) {
+    console.warn('[GYES] transparency load failed for', url, e);
+    _imgCache.set(url, url);
+    return url;
+  }
+}
+
+// Process all .char-img on a container after render
+async function processCharImgs(root) {
+  root = root || document;
+  const imgs = root.querySelectorAll('img.char-img[src]');
+  for (const img of imgs) {
+    if (img.dataset.transparentized === '1') continue;
+    const orig = img.getAttribute('src');
+    img.dataset.transparentized = 'pending';
+    const newSrc = await loadTransparentImage(orig);
+    img.src = newSrc;
+    img.dataset.transparentized = '1';
+  }
+}
+
+// Load char image as bitmap for canvas rendering (already transparency-keyed)
+const _bitmapCache = new Map();
+async function loadCharBitmap(url) {
+  if (_bitmapCache.has(url)) return _bitmapCache.get(url);
+  const transUrl = await loadTransparentImage(url);
+  const blob = await (await fetch(transUrl)).blob();
+  const bm = await createImageBitmap(blob);
+  _bitmapCache.set(url, bm);
+  return bm;
+}
+
+// ===== HELPERS =====
+function haversine(lat1, lon1, lat2, lon2) {
+  const R = 6371e3;
+  const φ1 = lat1 * Math.PI/180, φ2 = lat2 * Math.PI/180;
+  const Δφ = (lat2-lat1) * Math.PI/180, Δλ = (lon2-lon1) * Math.PI/180;
+  const a = Math.sin(Δφ/2)**2 + Math.cos(φ1)*Math.cos(φ2)*Math.sin(Δλ/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+function getDayKey(d) {
+  const t = (d instanceof Date ? d : (typeof d === 'number' ? new Date(d) : new Date())).getTime();
+  return Math.floor(t / DAY_MS);
+}
+function formatTimeEST(date) {
+  const d = date || new Date();
+  try {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric', day: 'numeric', year: '2-digit', hour: 'numeric', minute: '2-digit', hour12: true });
+    const p = {}; fmt.formatToParts(d).forEach(x => p[x.type] = x.value);
+    return `${p.month}/${p.day}/${p.year}: ${p.hour}:${p.minute}${p.dayPeriod.toUpperCase()} EST`;
+  } catch(e){ return d.toLocaleString(); }
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getInitials(n){if(!n)return'??';return n.split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2)}
+function fmtCash(n){if(n>=1e9)return (n/1e9).toFixed(1)+'B';if(n>=1e6)return (n/1e6).toFixed(1)+'M';if(n>=1e3)return (n/1e3).toFixed(1)+'K';return Math.floor(n).toString()}
+function isInIframe(){try{return window.self!==window.top}catch(e){return true}}
+function charImg(charKey, cls){
+  const c = CHARACTERS[charKey]; if (!c) return '';
+  return `<img src="${c.img}" alt="${escapeHtml(c.name)}" class="${cls || 'char-img'}" loading="lazy">`;
+}
+function getWeekStart(date){
+  const d = date ? new Date(date) : new Date();
+  d.setHours(0,0,0,0); d.setDate(d.getDate() - d.getDay());
+  return d.getTime();
+}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}
+
+function totalUnits() {
+  return (userData?.businesses || []).reduce((s, b) => s + (b.count || 0), 0);
+}
+function npcRatio() {
+  const u = totalUnits();
+  if (u <= 0) return 0;
+  const npcs = userData?.npcs || 0;
+  if (npcs <= 0) return 0;
+  return Math.min(1, npcs / u);
+}
+function maxIncomePerHour() {
+  const list = userData?.businesses || [];
+  return list.reduce((sum, b) => sum + (BUSINESSES[b.id]?.incomePerHrPerUnit || 0) * (b.count || 0), 0);
+}
+function totalIncomePerHour() {
+  return Math.floor(maxIncomePerHour() * npcRatio());
+}
+
+// ===== AUTH =====
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    currentUser = user;
+    await loadOrInitUser();
+    showKeyIn();
+  } else {
+    document.getElementById('bottomNav').style.display = 'none';
+    showLoginScreen();
+  }
+});
+
+window.handleLogin = async () => {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  try { await signInWithEmailAndPassword(auth, email, password); }
+  catch (e) { toast(e.message); }
+};
+window.handleSignup = async () => {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  try { await createUserWithEmailAndPassword(auth, email, password); }
+  catch (e) { toast(e.message); }
+};
+window.logout = () => {
+  if (timeTickInterval) clearInterval(timeTickInterval);
+  if (buildTickInterval) clearInterval(buildTickInterval);
+  signOut(auth);
+};
+
+function freshUser(name) {
+  return {
+    email: currentUser.email,
+    name: name || (currentUser.email || 'Player').split('@')[0],
+    npcs: 0,
+    cash: STARTING_CASH,
+    characters: ['chris'],          // Chris auto-equipped at signup so they have a sprite on the map
+    activeCharacter: 'chris',
+    activeBuild: null,
+    lastCheckIn: 0,
+    lastGym: null,
+    cosmetics: { chains: [], tattoos: [], poses: [], props: [] },
+    weeklyCash: 0,
+    weekStart: getWeekStart(),
+    lastIncomeTick: Date.now(),
+    schemaVersion: SCHEMA_VERSION,
+    createdAt: Date.now(),
+    pickedFirstBusiness: false,
+    businesses: [],                // [{id:'gym', count:1, slot:0}]
+    premiumOwned: [],              // ['fabio','nora'] — granted via IAP, still must be built
+    mapPos: { x: 36, y: 36 }
+  };
+}
+
+async function loadOrInitUser() {
+  const ref = doc(db, 'users', currentUser.uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) {
+    userData = freshUser();
+    await setDoc(ref, userData);
+  } else {
+    const d = snap.data();
+    if (d.schemaVersion !== SCHEMA_VERSION) {
+      userData = freshUser(d.name);
+      await setDoc(ref, userData);
+      console.log('[GYES] migrated user to schema v' + SCHEMA_VERSION);
+    } else {
+      userData = d;
+    }
+  }
+  await applyIncomeOnLoad();
+  await applyWeeklyReset();
+}
+
+// ===== INCOME (business-driven, NPC-gated, with level tracking) =====
+async function applyIncomeOnLoad() {
+  // Defensive: existing users may not have lifetimeCash yet
+  if (typeof userData.lifetimeCash !== 'number') userData.lifetimeCash = userData.cash || 0;
+  const rate = totalIncomePerHour();
+  if (rate <= 0) {
+    userData.lastIncomeTick = Date.now();
+    return;
+  }
+  const now = Date.now();
+  const ticks = Math.floor((now - (userData.lastIncomeTick || now)) / INCOME_TICK_MS);
+  if (ticks <= 0) return;
+  const earned = ticks * rate;
+  const newTickAt = (userData.lastIncomeTick || now) + ticks * INCOME_TICK_MS;
+  const prevLevel = getLevel(userData.lifetimeCash).level;
+  userData.cash         = (userData.cash || 0) + earned;
+  userData.weeklyCash   = (userData.weeklyCash || 0) + earned;
+  userData.lifetimeCash = (userData.lifetimeCash || 0) + earned;
+  userData.lastIncomeTick = newTickAt;
+  const newLevel = getLevel(userData.lifetimeCash).level;
+  await updateDoc(doc(db, 'users', currentUser.uid), {
+    cash: userData.cash,
+    weeklyCash: userData.weeklyCash,
+    lifetimeCash: userData.lifetimeCash,
+    lastIncomeTick: newTickAt
+  });
+  if (newLevel > prevLevel) celebrateLevelUp(newLevel);
+}
+
+function celebrateLevelUp(level) {
+  const tier = LEVELS.find(l => l.level === level) || LEVELS[0];
+  const cap = npcCapForLevel(level);
+  toast(`⭐ LEVEL UP — ${tier.name.toUpperCase()} (NPC cap → ${cap})`);
+}
+
+async function applyWeeklyReset() {
+  const cw = getWeekStart();
+  if ((userData.weekStart || 0) < cw) {
+    userData.weeklyCash = 0; userData.weekStart = cw;
+    await updateDoc(doc(db, 'users', currentUser.uid), { weeklyCash: 0, weekStart: cw });
+  }
+}
+
+// ===== BUILD QUEUE =====
+function getBuildStage(ab){if(!ab)return 0;return Math.min(3, Math.floor((Date.now()-ab.startTime)/BUILD_STAGE_MS))}
+function buildEtaMs(ab){if(!ab)return 0;const total=3*BUILD_STAGE_MS;return Math.max(0,total-(Date.now()-ab.startTime))}
+function buildPct(ab){if(!ab)return 0;return Math.min(100,((Date.now()-ab.startTime)/(3*BUILD_STAGE_MS))*100)}
+
+async function claimBuild() {
+  const ab = userData.activeBuild;
+  if (!ab || getBuildStage(ab) < 3) return;
+  const newChars = [...new Set([...(userData.characters || []), ab.name])];
+  await updateDoc(doc(db, 'users', currentUser.uid), { activeBuild: null, characters: newChars });
+  userData.activeBuild = null; userData.characters = newChars;
+  showBuildCompleteCelebration(ab.name);
+}
+window.claimBuild = claimBuild;
+
+function showBuildCompleteCelebration(charName) {
+  const char = CHARACTERS[charName];
+  const overlay = document.createElement('div');
+  overlay.className = 'celebrate-overlay';
+  let confetti = '';
+  for (let i = 0; i < 30; i++) {
+    const left = Math.random()*100, delay = Math.random()*2;
+    const colors = ['#ff006e','#00f0ff','#ff10f0','#ffd700'];
+    confetti += `<div class="confetti" style="left:${left}%;background:${colors[i%4]};animation-delay:${delay}s"></div>`;
+  }
+  overlay.innerHTML = `
+    ${confetti}
+    <div class="celebrate-content">
+      <div class="celebrate-title">BUILD COMPLETE</div>
+      <div class="celebrate-sub">${escapeHtml(char.name)} unlocked</div>
+      <div class="celebrate-portrait">${charImg(charName)}</div>
+      <div class="celebrate-actions">
+        <button class="btn-secondary" onclick="window.equipLater()" data-testid="equip-later">Equip Later</button>
+        <button onclick="window.equipNow('${charName}')" data-testid="equip-now">Equip Now</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  processCharImgs(overlay);
+}
+window.equipLater = () => { document.querySelector('.celebrate-overlay')?.remove(); showDashboard(); };
+window.equipNow = async (charName) => {
+  await updateDoc(doc(db, 'users', currentUser.uid), { activeCharacter: charName });
+  userData.activeCharacter = charName;
+  document.querySelector('.celebrate-overlay')?.remove();
+  toast(`Equipped ${CHARACTERS[charName].name}`); showDashboard();
+};
+
+// ===== UI: LOGIN / KEY-IN =====
+function showLoginScreen() {
+  document.getElementById('app').innerHTML = `
+    <div class="login-screen">
+      <div class="login-logo">GYES</div>
+      <div class="login-tag">Gym · Yield · Empire</div>
+      <div class="login-form">
+        <input id="email" type="email" placeholder="Email" data-testid="login-email-input" autocomplete="email">
+        <input id="password" type="password" placeholder="Password" data-testid="login-password-input" autocomplete="current-password">
+        <button onclick="window.handleLogin()" data-testid="login-submit-button">Login</button>
+        <button class="btn-secondary" onclick="window.handleSignup()" data-testid="signup-submit-button">Sign Up</button>
+      </div>
+    </div>`;
+}
+function showKeyIn() {
+  document.getElementById('app').innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:center;min-height:80vh;flex-direction:column">
+      <div class="login-logo" style="animation:dropIn 0.6s">GYES</div>
+      <div class="login-tag">Gym · Yield · Empire</div>
+    </div>`;
+  setTimeout(() => {
+    showDashboard();
+    if (!userData.pickedFirstBusiness) showBusinessPicker();
+  }, 1200);
+}
+
+// ===== BUSINESS PICKER (first-time onboarding) =====
+function showBusinessPicker() {
+  const modal = document.createElement('div');
+  modal.innerHTML = `
+    <div class="modal-overlay">
+      <div class="modal" data-testid="business-picker-modal">
+        <h3>PICK YOUR FIRST BUSINESS</h3>
+        <div style="text-align:center;color:var(--gold2);font-size:11px;letter-spacing:2px;margin-bottom:16px">$${fmtCash(userData.cash)} STARTING CASH</div>
+        ${Object.entries(BUSINESSES).map(([id, b]) => {
+          const cls = id === 'juice' ? 'biz-pick juice' : 'biz-pick';
+          const affordable = (userData.cash || 0) >= b.cost;
+          return `
+          <div class="${cls}" ${affordable ? `onclick="window.pickFirstBusiness('${id}')"` : 'style="opacity:0.5;cursor:not-allowed"'} data-testid="biz-${id}">
+            <div class="biz-pick-head">
+              <div class="biz-pick-icon">${b.icon}</div>
+              <div>
+                <div class="biz-pick-name">${b.name}</div>
+                <div class="biz-pick-cost">$${fmtCash(b.cost)} TO PLACE · +$${b.incomePerHrPerUnit}/HR PER ${b.unitLabel.toUpperCase()}</div>
+              </div>
+            </div>
+            <div class="biz-pick-desc">${b.desc}${affordable ? ' Starts with 1 ' + b.unitLabel + '.' : ' (locked — earn more cash first)'}</div>
+          </div>`;
+        }).join('')}
+        <div style="font-size:10px;color:var(--text2);text-align:center;letter-spacing:1.5px;margin-top:12px;line-height:1.5">The other businesses unlock later for in-game cash. Never IRL money.</div>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+window.pickFirstBusiness = async (id) => {
+  const biz = BUSINESSES[id]; if (!biz) return;
+  if ((userData.cash || 0) < biz.cost) { toast('Need $' + fmtCash(biz.cost)); return; }
+  const slot = 0;
+  const businesses = [{ id, count: 1, slot, placedAt: Date.now() }];
+  const newCash = userData.cash - biz.cost;
+  await updateDoc(doc(db, 'users', currentUser.uid), {
+    cash: newCash, businesses, pickedFirstBusiness: true, lastIncomeTick: Date.now()
+  });
+  userData.cash = newCash; userData.businesses = businesses;
+  userData.pickedFirstBusiness = true; userData.lastIncomeTick = Date.now();
+  document.querySelector('.modal-overlay')?.remove();
+  toast(`${biz.name} placed! +$${biz.incomePerHrPerUnit}/hr`);
+  currentScreen = 'world'; showDashboard();
+};
+
+function renderLevelStrip() {
+  const lifetime = userData.lifetimeCash || 0;
+  const cur = getLevel(lifetime);
+  const next = cur.next;
+  const pct = next
+    ? Math.max(0, Math.min(100, ((lifetime - cur.minCash) / (next.minCash - cur.minCash)) * 100))
+    : 100;
+  const toNext = next ? next.minCash - lifetime : 0;
+  return `
+    <div class="level-strip" data-testid="level-strip">
+      <div class="level-strip-row">
+        <div class="level-num">LV ${cur.level}</div>
+        <div class="level-tier">${cur.name.toUpperCase()}</div>
+        <div class="level-meta">${next ? '$' + fmtCash(toNext) + ' to ' + next.name : 'MAX TIER'}</div>
+      </div>
+      <div class="level-bar"><div class="level-bar-fill" style="width:${pct}%"></div></div>
+    </div>`;
+}
+
+// ===== DASHBOARD =====
+function showDashboard() {
+  const offlineHTML = !navigator.onLine ? '<div class="offline">Offline Mode</div>' : '';
+  document.getElementById('app').innerHTML = `
+    ${offlineHTML}
+    <div class="header-row">
+      <div class="header-left"><h1>GYES</h1></div>
+      <div class="header-right"></div>
+    </div>
+    <div class="time-bar" data-testid="time-bar">
+      <span class="time-now" id="timeNow">${formatTimeEST()}</span>
+      <span class="test-badge">${TEST_FAST_TIME ? '⚡30s=1d' : ''}${TEST_FAST_TIME && TEST_BIG_RADIUS ? ' · ' : ''}${TEST_BIG_RADIUS ? '📍3mi' : ''} · ${APP_VERSION}</span>
+    </div>
+    <div class="user-row">
+      <div class="avatar-initials">${getInitials(userData.name)}</div>
+      <div class="editable-name" onclick="window.editName()" data-testid="user-name-display">${escapeHtml(userData.name)}</div>
+      <button class="logout" onclick="window.logout()" data-testid="logout-button">Logout</button>
+    </div>
+    ${renderLevelStrip()}
+    <div id="screenContainer">${renderCurrentScreen()}</div>`;
+  document.getElementById('bottomNav').style.display = 'flex';
+  document.getElementById('bottomNav').innerHTML = renderBottomNav();
+  startTimeTick();
+  startBuildTick();
+  // Post-render hooks
+  processCharImgs(document.getElementById('screenContainer'));
+  if (currentScreen === 'world') initWorldCanvas();
+  else stopWorldLoop();
+}
+
+function renderBottomNav() {
+  const tabs = [
+    { id: 'gym', icon: '💪', label: 'Gym' },
+    { id: 'shop', icon: '🛍️', label: 'Shop' },
+    { id: 'world', icon: '🌆', label: 'World' },
+    { id: 'portfolio', icon: '📁', label: 'Portfolio' },
+    { id: 'board', icon: '🏆', label: 'Board' }
+  ];
+  return tabs.map(t => `
+    <button class="nav-btn ${currentScreen === t.id ? 'active' : ''}" onclick="window.switchScreen('${t.id}')" data-testid="nav-${t.id}">
+      <span class="nav-icon">${t.icon}</span><span class="nav-label">${t.label}</span>
+    </button>`).join('');
+}
+window.switchScreen = (s) => { currentScreen = s; showDashboard(); };
+
+function renderCurrentScreen() {
+  switch (currentScreen) {
+    case 'gym': return renderGymScreen();
+    case 'shop': return renderShopScreen();
+    case 'world': return renderWorldScreen();
+    case 'portfolio': return renderPortfolioScreen();
+    case 'board': return renderBoardScreen();
+    default: return renderGymScreen();
+  }
+}
+
+function renderCashBar() {
+  const rate = totalIncomePerHour();
+  const maxRate = maxIncomePerHour();
+  const units = totalUnits();
+  const npcs = userData?.npcs || 0;
+  const noBiz = maxRate === 0;
+  const noNpcs = !noBiz && npcs <= 0;
+  const understaffed = !noBiz && !noNpcs && npcs < units;
+  let rateText;
+  if (noBiz)         rateText = 'Pick a business';
+  else if (noNpcs)   rateText = '<span style="color:#ff8a8a">Need NPCs · check in @ gym</span>';
+  else if (understaffed) rateText = `+$${fmtCash(rate)} <span style="color:#ffb86c;font-size:11px">(${npcs}/${units} staffed)</span>`;
+  else               rateText = '+$' + fmtCash(rate);
+  return `
+    <div class="cash-bar" data-testid="cash-bar">
+      <div><div class="cash-label">CASH</div><div class="cash-value" id="cashValue">$${fmtCash(userData.cash || 0)}</div></div>
+      <div style="text-align:right">
+        <div class="cash-label">/HR</div>
+        <div class="cash-rate">${rateText}</div>
+      </div>
+    </div>`;
+}
+
+// ===== GYM SCREEN =====
+function renderGymScreen() {
+  const today = getDayKey();
+  const lastCheckIn = userData.lastCheckIn || 0;
+  const checkedToday = lastCheckIn > 0 && getDayKey(new Date(lastCheckIn)) === today;
+  const hasBuild = !!userData.activeBuild;
+  return `
+    ${renderCashBar()}
+    <div class="card">
+      <div class="label">📍 GYM CHECK-IN</div>
+      <div style="text-align:center;color:var(--text2);font-size:11px;letter-spacing:1.5px;margin-bottom:10px">${checkedToday ? 'Already checked in this cycle' : 'Verify location to claim reward'}</div>
+      ${userData.lastGym && checkedToday ? `<div style="text-align:center;color:var(--gold2);font-size:12px;letter-spacing:1.5px;margin-bottom:8px;text-shadow:0 0 8px rgba(0,240,255,0.4)">Today @ ${escapeHtml(userData.lastGym)}</div>` : ''}
+      <button ${checkedToday || hasBuild ? 'disabled' : ''} onclick="window.startCheckIn()" data-testid="checkin-button">
+        ${hasBuild ? '🔒 Finish Current Build First' : (checkedToday ? '✓ Checked In' : "📍 I'm At Gym")}
+      </button>
+    </div>
+    ${hasBuild ? renderBuildQueue() : ''}
+    <div class="card">
+      <div class="label">STATS</div>
+      <div class="stat-row"><span>Cash / Hour</span><span class="stat-val">$${fmtCash(totalIncomePerHour())}${maxIncomePerHour() > totalIncomePerHour() ? ` <span style="color:#ffb86c;font-size:10px">(of $${fmtCash(maxIncomePerHour())} max)</span>` : ''}</span></div>
+      <div class="stat-row"><span>Workforce</span><span class="stat-val">${userData.npcs || 0} NPC / ${totalUnits()} unit${totalUnits()===1?'':'s'}</span></div>
+      <div class="stat-row"><span>Businesses</span><span class="stat-val">${(userData.businesses||[]).length}/${Object.keys(BUSINESSES).length}</span></div>
+      <div class="stat-row"><span>Characters Owned</span><span class="stat-val">${(userData.characters || []).length}/${Object.keys(CHARACTERS).length}</span></div>
+      <div class="stat-row"><span>NPCs</span><span class="stat-val">${userData.npcs||0}/${effectiveNpcCap()}</span></div>
+      <div class="stat-row"><span>Weekly Cash</span><span class="stat-val">$${fmtCash(userData.weeklyCash || 0)}</span></div>
+    </div>`;
+}
+
+function renderBuildQueue() {
+  const ab = userData.activeBuild;
+  if (!ab) return '';
+  const stage = getBuildStage(ab);
+  const char = CHARACTERS[ab.name];
+  const charName = char?.name || ab.name;
+  const stageLabels = ['Legs building...', 'Torso building...', 'Final polish...'];
+  const pct = buildPct(ab);
+  const isComplete = stage >= 3;
+  const eta = buildEtaMs(ab);
+  const etaSec = Math.ceil(eta / 1000);
+  const maskPct = [100, 67, 34, 0][Math.min(stage, 3)];
+  return `
+    <div class="card build-queue-card" data-testid="build-queue">
+      <div class="label">🔨 BUILD QUEUE${isComplete ? ' · COMPLETE' : ''}</div>
+      <div class="build-name">${escapeHtml(charName)}</div>
+      <div class="build-portrait">
+        <div class="char-portrait-wrap">
+          <div class="char-portrait-svg">${charImg(ab.name)}</div>
+          <div class="char-portrait-mask" style="height:${maskPct}%"></div>
+        </div>
+      </div>
+      <div class="build-stage-label">${isComplete ? '🎉 READY TO CLAIM' : stageLabels[stage]}</div>
+      <div class="build-progress-bar"><div class="build-progress-fill" style="width:${pct}%"></div></div>
+      <div class="build-progress">${stage}/3</div>
+      <div class="build-eta">${isComplete ? '' : `Next stage in ${etaSec}s`}</div>
+      ${isComplete ? '<button onclick="window.claimBuild()" class="btn-build" data-testid="claim-build">🎉 Claim Reward</button>' : ''}
+    </div>`;
+}
+
+// ===== CHECK-IN FLOW =====
+window.startCheckIn = () => {
+  if (userData.activeBuild) { toast('Finish current build first'); return; }
+  const today = getDayKey();
+  if (userData.lastCheckIn > 0 && getDayKey(new Date(userData.lastCheckIn)) === today) { toast('Already checked in today'); return; }
+  attemptGps();
+};
+
+function attemptGps() {
+  if (!navigator.geolocation) { showGpsHelp('no-gps'); return; }
+  if (!window.isSecureContext) { showGpsHelp('no-https'); return; }
+  if (isInIframe()) { showGpsHelp('iframe'); return; }
+  toast('Locating...');
+  navigator.geolocation.getCurrentPosition(pos => {
+    const { latitude: lat, longitude: lng } = pos.coords;
+    let closest = null, dist = Infinity;
+    PUBLIC_GYMS.forEach(g => { const d = haversine(lat, lng, g.lat, g.lng); if (d < dist) { dist = d; closest = g; } });
+    if (dist < RADIUS_M) onGymVerified(closest);
+    else toast(`No gym within ${TEST_BIG_RADIUS ? '3 miles' : '200m'}`);
+  }, err => {
+    if (err.code === 1) showGpsHelp('denied');
+    else if (err.code === 2) showGpsHelp('unavailable');
+    else if (err.code === 3) showGpsHelp('timeout');
+    else toast('GPS: ' + err.message);
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+}
+
+window.useTestLocation = (idx) => {
+  document.querySelector('.modal-overlay')?.remove();
+  onGymVerified(PUBLIC_GYMS[idx]);
+};
+
+function showGpsHelp(reason) {
+  const inIframe = isInIframe();
+  const reasonText = {
+    'denied':'Location permission was <b>denied</b>.',
+    'iframe':'You are inside the Emergent preview <b>iframe</b>, which blocks GPS.',
+    'unavailable':'Location is currently <b>unavailable</b>.',
+    'timeout':'Location request <b>timed out</b>.',
+    'no-gps':'<b>Geolocation not supported</b> on this device.',
+    'no-https':'GPS requires <b>HTTPS</b>.'
+  }[reason] || 'Location could not be obtained.';
+  const openUrl = window.location.href.split('?')[0];
+  const modal = document.createElement('div');
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)this.remove()">
+      <div class="modal" data-testid="gps-help-modal">
+        <h3>📍 LOCATION BLOCKED</h3>
+        <div style="font-size:13px;line-height:1.5;color:var(--text);margin-bottom:14px">${reasonText}</div>
+        ${inIframe ? `
+          <div style="font-size:12px;color:var(--gold2);background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.3);padding:10px;border-radius:6px;margin-bottom:14px;line-height:1.5"><b>Fix:</b> Open the app in its own tab — preview iframe blocks GPS.</div>
+          <a href="${openUrl}" target="_blank" rel="noopener" style="display:block;text-decoration:none"><button data-testid="open-new-tab-btn">🚀 Open in New Tab</button></a>
+        ` : `
+          <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:14px"><b>iOS:</b> Settings → Safari → Location → Allow<br><b>Chrome:</b> Lock icon → Site Settings → Location → Allow</div>
+        `}
+        ${TEST_BIG_RADIUS ? `
+          <div style="font-size:10px;text-transform:uppercase;color:var(--gold2);letter-spacing:2.5px;margin:18px 0 8px;text-align:center;font-weight:700">⚡ TEST OVERRIDE</div>
+          ${PUBLIC_GYMS.map((g,i) => `<button class="btn-secondary gps-list-btn" onclick="window.useTestLocation(${i})" data-testid="test-loc-${i}">📍 ${escapeHtml(g.name)}</button>`).join('')}
+        ` : ''}
+        <button class="btn-secondary" style="margin-top:14px" onclick="document.querySelector('.modal-overlay').remove()" data-testid="gps-help-close">Close</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+function onGymVerified(gym) {
+  _pendingGym = gym;
+  const npcMaxed = (userData.npcs || 0) >= effectiveNpcCap();
+  const modal = document.createElement('div');
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)window.cancelReward()">
+      <div class="modal" data-testid="reward-modal">
+        <h3>📍 ${escapeHtml(gym.name)}</h3>
+        <div style="text-align:center;color:var(--gold2);font-size:11px;letter-spacing:2px;margin-bottom:14px">PICK ONE REWARD</div>
+        <div class="reward-option" onclick="window.pickCharReward()" data-testid="reward-character">
+          <div class="reward-icon">🔨</div>
+          <div class="reward-text">
+            <div class="reward-title">NEW CHARACTER</div>
+            <div class="reward-desc">Start a 3-stage build queue. ${TEST_FAST_TIME ? '~30s' : '3 hours'} to complete. Unlocks new character on completion.</div>
+          </div>
+        </div>
+        <div class="reward-option npc ${npcMaxed ? 'disabled' : ''}" onclick="${npcMaxed ? '' : 'window.pickNpcReward()'}" data-testid="reward-npc">
+          <div class="reward-icon">${npcMaxed ? '🔒' : '👥'}</div>
+          <div class="reward-text">
+            <div class="reward-title">+5 NPCS ${npcMaxed ? '(MAXED)' : '(INSTANT)'}</div>
+            <div class="reward-desc">${npcMaxed ? 'You hit the 50/50 cap. Pick a character build instead.' : '+5 NPCs added to your world. They wander the streets and fill your businesses.'}</div>
+          </div>
+        </div>
+        <button class="btn-secondary" style="margin-top:12px" onclick="window.cancelReward()" data-testid="reward-cancel">Cancel</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+window.cancelReward = () => { _pendingGym = null; document.querySelector('.modal-overlay')?.remove(); };
+
+window.pickCharReward = () => {
+  // Buildable = free chars + premium chars the player has paid to unlock — in either case, not yet built
+  const owned = userData.characters || [];
+  const premiumOwned = userData.premiumOwned || [];
+  const buildable = Object.keys(CHARACTERS).filter(k => {
+    if (owned.includes(k)) return false;
+    const c = CHARACTERS[k];
+    return c.tier === 'free' || premiumOwned.includes(k);
+  });
+  document.querySelector('.modal-overlay')?.remove();
+  if (buildable.length === 0) { toast('All available characters built! Buy a premium in Shop → Characters.'); _pendingGym = null; return; }
+  const gym = _pendingGym;
+  const modal = document.createElement('div');
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)window.cancelReward()">
+      <div class="modal" data-testid="char-pick-modal">
+        <h3>PICK BUILD TARGET</h3>
+        <div style="text-align:center;color:var(--gold2);font-size:11px;letter-spacing:2px;margin-bottom:6px">@ ${escapeHtml(gym.name)}</div>
+        <div class="char-pick-grid">
+          ${buildable.map(k => `
+            <div class="char-pick" onclick="window.startBuild('${k}')" data-testid="pick-${k}">
+              <div class="char-pick-svg">${charImg(k)}</div>
+              <div class="char-pick-name">${escapeHtml(CHARACTERS[k].name)}${CHARACTERS[k].tier==='premium'?' 👑':''}</div>
+            </div>`).join('')}
+        </div>
+        <button class="btn-secondary" onclick="window.cancelReward()" data-testid="char-pick-cancel">Cancel</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+  processCharImgs(modal);
+};
+
+window.startBuild = async (charName) => {
+  const gym = _pendingGym; _pendingGym = null;
+  document.querySelector('.modal-overlay')?.remove();
+  const ab = { type: 'character', name: charName, startTime: Date.now() };
+  await updateDoc(doc(db, 'users', currentUser.uid), { activeBuild: ab, lastCheckIn: Date.now(), lastGym: gym?.name || null });
+  userData.activeBuild = ab; userData.lastCheckIn = Date.now(); userData.lastGym = gym?.name || null;
+  toast(`Build started: ${CHARACTERS[charName].name}`); showDashboard();
+};
+
+window.pickNpcReward = async () => {
+  const gym = _pendingGym; _pendingGym = null;
+  document.querySelector('.modal-overlay')?.remove();
+  const newNpcs = Math.min(effectiveNpcCap(), (userData.npcs || 0) + NPC_PER_CHECKIN);
+  const added = newNpcs - (userData.npcs || 0);
+  await updateDoc(doc(db, 'users', currentUser.uid), {
+    npcs: newNpcs, lastCheckIn: Date.now(), lastGym: gym?.name || null
+  });
+  userData.npcs = newNpcs; userData.lastCheckIn = Date.now(); userData.lastGym = gym?.name || null;
+  toast(`+${added} NPCs walking the streets`); showDashboard();
+};
+
+// ===== SHOP =====
+function renderShopScreen() {
+  return `
+    ${renderCashBar()}
+    <div class="shop-tabs">
+      <button class="shop-tab ${currentShopTab === 'drip' ? 'active' : ''}" onclick="window.setShopTab('drip')" data-testid="shop-tab-drip">💎 DRIP</button>
+      <button class="shop-tab ${currentShopTab === 'biz' ? 'active' : ''}" onclick="window.setShopTab('biz')" data-testid="shop-tab-biz">🏢 BIZ</button>
+      <button class="shop-tab ${currentShopTab === 'chars' ? 'active' : ''}" onclick="window.setShopTab('chars')" data-testid="shop-tab-chars">👑 CHARACTERS</button>
+    </div>
+    ${currentShopTab === 'drip' ? renderDripShop() : currentShopTab === 'biz' ? renderBizShop() : renderCharsShop()}`;
+}
+window.setShopTab = (t) => { currentShopTab = t; showDashboard(); };
+
+function renderDripShop() {
+  return COSMETICS.map(c => {
+    const owned = (userData.cosmetics?.[c.type] || []).includes(c.id);
+    const canAfford = (userData.cash || 0) >= c.cost;
+    return `
+      <div class="shop-item">
+        <div class="shop-item-icon">${c.icon}</div>
+        <div class="shop-item-info">
+          <div class="shop-item-name">${c.name}</div>
+          <div class="shop-item-desc">${c.desc}</div>
+          <div class="shop-item-price">$${fmtCash(c.cost)} CASH</div>
+        </div>
+        <button ${owned || !canAfford ? 'disabled' : ''} onclick="window.buyCosmetic('${c.id}')" data-testid="buy-${c.id}">
+          ${owned ? '✓ Owned' : (canAfford ? 'Buy' : 'Need $' + fmtCash(c.cost - (userData.cash || 0)))}
+        </button>
+      </div>`;
+  }).join('');
+}
+
+function renderBizShop() {
+  return Object.entries(BUSINESSES).map(([id, b]) => {
+    const mine = (userData.businesses || []).find(x => x.id === id);
+    const owned = !!mine;
+    const upgradeCost = b.cost; // same cost per additional unit for V1
+    const canAfford = (userData.cash || 0) >= (owned ? upgradeCost : b.cost);
+    return `
+      <div class="shop-item">
+        <div class="shop-item-icon">${b.icon}</div>
+        <div class="shop-item-info">
+          <div class="shop-item-name">${b.name}${owned ? ` · x${mine.count}` : ''}</div>
+          <div class="shop-item-desc">${b.desc}</div>
+          <div class="shop-item-price">$${fmtCash(owned ? upgradeCost : b.cost)} ${owned ? '+1 ' + b.unitLabel.toUpperCase() : 'TO PLACE'}</div>
+        </div>
+        <button ${!canAfford ? 'disabled' : ''} onclick="window.buyBusiness('${id}')" data-testid="buy-${id}">
+          ${owned ? (canAfford ? '+1' : 'Need $' + fmtCash(upgradeCost - (userData.cash || 0))) : (canAfford ? 'Place' : 'Need $' + fmtCash(b.cost - (userData.cash || 0)))}
+        </button>
+      </div>`;
+  }).join('');
+}
+
+window.buyBusiness = async (id) => {
+  const b = BUSINESSES[id]; if (!b) return;
+  const list = [...(userData.businesses || [])];
+  const idx = list.findIndex(x => x.id === id);
+  const cost = b.cost;
+  if ((userData.cash || 0) < cost) { toast('Not enough Cash'); return; }
+  await applyIncomeOnLoad();
+  if (idx >= 0) list[idx] = { ...list[idx], count: (list[idx].count || 0) + 1 };
+  else {
+    // pick the next free corner slot (0 NW, 1 NE, 2 SE, 3 SW)
+    const used = new Set(list.map(x => x.slot));
+    let slot = 0; while (used.has(slot) && slot < 4) slot++;
+    list.push({ id, count: 1, slot, placedAt: Date.now() });
+  }
+  const newCash = userData.cash - cost;
+  await updateDoc(doc(db, 'users', currentUser.uid), { businesses: list, cash: newCash, lastIncomeTick: Date.now() });
+  userData.businesses = list; userData.cash = newCash; userData.lastIncomeTick = Date.now();
+  toast(`${b.name} +1 ${b.unitLabel}!`); showDashboard();
+};
+
+function renderCharsShop() {
+  const premiumChars = Object.entries(CHARACTERS).filter(([k, c]) => c.tier === 'premium');
+  const owned = userData.premiumOwned || [];
+  return `
+    <div style="text-align:center;color:var(--gold2);font-size:11px;letter-spacing:2px;margin-bottom:14px;line-height:1.5">
+      ${TEST_PAYMENTS ? '⚡ TEST MODE — PURCHASES FAKED' : 'PREMIUM CHARACTER UNLOCKS'}<br>
+      <span style="font-size:9px;color:var(--text2)">Anti-whale: still requires 3-stage gym build to equip</span>
+    </div>
+    ${premiumChars.map(([k, c]) => {
+      const isOwned = owned.includes(k);
+      const isBuilt = (userData.characters || []).includes(k);
+      let btnLabel, btnAttrs, testid = `buy-${k}`;
+      if (isBuilt) { btnLabel = '✓ Built'; btnAttrs = 'disabled'; }
+      else if (isOwned) { btnLabel = 'Build @ Gym'; btnAttrs = 'disabled title="Visit gym, pick character build"'; }
+      else { btnLabel = `Buy for $${c.price.toFixed(2)}`; btnAttrs = `onclick="window.buyPremiumChar('${k}')"`; }
+      return `
+        <div class="shop-item">
+          <div class="shop-item-icon" style="padding:0;overflow:hidden">${charImg(k, 'char-img')}</div>
+          <div class="shop-item-info">
+            <div class="shop-item-name">${escapeHtml(c.name)} <span class="premium-tag">PREMIUM</span></div>
+            <div class="shop-item-desc">${escapeHtml(c.tagline || '')}. ${isOwned && !isBuilt ? 'Unlocked! Visit gym → pick character to start the 3-stage build.' : 'Unlocks ' + escapeHtml(c.name) + ' for the gym build queue. Still needs 3-stage build.'}</div>
+            <div class="shop-item-price">$${c.price.toFixed(2)} USD</div>
+          </div>
+          <button data-testid="${testid}" ${btnAttrs}>${btnLabel}</button>
+        </div>`;
+    }).join('')}
+    <div style="text-align:center;color:var(--text2);font-size:10px;letter-spacing:2px;line-height:1.6;padding:18px 14px;border:1px dashed rgba(255,0,110,0.2);border-radius:8px;margin-top:8px">
+      IRL $ UNLOCKS BUILD ACCESS ONLY.<br>NEVER PAY-TO-WIN. NEVER SKIP GYM.<br>${TEST_PAYMENTS ? 'Flip TEST_PAYMENTS=false to wire real IAP.' : ''}
+    </div>`;
+}
+
+async function startCheckout(charKey) {
+  // TODO: wire Stripe / Apple IAP / Google Play Billing here at launch.
+  // The button will route here when TEST_PAYMENTS=false.
+  toast('Real checkout not wired yet. Flip TEST_PAYMENTS=true for testing.');
+}
+
+window.buyPremiumChar = async (charKey) => {
+  const c = CHARACTERS[charKey];
+  if (!c || c.tier !== 'premium') return;
+  if (!TEST_PAYMENTS) { return startCheckout(charKey); }
+  const owned = [...(userData.premiumOwned || [])];
+  if (owned.includes(charKey)) { toast('Already unlocked'); return; }
+  owned.push(charKey);
+  await updateDoc(doc(db, 'users', currentUser.uid), { premiumOwned: owned });
+  userData.premiumOwned = owned;
+  toast(`Test Purchase Success — ${c.name} unlocked. Build at gym.`);
+  showDashboard();
+};
+
+window.buyCosmetic = async (id) => {
+  const item = COSMETICS.find(x => x.id === id);
+  if (!item) return;
+  if ((userData.cash || 0) < item.cost) { toast('Not enough Cash'); return; }
+  const cosmetics = userData.cosmetics || { chains: [], tattoos: [], poses: [], props: [] };
+  if (!cosmetics[item.type]) cosmetics[item.type] = [];
+  if (cosmetics[item.type].includes(item.id)) { toast('Already owned'); return; }
+  cosmetics[item.type] = [...cosmetics[item.type], item.id];
+  const newCash = userData.cash - item.cost;
+  await updateDoc(doc(db, 'users', currentUser.uid), { cash: newCash, cosmetics });
+  userData.cash = newCash; userData.cosmetics = cosmetics;
+  toast(`${item.name} acquired!`); showDashboard();
+};
+
+// ===== WORLD: VICE CITY DOWNTOWN BLOCK =====
+// 72x72 grid (~4× area of v9). 3x3 city block layout with two horizontal
+// + two vertical avenues, forming 4 main intersections.
+// Concrete/road/sidewalks rendered as continuous polygons (no visible tile lines).
+const WORLD_SIZE = 72;
+const TILE_W = 64, TILE_H = 32;
+const OCEAN_PAD = 10;
+let worldRAF = null;
+let worldNpcs = [];
+let worldKeys = { up:false, down:false, left:false, right:false };
+let worldTouchTarget = null;
+let worldCanvas = null;
+let worldCtx = null;
+let worldChrisBitmap = null;
+let lastWorldFrame = 0;
+let worldStartTime = 0;            // for ocean wave animation
+
+// City avenues — two horizontal, two vertical → 4 main intersections, 9 blocks
+const ROADS_Y = [18, 54];          // horizontal roads (rows)
+const ROADS_X = [18, 54];          // vertical roads (cols)
+const ROAD_GY = ROADS_Y[0];        // legacy alias (some code paths use it)
+const ROAD_GX = ROADS_X[0];
+const ROAD_INTERSECTIONS = (() => {
+  const out = [];
+  for (const x of ROADS_X) for (const y of ROADS_Y) out.push({ gx: x, gy: y });
+  return out;
+})();
+const isOnRoad = (gx, gy) => ROADS_Y.includes(gy) || ROADS_X.includes(gx);
+const isOnSidewalk = (gx, gy) =>
+  ROADS_Y.some(r => gy === r - 1 || gy === r + 1) ||
+  ROADS_X.some(r => gx === r - 1 || gx === r + 1);
+const isAtIntersection = (gx, gy) => ROADS_Y.includes(gy) && ROADS_X.includes(gx);
+
+const PALMS = (() => {
+  // Sparse — a few per block, never on roads/sidewalks
+  const candidates = [
+    { gx: 8,  gy: 8  }, { gx: 14, gy: 14 },
+    { gx: 36, gy: 8  }, { gx: 44, gy: 14 },
+    { gx: 64, gy: 8  }, { gx: 58, gy: 14 },
+    { gx: 8,  gy: 36 }, { gx: 14, gy: 44 },
+    { gx: 64, gy: 36 }, { gx: 58, gy: 44 },
+    { gx: 8,  gy: 64 }, { gx: 14, gy: 58 },
+    { gx: 36, gy: 64 }, { gx: 44, gy: 58 },
+    { gx: 64, gy: 64 }, { gx: 58, gy: 58 },
+    { gx: 28, gy: 28 }, { gx: 44, gy: 28 },
+    { gx: 28, gy: 44 }, { gx: 44, gy: 44 }
+  ];
+  return candidates.filter(p => !isOnRoad(p.gx, p.gy) && !isOnSidewalk(p.gx, p.gy));
+})();
+const APARTMENTS = (() => {
+  // Skyline ring around the perimeter + an inner ring on the boulevard fronts.
+  const out = [];
+  const palette = [
+    { color: '#7a2a8a', accent: '#ff10f0' },
+    { color: '#3d3a8a', accent: '#00f0ff' },
+    { color: '#8a2a5a', accent: '#ff006e' },
+    { color: '#2a6a8a', accent: '#00ffd0' },
+    { color: '#5a3a8a', accent: '#c08aff' }
+  ];
+  let pi = 0;
+  const pick = (stories) => {
+    const c = palette[pi++ % palette.length];
+    return { ...c, stories };
+  };
+  // North & South skyline rows (gy=2 and gy=WORLD_SIZE-3)
+  for (let gx = 4; gx <= WORLD_SIZE - 6; gx += 4) {
+    const sN = 3 + ((gx * 13) % 5);
+    const sS = 3 + ((gx * 17 + 7) % 5);
+    out.push({ gx, gy: 2,             w: 2, h: 1, ...pick(sN) });
+    out.push({ gx, gy: WORLD_SIZE - 3, w: 2, h: 1, ...pick(sS) });
+  }
+  // West & East skyline columns
+  for (let gy = 6; gy <= WORLD_SIZE - 8; gy += 4) {
+    const sW = 3 + ((gy * 11) % 5);
+    const sE = 3 + ((gy * 19 + 5) % 5);
+    out.push({ gx: 2,             gy, w: 1, h: 2, ...pick(sW) });
+    out.push({ gx: WORLD_SIZE - 3, gy, w: 1, h: 2, ...pick(sE) });
+  }
+  return out;
+})();
+const STREET_LAMPS = (() => {
+  const out = [];
+  // Two lamps per block (sparse) — every ~8 tiles along every road
+  for (const gy of ROADS_Y) {
+    for (let gx = 6; gx <= WORLD_SIZE - 7; gx += 8) {
+      if (!ROADS_X.some(rx => Math.abs(gx - rx) <= 2)) {
+        out.push({ gx, gy: gy - 0.95 });
+      }
+    }
+  }
+  for (const gx of ROADS_X) {
+    for (let gy = 6; gy <= WORLD_SIZE - 7; gy += 8) {
+      if (!ROADS_Y.some(ry => Math.abs(gy - ry) <= 2)) {
+        out.push({ gx: gx - 0.95, gy });
+      }
+    }
+  }
+  return out;
+})();
+// Minimal street furniture — a few manholes per avenue for asphalt character
+const PROPS = (() => {
+  const out = [];
+  for (const gy of ROADS_Y) {
+    for (let gx = 8; gx <= WORLD_SIZE - 9; gx += 14) {
+      if (!ROADS_X.some(rx => Math.abs(gx - rx) <= 1)) {
+        out.push({ type: 'manhole', gx: gx + 0.5, gy: gy + 0.5 });
+      }
+    }
+  }
+  for (const gx of ROADS_X) {
+    for (let gy = 8; gy <= WORLD_SIZE - 9; gy += 14) {
+      if (!ROADS_Y.some(ry => Math.abs(gy - ry) <= 1)) {
+        out.push({ type: 'manhole', gx: gx + 0.5, gy: gy + 0.5 });
+      }
+    }
+  }
+  return out;
+})();
+
+// Building definitions: footprint origin = top-left grid cell, w/h in tiles
+const BUILDING_DEFS = {
+  gym:     { w: 3, h: 3, color: '#ff006e', accent: '#ff10f0', sign: 'GYM',     img: '/bldg-gym.png'     },
+  juice:   { w: 2, h: 2, color: '#00f0ff', accent: '#00ffd0', sign: 'JUICE',   img: '/bldg-juice.png'   },
+  hotel:   { w: 3, h: 3, color: '#ff8ad6', accent: '#ffd1ec', sign: 'DUKE',    img: '/bldg-hotel.png'   },
+  grocery: { w: 2, h: 2, color: '#5fe3c0', accent: '#a8f0dc', sign: 'BREEZE',  img: '/bldg-grocery.png' }
+};
+const _buildingBitmaps = {};   // id -> ImageBitmap (lazy-loaded)
+async function loadBuildingBitmap(id) {
+  if (_buildingBitmaps[id]) return _buildingBitmaps[id];
+  const def = BUILDING_DEFS[id]; if (!def) return null;
+  try {
+    const bm = await loadCharBitmap(def.img); // reuses transparency loader
+    _buildingBitmaps[id] = bm;
+    return bm;
+  } catch (e) { console.warn('bldg load failed', id, e); return null; }
+}
+
+function plotForSlot(slot, bizId) {
+  const def = BUILDING_DEFS[bizId] || BUILDING_DEFS.gym;
+  // 4 plots — one in each corner block of the 3×3 city grid (between perimeter and the inner avenue)
+  const slots = [
+    { gx: 8,                          gy: 8 },                          // NW block
+    { gx: WORLD_SIZE - 9 - def.w,     gy: 8 },                          // NE block
+    { gx: WORLD_SIZE - 9 - def.w,     gy: WORLD_SIZE - 9 - def.h },     // SE block
+    { gx: 8,                          gy: WORLD_SIZE - 9 - def.h }      // SW block
+  ];
+  return slots[slot % slots.length];
+}
+
+function buildingFootprint(b) {
+  const def = BUILDING_DEFS[b.id]; if (!def) return [];
+  const p = plotForSlot(b.slot, b.id);
+  const cells = [];
+  for (let dy = 0; dy < def.h; dy++)
+    for (let dx = 0; dx < def.w; dx++)
+      cells.push({ gx: p.gx + dx, gy: p.gy + dy });
+  return cells;
+}
+
+function isWalkable(gx, gy) {
+  if (gx < 3 || gx > WORLD_SIZE - 4 || gy < 3 || gy > WORLD_SIZE - 4) return false;
+  for (const p of PALMS) if (p.gx === gx && p.gy === gy) return false;
+  for (const b of (userData?.businesses || [])) {
+    for (const c of buildingFootprint(b)) if (c.gx === gx && c.gy === gy) return false;
+  }
+  return true;
+}
+
+function gridToScreen(gx, gy) {
+  const x = (gx - gy) * (TILE_W / 2);
+  const y = (gx + gy) * (TILE_H / 2);
+  return { x, y };
+}
+
+function renderWorldScreen() {
+  const activeChar = userData.activeCharacter ? CHARACTERS[userData.activeCharacter] : null;
+  const rate = totalIncomePerHour();
+  return `
+    ${renderCashBar()}
+    <div class="world-wrap" data-testid="world-stage">
+      <canvas id="worldCanvas" width="800" height="500"></canvas>
+      <div class="world-hud">
+        <div class="world-hud-pill">${activeChar ? activeChar.name.toUpperCase() : 'NO CHAR'}</div>
+        <div class="world-hud-pill">+$${fmtCash(rate)}/HR</div>
+        <div class="world-hud-pill">${userData.npcs || 0} NPCS</div>
+      </div>
+    </div>
+    <div class="world-controls">WASD / ARROWS · TAP-TO-MOVE · CAMERA FOLLOWS</div>`;
+}
+
+function spawnWorldNpcs() {
+  worldNpcs = [];
+  const count = Math.min(userData.npcs || 0, 30);
+  for (let i = 0; i < count; i++) {
+    worldNpcs.push({
+      x: 4 + Math.random() * (WORLD_SIZE - 8),
+      y: 4 + Math.random() * (WORLD_SIZE - 8),
+      tx: 4 + Math.random() * (WORLD_SIZE - 8),
+      ty: 4 + Math.random() * (WORLD_SIZE - 8),
+      color: ['#ff10f0', '#00f0ff', '#ffd700', '#9d4edd', '#ff006e'][i % 5],
+      speed: 0.0008 + Math.random() * 0.0008
+    });
+  }
+}
+
+function tickNpcs(dt) {
+  for (const n of worldNpcs) {
+    const dx = n.tx - n.x, dy = n.ty - n.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 0.1) {
+      n.tx = 4 + Math.random() * (WORLD_SIZE - 8);
+      n.ty = 4 + Math.random() * (WORLD_SIZE - 8);
+    } else {
+      n.x += (dx / dist) * n.speed * dt;
+      n.y += (dy / dist) * n.speed * dt;
+    }
+  }
+}
+
+let playerPos = { x: 36, y: 36 };
+let playerSpeed = 0.005;
+let walkPhase = 0;
+let isMoving = false;
+let lastFacingX = 1;            // 1 = right, -1 = left
+let dustPuffs = [];             // small ground puffs while walking
+let _lastStepSign = 0;
+
+function tickPlayer(dt) {
+  let dx = 0, dy = 0;
+  if (worldKeys.up) dy -= 1;
+  if (worldKeys.down) dy += 1;
+  if (worldKeys.left) dx -= 1;
+  if (worldKeys.right) dx += 1;
+  let movedThisTick = false;
+  if (dx || dy) {
+    const m = Math.hypot(dx, dy);
+    const nx = playerPos.x + (dx / m) * playerSpeed * dt;
+    const ny = playerPos.y + (dy / m) * playerSpeed * dt;
+    if (isWalkable(Math.floor(nx), Math.floor(ny))) {
+      if (nx !== playerPos.x || ny !== playerPos.y) movedThisTick = true;
+      if (dx !== 0) lastFacingX = dx > 0 ? 1 : -1;
+      playerPos.x = nx; playerPos.y = ny;
+    }
+    worldTouchTarget = null;
+  } else if (worldTouchTarget) {
+    const ddx = worldTouchTarget.gx - playerPos.x;
+    const ddy = worldTouchTarget.gy - playerPos.y;
+    const dist = Math.hypot(ddx, ddy);
+    if (dist < 0.1) { worldTouchTarget = null; }
+    else {
+      const nx = playerPos.x + (ddx / dist) * playerSpeed * dt;
+      const ny = playerPos.y + (ddy / dist) * playerSpeed * dt;
+      if (isWalkable(Math.floor(nx), Math.floor(ny))) {
+        if (nx !== playerPos.x || ny !== playerPos.y) movedThisTick = true;
+        if (Math.abs(ddx) > 0.01) lastFacingX = ddx > 0 ? 1 : -1;
+        playerPos.x = nx; playerPos.y = ny;
+      }
+    }
+  }
+  isMoving = movedThisTick;
+  if (isMoving) {
+    walkPhase += dt * 0.012;     // step cycle speed (slower = more readable steps)
+    // emit a dust puff each time the bob crosses zero from below (foot strike)
+    const s = Math.sin(walkPhase * 2);
+    const sign = s >= 0 ? 1 : -1;
+    if (sign !== _lastStepSign && sign === 1) {
+      dustPuffs.push({ gx: playerPos.x + 0.5, gy: playerPos.y + 0.6, life: 0, max: 320 });
+    }
+    _lastStepSign = sign;
+  } else {
+    walkPhase = 0; _lastStepSign = 0;
+  }
+  // age dust puffs
+  for (const p of dustPuffs) p.life += dt;
+  dustPuffs = dustPuffs.filter(p => p.life < p.max).slice(-12);
+}
+
+// === ISO PRIMITIVES ===
+function drawDiamond(ctx, cx, cy, w, h, fill, stroke) {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - h/2);
+  ctx.lineTo(cx + w/2, cy);
+  ctx.lineTo(cx, cy + h/2);
+  ctx.lineTo(cx - w/2, cy);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+}
+
+function drawConcreteTile(ctx, gx, gy) {
+  const { x, y } = gridToScreen(gx + 0.5, gy + 0.5);
+  // Lit concrete — NO grid lines visible. Subtle warm/cool variation only.
+  const isStripe = ((gx + gy) % 2 === 0);
+  drawDiamond(ctx, x, y, TILE_W, TILE_H, isStripe ? '#3a2a44' : '#36263f', null);
+  // Sparse speckle highlight to suggest texture, not a grid
+  if (((gx * 13 + gy * 7) % 11) === 0) {
+    ctx.fillStyle = 'rgba(255,107,53,0.12)';
+    ctx.beginPath(); ctx.arc(x + (gx % 3 - 1) * 4, y + (gy % 3 - 1) * 2, 2, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function drawSandTile(ctx, gx, gy, t) {
+  const { x, y } = gridToScreen(gx + 0.5, gy + 0.5);
+  const tone = ((gx * 5 + gy * 11) % 7);
+  const fill = ['#f4c98a', '#e8b56d', '#f0bf7c', '#dba85f'][tone % 4];
+  drawDiamond(ctx, x, y, TILE_W, TILE_H, fill, null);
+  // tiny shells / specks
+  if (((gx * 17 + gy * 13) % 9) === 0) {
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.beginPath(); ctx.arc(x + 3, y, 1.2, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function drawRoadTile(ctx, gx, gy, vertical) {
+  const { x, y } = gridToScreen(gx + 0.5, gy + 0.5);
+  drawDiamond(ctx, x, y, TILE_W, TILE_H, '#1a0f24', 'rgba(255,16,240,0.4)');
+  // dashed center stripe — magenta dot oriented along the road direction
+  ctx.fillStyle = '#ff10f0';
+  ctx.shadowColor = '#ff10f0'; ctx.shadowBlur = 6;
+  ctx.beginPath();
+  if (vertical) ctx.ellipse(x, y, 3, 6, 0, 0, Math.PI * 2);
+  else          ctx.ellipse(x, y, 6, 3, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+}
+
+function drawIntersectionTile(ctx, gx, gy) {
+  const { x, y } = gridToScreen(gx + 0.5, gy + 0.5);
+  drawDiamond(ctx, x, y, TILE_W, TILE_H, '#150a1f', 'rgba(255,16,240,0.5)');
+  // Central glowing dot — the heart of the intersection
+  ctx.fillStyle = '#00f0ff';
+  ctx.shadowColor = '#00f0ff'; ctx.shadowBlur = 10;
+  ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowBlur = 0;
+}
+
+function drawCrosswalk(ctx, gx, gy, horizontal) {
+  // Clean white zebra stripes — no glow
+  const { x, y } = gridToScreen(gx + 0.5, gy + 0.5);
+  ctx.save();
+  ctx.fillStyle = 'rgba(245,240,225,0.85)';
+  for (let i = -2; i <= 2; i++) {
+    if (horizontal) {
+      const sx = x + i * 8;
+      ctx.beginPath();
+      ctx.moveTo(sx - 3, y - 4);
+      ctx.lineTo(sx + 3, y - 1);
+      ctx.lineTo(sx + 3, y + 4);
+      ctx.lineTo(sx - 3, y + 1);
+      ctx.closePath(); ctx.fill();
+    } else {
+      const sy = y + i * 4;
+      ctx.beginPath();
+      ctx.moveTo(x - 8, sy - 1);
+      ctx.lineTo(x + 8, sy - 4);
+      ctx.lineTo(x + 8, sy + 1);
+      ctx.lineTo(x - 8, sy + 4);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function drawOceanTile(ctx, gx, gy, t) {
+  const { x, y } = gridToScreen(gx + 0.5, gy + 0.5);
+  const wave = Math.sin((gx + gy) * 0.6 + t * 0.002) * 0.5 + 0.5;
+  const cy = y + wave * 2;
+  drawDiamond(ctx, x, cy, TILE_W, TILE_H,
+    `rgba(0, ${Math.round(180 + wave * 50)}, ${Math.round(220 + wave * 35)}, 0.85)`,
+    'rgba(0,240,255,0.5)');
+  // shimmer dot
+  if (((gx * 7 + gy * 3) % 5) === 0) {
+    ctx.fillStyle = 'rgba(255,255,255,' + (0.3 + wave * 0.5) + ')';
+    ctx.beginPath(); ctx.arc(x + (wave - 0.5) * 8, cy, 1.2, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function drawEmptyPlot(ctx, gx, gy) {
+  const { x, y } = gridToScreen(gx + 0.5, gy + 0.5);
+  drawDiamond(ctx, x, y, TILE_W * 0.85, TILE_H * 0.85, null, null);
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = 'rgba(255,16,240,0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  ctx.font = '600 8px Audiowide, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('PLOT', x, y + 3);
+}
+
+function drawPalmTree(ctx, gx, gy) {
+  const { x, y } = gridToScreen(gx + 0.5, gy + 0.5);
+  // shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.beginPath();
+  ctx.ellipse(x, y + 4, 14, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // trunk
+  ctx.fillStyle = '#5a3a2a';
+  ctx.fillRect(x - 3, y - 38, 6, 38);
+  ctx.fillStyle = '#3a2418';
+  ctx.fillRect(x - 3, y - 38, 2, 38);
+  // fronds
+  ctx.shadowColor = '#00ff9d'; ctx.shadowBlur = 8;
+  for (let i = 0; i < 6; i++) {
+    const ang = (i / 6) * Math.PI * 2;
+    const fx = x + Math.cos(ang) * 16;
+    const fy = y - 38 + Math.sin(ang) * 8;
+    ctx.fillStyle = i % 2 ? '#1aff8a' : '#00d97a';
+    ctx.beginPath();
+    ctx.ellipse(fx, fy, 12, 4, ang, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+  // coconuts
+  ctx.fillStyle = '#3a2418';
+  ctx.beginPath(); ctx.arc(x - 2, y - 35, 2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + 3, y - 36, 2, 0, Math.PI * 2); ctx.fill();
+}
+
+function drawSidewalkTile(ctx, gx, gy) {
+  const { x, y } = gridToScreen(gx + 0.5, gy + 0.5);
+  drawDiamond(ctx, x, y, TILE_W, TILE_H, '#4a3550', null);
+  // paving crack
+  ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x - TILE_W/4, y - TILE_H/8); ctx.lineTo(x + TILE_W/4, y + TILE_H/8); ctx.stroke();
+  // curb edge — cyan glow on whichever edge faces a road
+  ctx.strokeStyle = 'rgba(0,240,255,0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  if (gy === ROAD_GY - 1)      { ctx.moveTo(x - TILE_W/2, y); ctx.lineTo(x, y + TILE_H/2); ctx.lineTo(x + TILE_W/2, y); }
+  else if (gy === ROAD_GY + 1) { ctx.moveTo(x - TILE_W/2, y); ctx.lineTo(x, y - TILE_H/2); ctx.lineTo(x + TILE_W/2, y); }
+  else if (gx === ROAD_GX - 1) { ctx.moveTo(x, y - TILE_H/2); ctx.lineTo(x + TILE_W/2, y); ctx.lineTo(x, y + TILE_H/2); }
+  else if (gx === ROAD_GX + 1) { ctx.moveTo(x, y - TILE_H/2); ctx.lineTo(x - TILE_W/2, y); ctx.lineTo(x, y + TILE_H/2); }
+  ctx.stroke();
+}
+
+// === CONTINUOUS REGION RENDERERS (no per-tile grid) ===
+// Trace a quad in grid space → screen space and stroke/fill it as a single polygon.
+function isoQuadPath(ctx, gx0, gy0, gx1, gy1) {
+  // corners of the rectangle in grid space, projected to iso screen
+  const a = gridToScreen(gx0, gy0);
+  const b = gridToScreen(gx1, gy0);
+  const c = gridToScreen(gx1, gy1);
+  const d = gridToScreen(gx0, gy1);
+  ctx.beginPath();
+  ctx.moveTo(a.x, a.y);
+  ctx.lineTo(b.x, b.y);
+  ctx.lineTo(c.x, c.y);
+  ctx.lineTo(d.x, d.y);
+  ctx.closePath();
+}
+
+function drawOceanRegion(ctx, t, camX, camY, W, H) {
+  // Vice City pastel ocean — teal blue with a peach sunset reflection band
+  const pad = OCEAN_PAD;
+  ctx.save();
+  const top = gridToScreen(WORLD_SIZE / 2, -pad);
+  const bot = gridToScreen(WORLD_SIZE / 2, WORLD_SIZE + pad);
+  const g = ctx.createLinearGradient(top.x, top.y, bot.x, bot.y);
+  g.addColorStop(0, '#0c2d4a');
+  g.addColorStop(0.5, '#1d5a7e');
+  g.addColorStop(1, '#2a7090');
+  ctx.fillStyle = g;
+  isoQuadPath(ctx, -pad, -pad, WORLD_SIZE + pad, WORLD_SIZE + pad);
+  ctx.fill();
+
+  // Sunset reflection band on the water — warm peach/coral glow on the far horizon
+  const refTop = gridToScreen(WORLD_SIZE / 2, -pad * 0.6);
+  const refBot = gridToScreen(WORLD_SIZE / 2, -pad * 0.05);
+  const ref = ctx.createLinearGradient(refTop.x, refTop.y, refBot.x, refBot.y);
+  ref.addColorStop(0, 'rgba(255,170,120,0.0)');
+  ref.addColorStop(0.5, 'rgba(255,180,130,0.28)');
+  ref.addColorStop(1, 'rgba(255,200,160,0.0)');
+  ctx.fillStyle = ref;
+  isoQuadPath(ctx, -pad, -pad, WORLD_SIZE + pad, 1);
+  ctx.fill();
+
+  // Slow swells — soft pale bands drifting, very subtle
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 8; i++) {
+    const phase = (t * 0.00006 + i * 0.85) % 1;
+    const g0 = -pad + phase * (WORLD_SIZE + 2 * pad);
+    const yy0 = gridToScreen(g0, -pad);
+    const yy1 = gridToScreen(g0 + 0.4, WORLD_SIZE + pad);
+    ctx.strokeStyle = `rgba(180,210,225,${0.05 + 0.03 * Math.sin(t * 0.0008 + i)})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(yy0.x, yy0.y);
+    ctx.lineTo(yy1.x, yy1.y);
+    ctx.stroke();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.restore();
+}
+
+function drawSandRegion(ctx, t) {
+  // Sand = outer diamond (gx/gy = 2 .. WORLD_SIZE-2) MINUS inner diamond (gx/gy = 3 .. WORLD_SIZE-3)
+  ctx.save();
+  ctx.beginPath();
+  const o0 = gridToScreen(2, 2);
+  const o1 = gridToScreen(WORLD_SIZE - 2, 2);
+  const o2 = gridToScreen(WORLD_SIZE - 2, WORLD_SIZE - 2);
+  const o3 = gridToScreen(2, WORLD_SIZE - 2);
+  ctx.moveTo(o0.x, o0.y); ctx.lineTo(o1.x, o1.y); ctx.lineTo(o2.x, o2.y); ctx.lineTo(o3.x, o3.y); ctx.closePath();
+  const i0 = gridToScreen(3, 3);
+  const i1 = gridToScreen(WORLD_SIZE - 3, 3);
+  const i2 = gridToScreen(WORLD_SIZE - 3, WORLD_SIZE - 3);
+  const i3 = gridToScreen(3, WORLD_SIZE - 3);
+  ctx.moveTo(i0.x, i0.y); ctx.lineTo(i3.x, i3.y); ctx.lineTo(i2.x, i2.y); ctx.lineTo(i1.x, i1.y); ctx.closePath();
+
+  // Vice City sand — warm cream/peach
+  const cp = gridToScreen(WORLD_SIZE / 2, WORLD_SIZE / 2);
+  const sg = ctx.createRadialGradient(cp.x, cp.y - 60, 80, cp.x, cp.y, (WORLD_SIZE / 2) * TILE_W);
+  sg.addColorStop(0, '#f6dfb6');
+  sg.addColorStop(0.6, '#e8c895');
+  sg.addColorStop(1, '#c89e6a');
+  ctx.fillStyle = sg;
+  ctx.fill('evenodd');
+
+  // Soft foam glaze where sand meets ocean — wider, softer, no hard line
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.beginPath();
+  ctx.moveTo(o0.x, o0.y); ctx.lineTo(o1.x, o1.y); ctx.lineTo(o2.x, o2.y); ctx.lineTo(o3.x, o3.y); ctx.closePath();
+  ctx.stroke();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = 'rgba(255,255,255,0.32)';
+  ctx.beginPath();
+  ctx.moveTo(o0.x, o0.y); ctx.lineTo(o1.x, o1.y); ctx.lineTo(o2.x, o2.y); ctx.lineTo(o3.x, o3.y); ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawConcreteRegion(ctx, t) {
+  // Single iso diamond for the entire walkable plaza — Vice City pastel pavement
+  ctx.save();
+  const i0 = gridToScreen(3, 3);
+  const i1 = gridToScreen(WORLD_SIZE - 3, 3);
+  const i2 = gridToScreen(WORLD_SIZE - 3, WORLD_SIZE - 3);
+  const i3 = gridToScreen(3, WORLD_SIZE - 3);
+  ctx.beginPath();
+  ctx.moveTo(i0.x, i0.y); ctx.lineTo(i1.x, i1.y); ctx.lineTo(i2.x, i2.y); ctx.lineTo(i3.x, i3.y); ctx.closePath();
+
+  // Dusty rose / cream pavement gradient — Vice City pastel block
+  const cp = gridToScreen(WORLD_SIZE / 2, WORLD_SIZE / 2);
+  const cg = ctx.createRadialGradient(cp.x, cp.y - 40, 80, cp.x, cp.y, (WORLD_SIZE / 2) * TILE_W * 0.95);
+  cg.addColorStop(0, '#e8c8b8');
+  cg.addColorStop(0.55, '#d2a89a');
+  cg.addColorStop(1, '#a47d72');
+  ctx.fillStyle = cg;
+  ctx.fill();
+
+  // Warm sunset wash on the pavement — peach tint, no neon
+  const rim = ctx.createLinearGradient(i0.x, i0.y, i2.x, i2.y);
+  rim.addColorStop(0, 'rgba(255,200,150,0.10)');
+  rim.addColorStop(1, 'rgba(180,140,110,0.08)');
+  ctx.fillStyle = rim;
+  ctx.fill();
+
+  // Aggregate grain — sparse speckle for asphalt texture, no rows. Density scales with area.
+  ctx.clip();
+  const grainCount = Math.round(600 * Math.pow(WORLD_SIZE / 36, 2));
+  for (let i = 0; i < grainCount; i++) {
+    const s1 = ((i * 191 + 13) % 1000) / 1000;
+    const s2 = ((i * 137 + 47) % 1000) / 1000;
+    const gx = 3 + s1 * (WORLD_SIZE - 6);
+    const gy = 3 + s2 * (WORLD_SIZE - 6);
+    const p = gridToScreen(gx, gy);
+    const a = 0.04 + ((i * 17) % 100) / 1800;
+    ctx.fillStyle = (i % 3 === 0) ? `rgba(120,80,70,${a + 0.04})` : `rgba(255,240,220,${a})`;
+    ctx.fillRect(p.x, p.y, 1, 1);
+  }
+  ctx.restore();
+}
+
+function drawSidewalkStrips(ctx) {
+  // Continuous parallelogram strips flanking each road (both sides of every avenue).
+  ctx.save();
+  const drawStrip = (gx0, gy0, gx1, gy1) => {
+    isoQuadPath(ctx, gx0, gy0, gx1, gy1);
+    const a = gridToScreen(gx0, gy0), b = gridToScreen(gx1, gy1);
+    const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+    grad.addColorStop(0, '#dcb8a8');
+    grad.addColorStop(1, '#b88c7c');
+    ctx.fillStyle = grad;
+    ctx.fill();
+  };
+  // Sidewalks along each horizontal road
+  for (const ry of ROADS_Y) {
+    drawStrip(3, ry - 1, WORLD_SIZE - 3, ry);
+    drawStrip(3, ry + 1, WORLD_SIZE - 3, ry + 2);
+  }
+  // Sidewalks along each vertical road
+  for (const rx of ROADS_X) {
+    drawStrip(rx - 1, 3, rx, WORLD_SIZE - 3);
+    drawStrip(rx + 1, 3, rx + 2, WORLD_SIZE - 3);
+  }
+
+  // Subtle dark curb shadow on the road-facing edges
+  ctx.strokeStyle = 'rgba(40,20,15,0.35)';
+  ctx.lineWidth = 1.2;
+  const curb = (gx0, gy0, gx1, gy1) => {
+    const a = gridToScreen(gx0, gy0), b = gridToScreen(gx1, gy1);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  };
+  for (const ry of ROADS_Y) {
+    curb(3, ry,     WORLD_SIZE - 3, ry);
+    curb(3, ry + 1, WORLD_SIZE - 3, ry + 1);
+  }
+  for (const rx of ROADS_X) {
+    curb(rx,     3, rx,     WORLD_SIZE - 3);
+    curb(rx + 1, 3, rx + 1, WORLD_SIZE - 3);
+  }
+  ctx.restore();
+}
+
+function drawRoadStrips(ctx, t) {
+  ctx.save();
+  // Real Vice City asphalt strips
+  const asphaltFill = (gx0, gy0, gx1, gy1) => {
+    isoQuadPath(ctx, gx0, gy0, gx1, gy1);
+    const a = gridToScreen(gx0, gy0), b = gridToScreen(gx1, gy1);
+    const g = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+    g.addColorStop(0, '#262630');
+    g.addColorStop(0.5, '#2e2e38');
+    g.addColorStop(1, '#262630');
+    ctx.fillStyle = g;
+    ctx.fill();
+  };
+  for (const ry of ROADS_Y) asphaltFill(3, ry, WORLD_SIZE - 3, ry + 1);
+  for (const rx of ROADS_X) asphaltFill(rx, 3, rx + 1, WORLD_SIZE - 3);
+
+  // White solid lane-edge lines
+  ctx.strokeStyle = 'rgba(245,240,225,0.85)';
+  ctx.lineWidth = 1.2;
+  ctx.setLineDash([]);
+  const line = (gx0, gy0, gx1, gy1) => {
+    const a = gridToScreen(gx0, gy0), b = gridToScreen(gx1, gy1);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  };
+  for (const ry of ROADS_Y) {
+    line(3, ry + 0.08, WORLD_SIZE - 3, ry + 0.08);
+    line(3, ry + 0.92, WORLD_SIZE - 3, ry + 0.92);
+  }
+  for (const rx of ROADS_X) {
+    line(rx + 0.08, 3, rx + 0.08, WORLD_SIZE - 3);
+    line(rx + 0.92, 3, rx + 0.92, WORLD_SIZE - 3);
+  }
+
+  // Cream/yellow dashed center stripes
+  ctx.strokeStyle = 'rgba(245,220,140,0.85)';
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash([12, 12]);
+  for (const ry of ROADS_Y) line(3, ry + 0.5, WORLD_SIZE - 3, ry + 0.5);
+  for (const rx of ROADS_X) line(rx + 0.5, 3, rx + 0.5, WORLD_SIZE - 3);
+  ctx.setLineDash([]);
+
+  // Intersections — slightly darker square at each
+  ctx.fillStyle = '#1f1f28';
+  for (const isct of ROAD_INTERSECTIONS) {
+    isoQuadPath(ctx, isct.gx, isct.gy, isct.gx + 1, isct.gy + 1);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+// === STREET PROPS ===
+function drawProp(ctx, p) {
+  const { x, y } = gridToScreen(p.gx + 0.5, p.gy + 0.5);
+  switch (p.type) {
+    case 'hydrant': drawHydrant(ctx, x, y); break;
+    case 'bench':   drawBench(ctx, x, y); break;
+    case 'trash':   drawTrash(ctx, x, y); break;
+    case 'planter': drawPlanter(ctx, x, y); break;
+    case 'busstop': drawBusStop(ctx, x, y); break;
+    case 'manhole': drawManhole(ctx, x, y); break;
+  }
+}
+function drawHydrant(ctx, x, y) {
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.beginPath(); ctx.ellipse(x, y + 3, 6, 2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ff006e';
+  ctx.shadowColor = '#ff006e'; ctx.shadowBlur = 6;
+  ctx.fillRect(x - 3, y - 12, 6, 12);
+  ctx.fillStyle = '#ffd700';
+  ctx.fillRect(x - 4, y - 14, 8, 3);
+  ctx.fillRect(x + 3, y - 7, 2, 3);
+  ctx.shadowBlur = 0;
+}
+function drawBench(ctx, x, y) {
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.beginPath(); ctx.ellipse(x, y + 3, 14, 3, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ff10f0';
+  ctx.shadowColor = '#ff10f0'; ctx.shadowBlur = 4;
+  ctx.fillRect(x - 11, y - 3, 2, 6);
+  ctx.fillRect(x + 9,  y - 3, 2, 6);
+  ctx.fillStyle = '#5a3a2a';
+  ctx.fillRect(x - 12, y - 6, 24, 4);
+  ctx.fillRect(x - 12, y - 12, 24, 2);
+  ctx.shadowBlur = 0;
+}
+function drawTrash(ctx, x, y) {
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.beginPath(); ctx.ellipse(x, y + 2, 5, 2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#2a1a3d';
+  ctx.fillRect(x - 4, y - 12, 8, 12);
+  ctx.fillStyle = '#00f0ff';
+  ctx.shadowColor = '#00f0ff'; ctx.shadowBlur = 4;
+  ctx.fillRect(x - 5, y - 13, 10, 2);
+  ctx.fillStyle = '#ff10f0';
+  ctx.fillRect(x - 2, y - 7, 4, 1.5);
+  ctx.shadowBlur = 0;
+}
+function drawPlanter(ctx, x, y) {
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.beginPath(); ctx.ellipse(x, y + 2, 7, 2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#3d2a4a';
+  ctx.beginPath();
+  ctx.moveTo(x - 6, y); ctx.lineTo(x + 6, y);
+  ctx.lineTo(x + 4, y - 7); ctx.lineTo(x - 4, y - 7);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#1a0f24';
+  ctx.fillRect(x - 4, y - 8, 8, 1);
+  const colors = ['#ff10f0', '#00f0ff', '#ffd700'];
+  for (let i = 0; i < 3; i++) {
+    const fx = x - 3 + i * 3, fy = y - 9 - (i % 2) * 2;
+    ctx.strokeStyle = '#1aff8a'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(fx, fy + 1); ctx.lineTo(fx, y - 7); ctx.stroke();
+    ctx.fillStyle = colors[i];
+    ctx.shadowColor = colors[i]; ctx.shadowBlur = 6;
+    ctx.beginPath(); ctx.arc(fx, fy, 1.6, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+}
+function drawBusStop(ctx, x, y) {
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.beginPath(); ctx.ellipse(x, y + 2, 4, 2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#1a0f24';
+  ctx.fillRect(x - 1, y - 26, 2, 26);
+  ctx.fillStyle = '#00f0ff';
+  ctx.shadowColor = '#00f0ff'; ctx.shadowBlur = 8;
+  ctx.fillRect(x - 8, y - 30, 16, 9);
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#0a0413';
+  ctx.font = '700 6px Audiowide, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('BUS', x, y - 24);
+}
+function drawManhole(ctx, x, y) {
+  ctx.fillStyle = '#0a0413';
+  ctx.beginPath(); ctx.ellipse(x, y, 9, 4, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,240,255,0.3)'; ctx.lineWidth = 1;
+  for (let i = -2; i <= 2; i++) {
+    ctx.beginPath();
+    ctx.moveTo(x - 8, y + i * 1.2);
+    ctx.lineTo(x + 8, y + i * 1.2);
+    ctx.stroke();
+  }
+}
+
+function drawApartment(ctx, a) {
+  const cx = a.gx + a.w / 2;
+  const cy = a.gy + a.h / 2;
+  const { x, y } = gridToScreen(cx, cy);
+  const fpW = a.w * TILE_W;
+  const fpH = a.h * TILE_H;
+  const wallH = 28 + a.stories * 18;
+
+  // ground shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.5)';
+  ctx.beginPath();
+  ctx.ellipse(x, y + fpH / 2, fpW * 0.55, fpH * 0.55, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // base
+  drawDiamond(ctx, x, y, fpW, fpH, '#1a0f24', null);
+
+  // LEFT face
+  ctx.fillStyle = a.color;
+  ctx.beginPath();
+  ctx.moveTo(x - fpW / 2, y);
+  ctx.lineTo(x, y + fpH / 2);
+  ctx.lineTo(x, y + fpH / 2 - wallH);
+  ctx.lineTo(x - fpW / 2, y - wallH);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.stroke();
+
+  // RIGHT face — slightly lighter
+  ctx.fillStyle = a.accent;
+  ctx.globalAlpha = 0.55;
+  ctx.beginPath();
+  ctx.moveTo(x + fpW / 2, y);
+  ctx.lineTo(x, y + fpH / 2);
+  ctx.lineTo(x, y + fpH / 2 - wallH);
+  ctx.lineTo(x + fpW / 2, y - wallH);
+  ctx.closePath();
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // window grid (tiny lit windows)
+  ctx.shadowColor = a.accent; ctx.shadowBlur = 6;
+  for (let s = 0; s < a.stories; s++) {
+    for (let col = 0; col < a.w; col++) {
+      const lit = ((s + col + a.gx) % 3 !== 0);
+      ctx.fillStyle = lit ? a.accent : 'rgba(255,255,255,0.15)';
+      const winX = x - fpW / 2 + col * (fpW / (2 * a.w)) + 4;
+      const winY = y - wallH + s * 18 + 6;
+      ctx.fillRect(winX, winY, 4, 6);
+    }
+  }
+  ctx.shadowBlur = 0;
+
+  // roof cap
+  drawDiamond(ctx, x, y - wallH, fpW, fpH, '#0f0820', a.accent);
+  // antenna
+  ctx.fillStyle = a.accent; ctx.shadowColor = a.accent; ctx.shadowBlur = 6;
+  ctx.fillRect(x - 1, y - wallH - 14, 2, 14);
+  ctx.beginPath(); ctx.arc(x, y - wallH - 16, 2, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowBlur = 0;
+}
+
+function drawStreetLamp(ctx, l) {
+  const { x, y } = gridToScreen(l.gx + 0.5, l.gy + 0.5);
+  // light pool on the ground (cyan halo)
+  const pool = ctx.createRadialGradient(x, y + 8, 4, x, y + 8, 36);
+  pool.addColorStop(0, 'rgba(0,240,255,0.35)');
+  pool.addColorStop(1, 'rgba(0,240,255,0)');
+  ctx.fillStyle = pool;
+  ctx.beginPath(); ctx.ellipse(x, y + 8, 36, 14, 0, 0, Math.PI * 2); ctx.fill();
+  // pole
+  ctx.fillStyle = '#1a0f24';
+  ctx.fillRect(x - 1.2, y - 36, 2.4, 36);
+  // arm
+  ctx.fillRect(x - 1.2, y - 36, 14, 2.4);
+  // bulb (cyan glow)
+  ctx.shadowColor = '#00f0ff'; ctx.shadowBlur = 14;
+  ctx.fillStyle = '#00f0ff';
+  ctx.beginPath(); ctx.arc(x + 12, y - 33, 3.2, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowBlur = 0;
+}
+
+function drawNpc(ctx, n) {
+  const { x, y } = gridToScreen(n.x + 0.5, n.y + 0.5);
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.beginPath(); ctx.ellipse(x, y + 2, 5, 2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = n.color;
+  ctx.shadowColor = n.color; ctx.shadowBlur = 8;
+  ctx.fillRect(x - 2.5, y - 11, 5, 11);
+  ctx.beginPath(); ctx.arc(x, y - 13, 2.5, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowBlur = 0;
+}
+
+function drawPlayer(ctx) {
+  const { x, y } = gridToScreen(playerPos.x + 0.5, playerPos.y + 0.5);
+
+  // walk cycle math
+  const stepSin = Math.sin(walkPhase * 2);                       // -1..1, alternates each step
+  const bob       = isMoving ? Math.abs(stepSin) * 10 : 0;       // strong vertical bob
+  const stride    = isMoving ? stepSin * 0.18 : 0;               // ±10° body lean — reads as "stride"
+  const stepPhase = stepSin >= 0 ? 1 : -1;                       // which foot is forward
+  const shadowSquash = isMoving ? 1 - bob * 0.04 : 1;
+
+  // dust puffs behind the feet
+  for (const p of dustPuffs) {
+    const g = gridToScreen(p.gx, p.gy);
+    const k = p.life / p.max;
+    const r = 3 + k * 9;
+    ctx.fillStyle = `rgba(255,200,150,${(1 - k) * 0.4})`;
+    ctx.beginPath(); ctx.ellipse(g.x, g.y + 4, r, r * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ground shadow disc (anchored to feet)
+  ctx.fillStyle = `rgba(0,0,0,${0.55 * shadowSquash + 0.05})`;
+  ctx.beginPath();
+  ctx.ellipse(x, y + 3, 14 * shadowSquash, 5 * shadowSquash, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // foot-step blobs that alternate (clear walk read)
+  if (isMoving) {
+    const footSpread = 6;
+    const frontFootX = x + stepPhase * footSpread * lastFacingX;
+    const backFootX  = x - stepPhase * footSpread * lastFacingX;
+    ctx.fillStyle = 'rgba(0,0,0,0.7)';
+    ctx.beginPath(); ctx.ellipse(frontFootX, y + 4, 5, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.beginPath(); ctx.ellipse(backFootX,  y + 5, 3.5, 1.6, 0, 0, Math.PI * 2); ctx.fill();
+  }
+
+  if (worldChrisBitmap) {
+    const targetH = 100;
+    const ratio = worldChrisBitmap.width / worldChrisBitmap.height;
+    const w = targetH * ratio;
+    // Pivot at the FEET so a body-rotation actually looks like a stride, not a topple
+    ctx.save();
+    ctx.translate(x, y + 6 - bob);          // bob lifts off the ground
+    ctx.rotate(stride);                      // stride lean from feet pivot
+    ctx.scale(lastFacingX, 1);
+    ctx.drawImage(worldChrisBitmap, -w / 2, -targetH, w, targetH);
+    ctx.restore();
+  } else {
+    ctx.save();
+    ctx.translate(x, y - bob);
+    ctx.rotate(stride);
+    ctx.fillStyle = '#ff006e';
+    ctx.shadowColor = '#ff006e'; ctx.shadowBlur = 14;
+    ctx.fillRect(-6, -32, 12, 32);
+    ctx.beginPath(); ctx.arc(0, -36, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.restore();
+  }
+}
+
+// Draw an iso building on its top-left footprint cell — uses PNG art with shadow + label
+function drawIsoBuildingNew(ctx, b) {
+  const def = BUILDING_DEFS[b.id]; if (!def) return;
+  const p = plotForSlot(b.slot, b.id);
+  const cx = (p.gx + def.w / 2);
+  const cy = (p.gy + def.h / 2);
+  const { x, y } = gridToScreen(cx, cy);
+  const fpW = def.w * TILE_W;
+  const fpH = def.h * TILE_H;
+
+  // ground shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.5)';
+  ctx.beginPath();
+  ctx.ellipse(x, y + fpH / 2, fpW * 0.55, fpH * 0.55, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  const bm = _buildingBitmaps[b.id];
+  if (bm) {
+    // Render PNG with proper aspect ratio, sized to footprint width, anchored at base
+    const ratio = bm.width / bm.height;
+    const drawW = fpW * 1.15;             // tiny overshoot so corners reach footprint
+    const drawH = drawW / ratio;
+    const ax = x - drawW / 2;
+    const ay = y + fpH / 2 - drawH;       // base sits at footprint south corner
+    ctx.drawImage(bm, ax, ay, drawW, drawH);
+  } else {
+    // Fallback procedural cube while PNG loads
+    const wallH = 56;
+    drawDiamond(ctx, x, y, fpW, fpH, '#1a0f24', null);
+    ctx.fillStyle = def.color;
+    ctx.beginPath();
+    ctx.moveTo(x - fpW/2, y); ctx.lineTo(x, y + fpH/2);
+    ctx.lineTo(x, y + fpH/2 - wallH); ctx.lineTo(x - fpW/2, y - wallH);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = def.accent;
+    ctx.beginPath();
+    ctx.moveTo(x + fpW/2, y); ctx.lineTo(x, y + fpH/2);
+    ctx.lineTo(x, y + fpH/2 - wallH); ctx.lineTo(x + fpW/2, y - wallH);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // count badge floating above
+  const sign = `x${b.count}`;
+  ctx.font = '900 11px Audiowide, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.shadowColor = def.color; ctx.shadowBlur = 12;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(sign, x, y - fpH / 2 - 6);
+  ctx.shadowBlur = 0;
+}
+
+function drawWorld() {
+  if (!worldCtx || !worldCanvas) return;
+  const W = worldCanvas.width, H = worldCanvas.height;
+  if (!worldStartTime) worldStartTime = performance.now();
+  const t = performance.now() - worldStartTime;
+
+  // Camera centered on player
+  const player = gridToScreen(playerPos.x + 0.5, playerPos.y + 0.5);
+  const camX = W / 2 - player.x;
+  const camY = H / 2 - player.y;
+
+  // Vice City sunset background — softer pastels
+  const grad = worldCtx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, '#1d2d56');
+  grad.addColorStop(0.4, '#c44a8a');
+  grad.addColorStop(0.7, '#f0a070');
+  grad.addColorStop(1, '#3a2640');
+  worldCtx.fillStyle = grad;
+  worldCtx.fillRect(0, 0, W, H);
+  // Sun glow
+  const sun = worldCtx.createRadialGradient(W * 0.7, H * 0.35, 10, W * 0.7, H * 0.35, 220);
+  sun.addColorStop(0, 'rgba(255,230,170,0.55)');
+  sun.addColorStop(1, 'rgba(255,160,100,0)');
+  worldCtx.fillStyle = sun;
+  worldCtx.fillRect(0, 0, W, H);
+  // Soft horizon scanlines — pale, no neon
+  worldCtx.fillStyle = 'rgba(255,220,180,0.03)';
+  for (let i = 0; i < H; i += 4) worldCtx.fillRect(0, i, W, 1);
+
+  worldCtx.save();
+  worldCtx.translate(camX, camY);
+
+  // Layer 1: continuous ocean — single deep gradient under the whole island, with animated swells
+  drawOceanRegion(worldCtx, t, camX, camY, W, H);
+
+  // Layer 1.5: continuous sand ring (outer diamond minus inner diamond)
+  drawSandRegion(worldCtx, t);
+
+  // Layer 2: continuous walkable concrete (inner diamond, vignette + grain — NO grid)
+  drawConcreteRegion(worldCtx, t);
+
+  // Layer 2.5: continuous road strips + sidewalks + intersection
+  drawSidewalkStrips(worldCtx);
+  drawRoadStrips(worldCtx, t);
+  // Crosswalk stripes at the cardinal entries to every intersection
+  for (const isct of ROAD_INTERSECTIONS) {
+    drawCrosswalk(worldCtx, isct.gx, isct.gy - 1, false);
+    drawCrosswalk(worldCtx, isct.gx, isct.gy + 1, false);
+    drawCrosswalk(worldCtx, isct.gx - 1, isct.gy, true);
+    drawCrosswalk(worldCtx, isct.gx + 1, isct.gy, true);
+  }
+
+  // Layer 3: empty plots (perimeter slots not yet placed)
+  const placedSlots = new Set((userData.businesses || []).map(b => b.slot));
+  for (let s = 0; s < 4; s++) {
+    if (!placedSlots.has(s)) {
+      const p = plotForSlot(s, 'gym');
+      drawEmptyPlot(worldCtx, p.gx, p.gy);
+    }
+  }
+
+  // Layer 4: depth-sorted entities (apartments, buildings, palms, lamps, props, npcs, player)
+  const ents = [];
+  for (const a of APARTMENTS) ents.push({ depth: (a.gx + a.w/2) + (a.gy + a.h/2), type: 'apt', a });
+  for (const b of (userData.businesses || [])) {
+    const def = BUILDING_DEFS[b.id]; if (!def) continue;
+    const p = plotForSlot(b.slot, b.id);
+    ents.push({ depth: (p.gx + def.w/2) + (p.gy + def.h/2), type: 'building', b });
+  }
+  for (const p of PALMS) ents.push({ depth: p.gx + p.gy, type: 'palm', p });
+  for (const l of STREET_LAMPS) ents.push({ depth: l.gx + l.gy + 0.05, type: 'lamp', l });
+  // manholes go BEFORE everything since they're flat on the road
+  for (const p of PROPS) {
+    if (p.type === 'manhole') drawProp(worldCtx, p);
+  }
+  // upright props (hydrants, benches, trash, planters, busstop) join depth sort
+  for (const p of PROPS) {
+    if (p.type === 'manhole') continue;
+    ents.push({ depth: p.gx + p.gy + 0.02, type: 'prop', p });
+  }
+  for (const n of worldNpcs) ents.push({ depth: n.x + n.y, type: 'npc', n });
+  ents.push({ depth: playerPos.x + playerPos.y + 0.1, type: 'player' });
+  ents.sort((a, b) => a.depth - b.depth);
+  for (const e of ents) {
+    if (e.type === 'apt') drawApartment(worldCtx, e.a);
+    else if (e.type === 'building') drawIsoBuildingNew(worldCtx, e.b);
+    else if (e.type === 'palm') drawPalmTree(worldCtx, e.p.gx, e.p.gy);
+    else if (e.type === 'lamp') drawStreetLamp(worldCtx, e.l);
+    else if (e.type === 'prop') drawProp(worldCtx, e.p);
+    else if (e.type === 'npc') drawNpc(worldCtx, e.n);
+    else if (e.type === 'player') drawPlayer(worldCtx);
+  }
+
+  worldCtx.restore();
+
+  // Distance vignette — soft dark edges so the eye stays on the playable center
+  const vg = worldCtx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.7);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(10,5,20,0.55)');
+  worldCtx.fillStyle = vg;
+  worldCtx.fillRect(0, 0, W, H);
+}
+
+function worldLoop(t) {
+  const dt = lastWorldFrame ? Math.min(48, t - lastWorldFrame) : 16;
+  lastWorldFrame = t;
+  tickPlayer(dt);
+  tickNpcs(dt);
+  drawWorld();
+  worldRAF = requestAnimationFrame(worldLoop);
+}
+
+function stopWorldLoop() {
+  if (worldRAF) { cancelAnimationFrame(worldRAF); worldRAF = null; }
+  window.removeEventListener('keydown', _keyDown);
+  window.removeEventListener('keyup', _keyUp);
+  lastWorldFrame = 0;
+}
+
+function _keyDown(e){
+  const k = e.key.toLowerCase();
+  if (k === 'w' || k === 'arrowup') worldKeys.up = true;
+  else if (k === 's' || k === 'arrowdown') worldKeys.down = true;
+  else if (k === 'a' || k === 'arrowleft') worldKeys.left = true;
+  else if (k === 'd' || k === 'arrowright') worldKeys.right = true;
+  else return;
+  e.preventDefault();
+}
+function _keyUp(e){
+  const k = e.key.toLowerCase();
+  if (k === 'w' || k === 'arrowup') worldKeys.up = false;
+  else if (k === 's' || k === 'arrowdown') worldKeys.down = false;
+  else if (k === 'a' || k === 'arrowleft') worldKeys.left = false;
+  else if (k === 'd' || k === 'arrowright') worldKeys.right = false;
+}
+
+async function initWorldCanvas() {
+  worldCanvas = document.getElementById('worldCanvas');
+  if (!worldCanvas) return;
+  worldCtx = worldCanvas.getContext('2d');
+  if (userData.mapPos) playerPos = { ...userData.mapPos };
+  // Migrate v9 (36×36) users centered at (18,18) — that's now an intersection in v15
+  if (Math.abs(playerPos.x - 18) < 1 && Math.abs(playerPos.y - 18) < 1) playerPos = { x: 36, y: 36 };
+  if (playerPos.x < 3 || playerPos.x > WORLD_SIZE - 4) playerPos = { x: 36, y: 36 };
+  if (playerPos.y < 3 || playerPos.y > WORLD_SIZE - 4) playerPos = { x: 36, y: 36 };
+  spawnWorldNpcs();
+
+  if (userData.activeCharacter) {
+    const url = CHARACTERS[userData.activeCharacter]?.img;
+    if (url) { try { worldChrisBitmap = await loadCharBitmap(url); } catch(e){ worldChrisBitmap = null; } }
+  }
+  // pre-load building art (PNGs from gen)
+  await Promise.all(Object.keys(BUILDING_DEFS).map(id => loadBuildingBitmap(id).catch(()=>null)));
+
+  worldCanvas.addEventListener('pointerdown', (e) => {
+    const rect = worldCanvas.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) * (worldCanvas.width / rect.width);
+    const sy = (e.clientY - rect.top) * (worldCanvas.height / rect.height);
+    const player = gridToScreen(playerPos.x + 0.5, playerPos.y + 0.5);
+    const camX = worldCanvas.width / 2 - player.x;
+    const camY = worldCanvas.height / 2 - player.y;
+    const lx = sx - camX;
+    const ly = sy - camY;
+    const gx = (lx / (TILE_W / 2) + ly / (TILE_H / 2)) / 2 - 0.5;
+    const gy = (ly / (TILE_H / 2) - lx / (TILE_W / 2)) / 2 - 0.5;
+    if (isWalkable(Math.floor(gx), Math.floor(gy))) worldTouchTarget = { gx, gy };
+  });
+
+  window.addEventListener('keydown', _keyDown);
+  window.addEventListener('keyup', _keyUp);
+
+  if (worldRAF) cancelAnimationFrame(worldRAF);
+  worldRAF = requestAnimationFrame(worldLoop);
+  setTimeout(saveMapPos, 5000);
+}
+
+async function saveMapPos() {
+  if (currentScreen !== 'world' || !currentUser) return;
+  try {
+    await updateDoc(doc(db, 'users', currentUser.uid), { mapPos: { x: playerPos.x, y: playerPos.y } });
+    userData.mapPos = { x: playerPos.x, y: playerPos.y };
+  } catch(e){}
+  if (currentScreen === 'world') setTimeout(saveMapPos, 8000);
+}
+
+// ===== PORTFOLIO =====
+function renderPortfolioScreen() {
+  const owned = userData.characters || [];
+  const grid = owned.length === 0
+    ? '<div class="empty-state" style="padding:40px 20px">No characters yet —<br>visit the gym to build your first</div>'
+    : owned.map(k => {
+        const c = CHARACTERS[k]; if (!c) return '';
+        const isActive = userData.activeCharacter === k;
+        return `
+          <div class="port-char ${isActive ? 'active' : ''}" onclick="window.equipFromPortfolio('${k}')" data-testid="port-${k}">
+            <div class="port-char-svg">${charImg(k)}</div>
+            <div class="port-char-name">${escapeHtml(c.name)}</div>
+            ${isActive ? '<div class="port-char-equipped">EQUIPPED</div>' : '<div style="font-size:9px;color:var(--text2);letter-spacing:1.5px">TAP TO EQUIP</div>'}
+          </div>`;
+      }).join('');
+  return `
+    ${renderCashBar()}
+    <div class="card">
+      <div class="label">📁 PORTFOLIO STATS</div>
+      <div class="stat-row"><span>Total Cash</span><span class="stat-val">$${fmtCash(userData.cash || 0)}</span></div>
+      <div class="stat-row"><span>Weekly Cash</span><span class="stat-val">$${fmtCash(userData.weeklyCash || 0)}</span></div>
+      <div class="stat-row"><span>Cash / Hour</span><span class="stat-val">$${fmtCash(totalIncomePerHour())}</span></div>
+      <div class="stat-row"><span>Businesses</span><span class="stat-val">${(userData.businesses||[]).reduce((a,b)=>a+(b.count||0),0)} units</span></div>
+      <div class="stat-row"><span>NPCs</span><span class="stat-val">${userData.npcs || 0}/${effectiveNpcCap()}</span></div>
+      <div class="stat-row"><span>Cosmetics Owned</span><span class="stat-val">${Object.values(userData.cosmetics || {}).reduce((a,b)=>a+(b?.length||0),0)}</span></div>
+    </div>
+    <div class="card">
+      <div class="label">CHARACTERS (${owned.length}/${Object.keys(CHARACTERS).length})</div>
+      ${owned.length === 0 ? grid : `<div class="portfolio-grid" data-testid="portfolio-grid">${grid}</div>`}
+    </div>`;
+}
+window.equipFromPortfolio = async (charName) => {
+  if (userData.activeCharacter === charName) return;
+  await updateDoc(doc(db, 'users', currentUser.uid), { activeCharacter: charName });
+  userData.activeCharacter = charName;
+  toast(`Equipped ${CHARACTERS[charName].name}`); showDashboard();
+};
+
+// ===== BOARD =====
+function renderBoardScreen() {
+  setTimeout(() => loadLeaderboard(), 50);
+  return `
+    ${renderCashBar()}
+    <div class="card">
+      <div class="label">🏆 TOP 100 WEEKLY · RESETS SUNDAY</div>
+      <div id="leaderboardList" data-testid="leaderboard-list"><div class="empty-state">Loading...</div></div>
+    </div>`;
+}
+async function loadLeaderboard() {
+  try {
+    const q = query(collection(db, 'users'), orderBy('weeklyCash', 'desc'), limit(100));
+    const snap = await getDocs(q);
+    const rows = []; let rank = 0;
+    snap.forEach(d => {
+      rank++;
+      const u = d.data();
+      const isMe = d.id === currentUser.uid;
+      const top = rank === 1 ? 'top1' : rank === 2 ? 'top2' : rank === 3 ? 'top3' : '';
+      const tier = getLevel(u.lifetimeCash || u.cash || 0);
+      rows.push(`
+        <div class="lb-row ${isMe ? 'me' : ''}" data-testid="lb-row-${rank}">
+          <div class="lb-rank ${top}">#${rank}</div>
+          <div class="lb-name">
+            ${escapeHtml(u.name || 'Player')}${isMe ? ' (YOU)' : ''}
+            <span class="lb-tier">LV${tier.level} · ${tier.name}</span>
+          </div>
+          <div class="lb-cash">$${fmtCash(u.weeklyCash || 0)}</div>
+        </div>`);
+    });
+    const el = document.getElementById('leaderboardList');
+    if (el) el.innerHTML = rows.length ? rows.join('') : '<div class="empty-state">No players yet — be the first!</div>';
+  } catch (e) {
+    const el = document.getElementById('leaderboardList');
+    if (el) el.innerHTML = `<div class="empty-state" style="color:#ff6b9d">Error: ${escapeHtml(e.message)}</div>`;
+  }
+}
+
+// ===== USERNAME EDIT =====
+window.editName = () => {
+  const modal = document.createElement('div');
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)this.remove()">
+      <div class="modal">
+        <h3>CHANGE USERNAME</h3>
+        <input id="newNameInput" type="text" placeholder="Enter new name" maxlength="30" value="${escapeHtml(userData.name || '')}" data-testid="username-input">
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button class="btn-secondary" onclick="document.querySelector('.modal-overlay').remove()" data-testid="username-cancel">Cancel</button>
+          <button onclick="window.saveName()" data-testid="username-save">Save</button>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+  setTimeout(() => { const inp = document.getElementById('newNameInput'); if (inp) { inp.focus(); inp.select(); } }, 100);
+};
+window.saveName = async () => {
+  const inp = document.getElementById('newNameInput');
+  const name = inp.value.trim();
+  if (!name) { toast('Name cannot be empty'); return; }
+  await updateDoc(doc(db, 'users', currentUser.uid), { name });
+  userData.name = name;
+  document.querySelector('.modal-overlay').remove();
+  toast('Name updated'); showDashboard();
+};
+
+// ===== TIME TICK & BUILD TICK =====
+function startTimeTick() {
+  if (timeTickInterval) clearInterval(timeTickInterval);
+  lastSeenDayKey = getDayKey();
+  timeTickInterval = setInterval(() => {
+    const el = document.getElementById('timeNow');
+    if (el) el.textContent = formatTimeEST();
+    const nowKey = getDayKey();
+    if (nowKey !== lastSeenDayKey) { lastSeenDayKey = nowKey; if (userData) showDashboard(); }
+    const cashEl = document.getElementById('cashValue');
+    if (cashEl && userData) {
+      const liveCash = (userData.cash || 0) + estimateUnsavedCash();
+      cashEl.textContent = '$' + fmtCash(liveCash);
+    }
+  }, 1000);
+}
+
+function estimateUnsavedCash() {
+  if (!userData || !userData.lastIncomeTick) return 0;
+  const rate = totalIncomePerHour();
+  if (rate <= 0) return 0;
+  const elapsed = Date.now() - userData.lastIncomeTick;
+  if (elapsed < INCOME_TICK_MS) return 0;
+  const ticks = Math.floor(elapsed / INCOME_TICK_MS);
+  return ticks * rate;
+}
+
+function startBuildTick() {
+  if (buildTickInterval) clearInterval(buildTickInterval);
+  buildTickInterval = setInterval(async () => {
+    if (currentScreen === 'gym' && userData?.activeBuild) {
+      const card = document.querySelector('[data-testid="build-queue"]');
+      if (card) {
+        const ab = userData.activeBuild;
+        const stage = getBuildStage(ab);
+        const pct = buildPct(ab);
+        const fill = card.querySelector('.build-progress-fill');
+        const stageEl = card.querySelector('.build-progress');
+        const labelEl = card.querySelector('.build-stage-label');
+        const etaEl = card.querySelector('.build-eta');
+        const maskEl = card.querySelector('.char-portrait-mask');
+        if (fill) fill.style.width = pct + '%';
+        if (stageEl) stageEl.textContent = stage + '/3';
+        const labels = ['Legs building...', 'Torso building...', 'Final polish...'];
+        const isComplete = stage >= 3;
+        if (labelEl) labelEl.textContent = isComplete ? '🎉 READY TO CLAIM' : labels[stage];
+        const etaSec = Math.ceil(buildEtaMs(ab) / 1000);
+        if (etaEl) etaEl.textContent = isComplete ? '' : `Next stage in ${etaSec}s`;
+        if (maskEl) {
+          const maskPct = [100, 67, 34, 0][Math.min(stage, 3)];
+          maskEl.style.height = maskPct + '%';
+        }
+        if (isComplete && !card.querySelector('[data-testid="claim-build"]')) showDashboard();
+      }
+    }
+    if (totalIncomePerHour() > 0 && estimateUnsavedCash() > 0 && Math.random() < 0.1) {
+      await applyIncomeOnLoad();
+    }
+    if (currentScreen === 'board') {
+      const list = document.getElementById('leaderboardList');
+      if (list && list.querySelector('.empty-state') && list.textContent.includes('Loading')) loadLeaderboard();
+    }
+  }, 1000);
+}
+
+// ===== SW REGISTRATION =====
+// We ship a kill-switch SW that purges old caches and unregisters itself.
+// After it runs once, no SW intercepts traffic — the dev server is always fresh.
+if ('serviceWorker' in navigator) {
+  // Listen for a single reload signal from the kill-switch (one-shot, guarded by sessionStorage)
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (e && e.data && e.data.type === 'SW_KILL_RELOAD') {
+      if (sessionStorage.getItem('gyes_sw_kill_reloaded') === '1') return;
+      sessionStorage.setItem('gyes_sw_kill_reloaded', '1');
+      window.location.reload();
+    }
+  });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+  });
+}
+</script>
+
+<a id="emergent-badge" target="_blank" href="https://app.emergent.sh/?utm_source=emergent-badge"
+   style="display:inline-flex !important;box-sizing:border-box;width:178px;height:40px;padding:8px 12px;align-items:center !important;gap:8px;border-radius:50px !important;background:#000 !important;position:fixed !important;bottom:16px;right:16px;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif !important;font-size:12px !important;z-index:9999 !important;">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M15.5702 8.13142C15.7729 8.0412 16.0007 8.18878 15.9892 8.4103C15.8374 11.3192 14.0965 14.0405 11.2531 15.3065C8.40964 16.5725 5.2224 16.0453 2.95912 14.2117C2.78676 14.072 2.82955 13.804 3.03219 13.7137L4.95677 12.8568C5.04866 12.8159 5.15446 12.823 5.24204 12.8725C6.73377 13.7153 8.59176 13.8649 10.2772 13.1145C11.9626 12.3641 13.0947 10.8833 13.4665 9.21075C13.4883 9.11256 13.5539 9.02918 13.6457 8.98827L15.5702 8.13142Z" fill="white"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M15.3066 4.74698L15.5067 5.19653C15.5759 5.35178 15.5061 5.53366 15.3508 5.60278L1.29992 11.8586C1.14467 11.9278 0.962794 11.8579 0.893675 11.7027L0.701732 11.2716L0.693457 11.2531C-1.10317 7.21778 0.711626 2.49007 4.74692 0.693443C8.78221 -1.10318 13.51 0.711693 15.3066 4.74698ZM2.82356 8.55367C2.63552 8.63739 2.41991 8.51617 2.40853 8.31065C2.28373 6.05724 3.53858 3.85787 5.72286 2.88536C7.90715 1.91286 10.3813 2.45199 11.9724 4.05256C12.1175 4.19854 12.0633 4.43988 11.8753 4.5236L2.82356 8.55367Z" fill="white"/>
+  </svg>
+  <p style="color:#FFF !important;font-family:'Inter',sans-serif !important;font-size:13px !important;font-weight:600 !important;line-height:20px !important;margin:0 !important;white-space:nowrap !important;">Made with Emergent</p>
+</a>
+</body>
+</html>
