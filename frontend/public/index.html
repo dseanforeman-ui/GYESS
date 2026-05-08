@@ -669,8 +669,7 @@ const BUSINESSES = {
     tile: '#ff5c39',           // tomato-neon
     tileAccent: '#ffb84d',
     desc: 'Hand-tossed slices, 24/7. Earn $120/hr per oven.',
-    unlockLevel: 1,
-    offSite: true
+    unlockLevel: 1
   },
   barber: {
     name: 'Chrome & Clippers',
@@ -681,8 +680,7 @@ const BUSINESSES = {
     tile: '#ff10f0',           // hot magenta
     tileAccent: '#00f0ff',     // chrome cyan
     desc: '80s Miami fades & fresh cuts. Earn $150/hr per chair.',
-    unlockLevel: 2,
-    offSite: true
+    unlockLevel: 2
   },
   bar: {
     name: 'Coral Cocktail Saloon',
@@ -693,8 +691,7 @@ const BUSINESSES = {
     tile: '#ff6b9d',           // coral pink
     tileAccent: '#ffd166',     // tropical gold
     desc: 'Beachfront rum, palms, neon. Earn $220/hr per bartender.',
-    unlockLevel: 3,
-    offSite: true
+    unlockLevel: 3
   },
   casino: {
     name: 'Royal Casino',
@@ -705,8 +702,7 @@ const BUSINESSES = {
     tile: '#9d4edd',           // purple
     tileAccent: '#c77dff',
     desc: 'NPCs play slots all day. Earn $600/hr per slot machine. Visit via Map to play live slots.',
-    unlockLevel: 5,
-    offSite: true              // doesn't render on iso world; lives at the Royal Casino district
+    unlockLevel: 5
   }
 };
 
@@ -1439,10 +1435,10 @@ function renderBizShop() {
         <div class="shop-item-info">
           <div class="shop-item-name">${b.name}${owned ? ` · x${mine.count}` : ''} ${lockBadge}</div>
           <div class="shop-item-desc">${b.desc}</div>
-          <div class="shop-item-price">$${fmtCash(owned ? upgradeCost : b.cost)} ${owned ? '+1 ' + b.unitLabel.toUpperCase() : (b.offSite ? 'OFF-SITE' : 'TO PLACE')}</div>
+          <div class="shop-item-price">$${fmtCash(owned ? upgradeCost : b.cost)} ${owned ? '+1 ' + b.unitLabel.toUpperCase() : 'TO PLACE'}</div>
         </div>
         <button ${(!canAfford || lockedByLevel) ? 'disabled' : ''} onclick="window.buyBusiness('${id}')" data-testid="buy-${id}">
-          ${lockedByLevel ? `LV ${b.unlockLevel}` : (owned ? (canAfford ? '+1' : 'Need $' + fmtCash(upgradeCost - (userData.cash || 0))) : (canAfford ? (b.offSite ? 'Buy' : 'Place') : 'Need $' + fmtCash(b.cost - (userData.cash || 0))))}
+          ${lockedByLevel ? `LV ${b.unlockLevel}` : (owned ? (canAfford ? '+1' : 'Need $' + fmtCash(upgradeCost - (userData.cash || 0))) : (canAfford ? 'Place' : 'Need $' + fmtCash(b.cost - (userData.cash || 0))))}
         </button>
       </div>`;
   }).join('');
@@ -1460,12 +1456,10 @@ window.buyBusiness = async (id) => {
   if ((userData.cash || 0) < cost) { toast('Not enough Cash'); return; }
   await applyIncomeOnLoad();
   if (idx >= 0) list[idx] = { ...list[idx], count: (list[idx].count || 0) + 1 };
-  else if (b.offSite) {
-    list.push({ id, count: 1, slot: -1, placedAt: Date.now() });
-  } else {
-    // pick the next free corner slot (0 NW, 1 NE, 2 SE, 3 SW)
-    const used = new Set(list.filter(x => !BUSINESSES[x.id]?.offSite).map(x => x.slot));
-    let slot = 0; while (used.has(slot) && slot < 4) slot++;
+  else {
+    // pick the next free slot (0 NW, 1 NE, 2 SE, 3 SW, 4 N, 5 E, 6 S, 7 W)
+    const used = new Set(list.map(x => x.slot));
+    let slot = 0; while (used.has(slot) && slot < 8) slot++;
     list.push({ id, count: 1, slot, placedAt: Date.now() });
   }
   const newCash = userData.cash - cost;
@@ -1659,15 +1653,21 @@ const PROPS = (() => {
 
 // Building definitions: footprint origin = top-left grid cell, w/h in tiles
 const BUILDING_DEFS = {
-  gym:     { w: 3, h: 3, color: '#ff006e', accent: '#ff10f0', sign: 'GYM',     img: '/bldg-gym.png'     },
-  juice:   { w: 2, h: 2, color: '#00f0ff', accent: '#00ffd0', sign: 'JUICE',   img: '/bldg-juice.png'   },
-  hotel:   { w: 3, h: 3, color: '#ff8ad6', accent: '#ffd1ec', sign: 'DUKE',    img: '/bldg-hotel.png'   },
-  grocery: { w: 2, h: 2, color: '#5fe3c0', accent: '#a8f0dc', sign: 'BREEZE',  img: '/bldg-grocery.png' }
+  gym:      { w: 3, h: 3, color: '#ff006e', accent: '#ff10f0', sign: 'GYM',     img: '/bldg-gym.png'     },
+  juice:    { w: 2, h: 2, color: '#00f0ff', accent: '#00ffd0', sign: 'JUICE',   img: '/bldg-juice.png'   },
+  hotel:    { w: 3, h: 3, color: '#ff8ad6', accent: '#ffd1ec', sign: 'DUKE',    img: '/bldg-hotel.png'   },
+  grocery:  { w: 2, h: 2, color: '#5fe3c0', accent: '#a8f0dc', sign: 'BREEZE',  img: '/bldg-grocery.png' },
+  // New procedurally-rendered Vice-City businesses (no PNG → drawIsoBuildingNew falls back to the cube renderer)
+  pizzeria: { w: 2, h: 2, color: '#ff5c39', accent: '#ffb84d', sign: "RICCI'S" },
+  barber:   { w: 2, h: 2, color: '#ff10f0', accent: '#00f0ff', sign: 'BARBER'  },
+  bar:      { w: 2, h: 2, color: '#ff6b9d', accent: '#ffd166', sign: 'CORAL'   },
+  casino:   { w: 3, h: 3, color: '#9d4edd', accent: '#c77dff', sign: 'CASINO'  }
 };
 const _buildingBitmaps = {};   // id -> ImageBitmap (lazy-loaded)
 async function loadBuildingBitmap(id) {
   if (_buildingBitmaps[id]) return _buildingBitmaps[id];
   const def = BUILDING_DEFS[id]; if (!def) return null;
+  if (!def.img) return null;   // procedurally-rendered building (no PNG)
   try {
     const bm = await loadCharBitmap(def.img); // reuses transparency loader
     _buildingBitmaps[id] = bm;
@@ -1677,12 +1677,18 @@ async function loadBuildingBitmap(id) {
 
 function plotForSlot(slot, bizId) {
   const def = BUILDING_DEFS[bizId] || BUILDING_DEFS.gym;
-  // 4 plots — one in each corner block of the 3×3 city grid (between perimeter and the inner avenue)
+  // 8 plots — corner blocks + mid-edge blocks of the 3×3 city grid
+  const midX = Math.floor((WORLD_SIZE - def.w) / 2);
+  const midY = Math.floor((WORLD_SIZE - def.h) / 2);
   const slots = [
-    { gx: 8,                          gy: 8 },                          // NW block
-    { gx: WORLD_SIZE - 9 - def.w,     gy: 8 },                          // NE block
-    { gx: WORLD_SIZE - 9 - def.w,     gy: WORLD_SIZE - 9 - def.h },     // SE block
-    { gx: 8,                          gy: WORLD_SIZE - 9 - def.h }      // SW block
+    { gx: 8,                          gy: 8 },                          // 0 NW corner
+    { gx: WORLD_SIZE - 9 - def.w,     gy: 8 },                          // 1 NE corner
+    { gx: WORLD_SIZE - 9 - def.w,     gy: WORLD_SIZE - 9 - def.h },     // 2 SE corner
+    { gx: 8,                          gy: WORLD_SIZE - 9 - def.h },     // 3 SW corner
+    { gx: midX,                       gy: 8 },                          // 4 N mid
+    { gx: WORLD_SIZE - 9 - def.w,     gy: midY },                       // 5 E mid
+    { gx: midX,                       gy: WORLD_SIZE - 9 - def.h },     // 6 S mid
+    { gx: 8,                          gy: midY }                        // 7 W mid
   ];
   return slots[slot % slots.length];
 }
@@ -2481,19 +2487,51 @@ function drawIsoBuildingNew(ctx, b) {
     const ay = y + fpH / 2 - drawH;       // base sits at footprint south corner
     ctx.drawImage(bm, ax, ay, drawW, drawH);
   } else {
-    // Fallback procedural cube while PNG loads
+    // Fallback procedural cube while PNG loads (or for procedurally-rendered businesses)
     const wallH = 56;
+    const roofY = y - wallH;
     drawDiamond(ctx, x, y, fpW, fpH, '#1a0f24', null);
+    // Left wall
     ctx.fillStyle = def.color;
     ctx.beginPath();
     ctx.moveTo(x - fpW/2, y); ctx.lineTo(x, y + fpH/2);
     ctx.lineTo(x, y + fpH/2 - wallH); ctx.lineTo(x - fpW/2, y - wallH);
     ctx.closePath(); ctx.fill();
+    // Right wall
     ctx.fillStyle = def.accent;
     ctx.beginPath();
     ctx.moveTo(x + fpW/2, y); ctx.lineTo(x, y + fpH/2);
     ctx.lineTo(x, y + fpH/2 - wallH); ctx.lineTo(x + fpW/2, y - wallH);
     ctx.closePath(); ctx.fill();
+    // Roof (top diamond)
+    drawDiamond(ctx, x, roofY, fpW, fpH, '#2a1438', def.color);
+    // Window strip (left wall) — neon dotted line
+    ctx.fillStyle = def.accent;
+    for (let i = 1; i < 4; i++) {
+      const wx = x - fpW/2 + (fpW/2) * (i / 4);
+      const wy = y - wallH + 12;
+      ctx.fillRect(wx - 3, wy, 6, 8);
+    }
+    // Window strip (right wall)
+    ctx.fillStyle = def.color;
+    for (let i = 1; i < 4; i++) {
+      const wx = x + (fpW/2) * (i / 4);
+      const wy = y - wallH + 12;
+      ctx.fillRect(wx - 3, wy, 6, 8);
+    }
+    // Neon sign above
+    if (def.sign) {
+      ctx.font = '900 12px Audiowide, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const sy = roofY - 8;
+      ctx.shadowColor = def.accent; ctx.shadowBlur = 14;
+      ctx.fillStyle = def.accent;
+      ctx.fillText(def.sign, x, sy);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#fff';
+      ctx.fillText(def.sign, x, sy);
+    }
   }
 
   // count badge floating above
