@@ -9,6 +9,14 @@
 - Auth: JWT (HS256) in httpOnly `access_token` cookie, 7-day TTL. Bearer header also accepted.
 - Mongo: db `test_database`, collection `users` (single doc per user, mixes auth + game fields). Unique indexes on `email` and `id`.
 
+## What's been implemented (2026-05-08 · Mini-games)
+- **Royal Casino** (Lv 5 POI + 5th business in BIZ shop): owning slot machines pays passive $/hr like other businesses ($600/hr/unit, NPC-gated). `BUSINESSES.casino` has `unlockLevel: 5` + `offSite: true` (no iso-world rendering, lives at the casino district). Visiting via Map opens **Live Slots** mini-game (3 reels, 6 symbols, daily cap 10 spins, $1K bet, 7-7-7 = 50× payout, ~7% house edge).
+- **Sky Penthouse** (Lv 3 POI): **Trophy Room** modal — 8 stat tiles (tier, lifetime cash, peak $/hr, current $/hr, business units, NPC/cap, characters, days played) + cash on hand. Pure vanity, no daily cap.
+- **Yacht Club** (Lv 7 POI): **VIP High-Card Poker** mini-game — daily cap 5 hands, $5K bet, 1.9× payout on win (5% house edge), push returns bet. Animated reveal.
+- **Daily caps** stored server-side on `userData.dailyMiniGames = { date, slotsLeft, pokerLeft }`; auto-resets per UTC day. Persisted via PATCH /api/users/me.
+- **Map fastTravel** updated: Casino → openSlotsModal, Penthouse → openTrophyRoom, Yacht → openPokerModal (dispatched on POI's `action` field).
+- **Economy rule preserved**: mini-games are pure cash sinks (-EV); only NPCs × Businesses produce passive $/hr. Casino slot-machine units obey the same NPC-gated formula as gym/juice/hotel/grocery.
+
 ## What's been implemented (2026-05-08)
 - **Interactive World Map + Fast Travel** (`index.html`): full-screen overlay with `MAP` button on level strip.
   - 8 static POIs in 2 categories (Districts: Central Plaza, Gym Hall, Neon Bazaar, Crew HQ, Hall of Fame; Locked: Sky Penthouse Lv 3, Royal Casino Lv 5, Yacht Club Lv 7) + dynamic "My Properties" POIs from `userData.businesses`.

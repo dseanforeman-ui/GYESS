@@ -290,6 +290,52 @@ input::placeholder{color:var(--text2)}
 .biz-pick-name{font-family:'Audiowide',sans-serif;font-size:16px;letter-spacing:2px;color:#FFFFFF}
 .biz-pick-cost{font-family:'Audiowide',sans-serif;font-size:11px;color:var(--gold2);letter-spacing:1.5px;margin-top:2px}
 .biz-pick-desc{font-size:12px;color:var(--text2);line-height:1.4;letter-spacing:0.5px}
+.biz-lock-badge{display:inline-block;margin-left:6px;padding:2px 7px;font-size:9px;letter-spacing:1.5px;background:rgba(255,0,0,0.15);color:#ff8a8a;border-radius:4px;font-family:'Audiowide',sans-serif}
+
+/* ===== Mini-games (Slots / Poker / Trophy room) ===== */
+.mg-modal{max-width:520px;width:100%;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--gold2);border-radius:14px;padding:22px;box-shadow:0 0 60px rgba(157,78,221,0.45);max-height:92vh;overflow-y:auto}
+.mg-title{font-family:'Audiowide',sans-serif;font-size:18px;letter-spacing:4px;text-align:center;margin:0 0 4px 0;background:linear-gradient(135deg,#ffd700,#ff006e,#9d4edd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 12px rgba(157,78,221,0.5))}
+.mg-sub{text-align:center;font-size:10px;letter-spacing:2.5px;color:var(--gold2);margin-bottom:14px;text-transform:uppercase}
+.mg-stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,0,0,0.35);border:1px solid rgba(0,240,255,0.2);border-radius:8px;margin-bottom:10px;font-family:'Rajdhani',sans-serif;font-size:13px;letter-spacing:1px}
+.mg-stat-row .lbl{color:var(--text2);text-transform:uppercase;font-size:10px;letter-spacing:2px}
+.mg-stat-row .val{color:var(--gold2);font-family:'Audiowide',sans-serif;font-size:14px;letter-spacing:1.5px}
+
+/* Slots */
+.slots-frame{background:linear-gradient(180deg,#1a0b2e,#0a0413);border:2px solid var(--gold);border-radius:12px;padding:18px;margin:16px 0;box-shadow:inset 0 0 30px rgba(255,0,110,0.3),0 0 25px rgba(157,78,221,0.4)}
+.slots-reels{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+.slot-reel{width:80px;height:90px;background:#000;border:2px solid var(--gold2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden;position:relative;box-shadow:inset 0 0 20px rgba(0,0,0,0.8)}
+.slot-reel-inner{transition:transform 0.1s linear}
+.slot-reel.spinning .slot-reel-inner{animation:slotSpin 0.08s linear infinite}
+@keyframes slotSpin{0%{transform:translateY(0)} 100%{transform:translateY(-100%)}}
+.slot-result{text-align:center;min-height:40px;font-family:'Audiowide',sans-serif;letter-spacing:2px;font-size:13px;margin:8px 0;text-transform:uppercase}
+.slot-result.win{color:#ffd700;text-shadow:0 0 12px #ffd700;animation:winPulse 0.6s ease-out}
+.slot-result.lose{color:#ff6b9d}
+@keyframes winPulse{0%{transform:scale(0.8);opacity:0} 50%{transform:scale(1.15)} 100%{transform:scale(1);opacity:1}}
+.slot-actions{display:flex;gap:8px}
+.slot-actions button{flex:1;margin:0}
+.slot-paytable{margin-top:14px;padding:10px 12px;background:rgba(0,0,0,0.35);border-radius:8px;font-size:10px;letter-spacing:1px;color:var(--text2);line-height:1.6;border:1px dashed rgba(0,240,255,0.25)}
+.slot-paytable b{color:var(--gold2);font-family:'Audiowide',sans-serif;letter-spacing:1.5px}
+
+/* Poker */
+.poker-card{display:inline-block;width:80px;height:110px;background:linear-gradient(160deg,#fff,#e8e0d8);color:#0a0413;border-radius:10px;border:2px solid var(--gold2);font-family:'Georgia',serif;font-weight:bold;text-align:center;padding:8px 6px;box-shadow:0 6px 18px rgba(0,0,0,0.6);margin:0 4px;position:relative}
+.poker-card.red{color:#d11149}
+.poker-card.back{background:linear-gradient(135deg,#9d4edd,#ff006e);color:#fff}
+.poker-card-rank{font-size:24px;line-height:1}
+.poker-card-suit{font-size:36px;margin-top:6px}
+.poker-table{display:flex;justify-content:space-around;align-items:flex-start;padding:18px 8px;background:radial-gradient(ellipse at center,#0d3b1f,#06180e);border-radius:14px;border:2px solid var(--gold);margin:12px 0;box-shadow:inset 0 0 30px rgba(0,0,0,0.7)}
+.poker-side{text-align:center}
+.poker-side-name{font-family:'Audiowide',sans-serif;font-size:11px;letter-spacing:2px;color:var(--gold2);margin-bottom:8px}
+.poker-result{text-align:center;font-family:'Audiowide',sans-serif;letter-spacing:2px;font-size:14px;min-height:24px;margin:10px 0;text-transform:uppercase}
+.poker-result.win{color:#00ff9d;text-shadow:0 0 12px #00ff9d}
+.poker-result.lose{color:#ff6b9d}
+.poker-result.push{color:var(--gold2)}
+
+/* Trophy room */
+.trophy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.trophy-tile{padding:14px;background:linear-gradient(160deg,rgba(255,215,0,0.08),rgba(157,78,221,0.08));border:1px solid var(--gold2);border-radius:10px;text-align:center;box-shadow:0 0 12px rgba(0,240,255,0.15)}
+.trophy-tile-icon{font-size:24px;margin-bottom:6px}
+.trophy-tile-val{font-family:'Audiowide',sans-serif;font-size:18px;letter-spacing:1.5px;background:linear-gradient(135deg,#ffd700,#00f0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2}
+.trophy-tile-lbl{font-size:9px;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-top:4px}
 
 @media (max-width: 600px){#emergent-badge{display:none !important}}
 </style>
@@ -549,6 +595,18 @@ const BUSINESSES = {
     tile: '#5fe3c0',           // mint-teal
     tileAccent: '#a8f0dc',
     desc: 'Locals grab groceries every hour. Earn $160/hr per aisle.'
+  },
+  casino: {
+    name: 'Royal Casino',
+    icon: '🎰',
+    cost: 300000,
+    incomePerHrPerUnit: 600,
+    unitLabel: 'slot machine',
+    tile: '#9d4edd',           // purple
+    tileAccent: '#c77dff',
+    desc: 'NPCs play slots all day. Earn $600/hr per slot machine. Visit via Map to play live slots.',
+    unlockLevel: 5,
+    offSite: true              // doesn't render on iso world; lives at the Royal Casino district
   }
 };
 
@@ -891,7 +949,7 @@ function showBusinessPicker() {
       <div class="modal" data-testid="business-picker-modal">
         <h3>PICK YOUR FIRST BUSINESS</h3>
         <div style="text-align:center;color:var(--gold2);font-size:11px;letter-spacing:2px;margin-bottom:16px">$${fmtCash(userData.cash)} STARTING CASH</div>
-        ${Object.entries(BUSINESSES).map(([id, b]) => {
+        ${Object.entries(BUSINESSES).filter(([id, b]) => !b.unlockLevel).map(([id, b]) => {
           const cls = id === 'juice' ? 'biz-pick juice' : 'biz-pick';
           const affordable = (userData.cash || 0) >= b.cost;
           return `
@@ -1267,21 +1325,24 @@ function renderDripShop() {
 }
 
 function renderBizShop() {
+  const playerLevel = getLevel(userData?.lifetimeCash || 0).level;
   return Object.entries(BUSINESSES).map(([id, b]) => {
     const mine = (userData.businesses || []).find(x => x.id === id);
     const owned = !!mine;
     const upgradeCost = b.cost; // same cost per additional unit for V1
-    const canAfford = (userData.cash || 0) >= (owned ? upgradeCost : b.cost);
+    const lockedByLevel = b.unlockLevel && playerLevel < b.unlockLevel;
+    const canAfford = !lockedByLevel && (userData.cash || 0) >= (owned ? upgradeCost : b.cost);
+    const lockBadge = lockedByLevel ? `<span class="biz-lock-badge">🔒 LV ${b.unlockLevel}</span>` : '';
     return `
-      <div class="shop-item">
+      <div class="shop-item" ${lockedByLevel ? 'style="opacity:0.55"' : ''}>
         <div class="shop-item-icon">${b.icon}</div>
         <div class="shop-item-info">
-          <div class="shop-item-name">${b.name}${owned ? ` · x${mine.count}` : ''}</div>
+          <div class="shop-item-name">${b.name}${owned ? ` · x${mine.count}` : ''} ${lockBadge}</div>
           <div class="shop-item-desc">${b.desc}</div>
-          <div class="shop-item-price">$${fmtCash(owned ? upgradeCost : b.cost)} ${owned ? '+1 ' + b.unitLabel.toUpperCase() : 'TO PLACE'}</div>
+          <div class="shop-item-price">$${fmtCash(owned ? upgradeCost : b.cost)} ${owned ? '+1 ' + b.unitLabel.toUpperCase() : (b.offSite ? 'OFF-SITE' : 'TO PLACE')}</div>
         </div>
-        <button ${!canAfford ? 'disabled' : ''} onclick="window.buyBusiness('${id}')" data-testid="buy-${id}">
-          ${owned ? (canAfford ? '+1' : 'Need $' + fmtCash(upgradeCost - (userData.cash || 0))) : (canAfford ? 'Place' : 'Need $' + fmtCash(b.cost - (userData.cash || 0)))}
+        <button ${(!canAfford || lockedByLevel) ? 'disabled' : ''} onclick="window.buyBusiness('${id}')" data-testid="buy-${id}">
+          ${lockedByLevel ? `LV ${b.unlockLevel}` : (owned ? (canAfford ? '+1' : 'Need $' + fmtCash(upgradeCost - (userData.cash || 0))) : (canAfford ? (b.offSite ? 'Buy' : 'Place') : 'Need $' + fmtCash(b.cost - (userData.cash || 0))))}
         </button>
       </div>`;
   }).join('');
@@ -1289,15 +1350,21 @@ function renderBizShop() {
 
 window.buyBusiness = async (id) => {
   const b = BUSINESSES[id]; if (!b) return;
+  const playerLevel = getLevel(userData?.lifetimeCash || 0).level;
+  if (b.unlockLevel && playerLevel < b.unlockLevel) {
+    toast(`🔒 Unlocks at Level ${b.unlockLevel}`); return;
+  }
   const list = [...(userData.businesses || [])];
   const idx = list.findIndex(x => x.id === id);
   const cost = b.cost;
   if ((userData.cash || 0) < cost) { toast('Not enough Cash'); return; }
   await applyIncomeOnLoad();
   if (idx >= 0) list[idx] = { ...list[idx], count: (list[idx].count || 0) + 1 };
-  else {
+  else if (b.offSite) {
+    list.push({ id, count: 1, slot: -1, placedAt: Date.now() });
+  } else {
     // pick the next free corner slot (0 NW, 1 NE, 2 SE, 3 SW)
-    const used = new Set(list.map(x => x.slot));
+    const used = new Set(list.filter(x => !BUSINESSES[x.id]?.offSite).map(x => x.slot));
     let slot = 0; while (used.has(slot) && slot < 4) slot++;
     list.push({ id, count: 1, slot, placedAt: Date.now() });
   }
@@ -2713,9 +2780,9 @@ const WORLD_POI_STATIC = [
   { id: 'board_dist',name: 'Hall of Fame',   category: 'Districts', icon: '🏆',  gx: 36, gy: 60, screen: 'board' },
 
   // ----- Locked future scenes (level-gated) -----
-  { id: 'penthouse', name: 'Sky Penthouse',  category: 'Locked',    icon: '🏙️', gx: 18, gy: 18, unlockLevel: 3 },
-  { id: 'casino',    name: 'Royal Casino',   category: 'Locked',    icon: '🎰',  gx: 54, gy: 18, unlockLevel: 5 },
-  { id: 'yacht',     name: 'Yacht Club',     category: 'Locked',    icon: '⛵',  gx: 54, gy: 54, unlockLevel: 7 }
+  { id: 'penthouse', name: 'Sky Penthouse',  category: 'Locked',    icon: '🏙️', gx: 18, gy: 18, unlockLevel: 3, action: 'trophy' },
+  { id: 'casino',    name: 'Royal Casino',   category: 'Locked',    icon: '🎰',  gx: 54, gy: 18, unlockLevel: 5, action: 'slots'  },
+  { id: 'yacht',     name: 'Yacht Club',     category: 'Locked',    icon: '⛵',  gx: 54, gy: 54, unlockLevel: 7, action: 'poker'  }
 ];
 
 function getWorldPois() {
@@ -3042,6 +3109,11 @@ window.fastTravel = function(id) {
 
   window.closeMapOverlay();
 
+  // Mini-game / scene actions
+  if (poi.action === 'slots')  { setTimeout(() => window.openSlotsModal(),  120); return; }
+  if (poi.action === 'poker')  { setTimeout(() => window.openPokerModal(),  120); return; }
+  if (poi.action === 'trophy') { setTimeout(() => window.openTrophyRoom(), 120); return; }
+
   if (poi.screen) {
     // FastTravel to a game screen
     currentScreen = poi.screen;
@@ -3064,6 +3136,329 @@ window.fastTravel = function(id) {
   toast(`⚡ Fast traveled to ${poi.name}`);
 };
 // ===== END WORLD MAP =====
+
+
+// ===== MINI-GAMES (Slots / Trophy / Poker) — POI-unlocked at Lv 5 / 3 / 7 =====
+// Daily caps live on userData.dailyMiniGames = { date:'YYYY-MM-DD', slotsLeft:N, pokerLeft:N }.
+
+const SLOTS_DAILY_MAX  = 10;
+const SLOTS_BET        = 1000;
+const POKER_DAILY_MAX  = 5;
+const POKER_BET        = 5000;
+
+function _todayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function getDailyTries(key, max) {
+  const dm = userData?.dailyMiniGames;
+  if (!dm || dm.date !== _todayKey()) return max;
+  return (dm[key] != null) ? dm[key] : max;
+}
+
+async function consumeDailyTry(key, max) {
+  const today = _todayKey();
+  let dm = (userData.dailyMiniGames && userData.dailyMiniGames.date === today)
+    ? { ...userData.dailyMiniGames }
+    : { date: today };
+  const cur = (dm[key] != null) ? dm[key] : max;
+  if (cur <= 0) return false;
+  dm[key] = cur - 1;
+  userData.dailyMiniGames = dm;
+  await updateDoc(doc(db, 'users', currentUser.uid), { dailyMiniGames: dm });
+  return true;
+}
+
+function _closeMiniGame() {
+  document.querySelector('.mg-host')?.remove();
+}
+
+// ----------------- TROPHY ROOM (Sky Penthouse, Lv 3, vanity, no daily cap) -----------------
+window.openTrophyRoom = function() {
+  _closeMiniGame();
+  const lifetime = userData.lifetimeCash || 0;
+  const lvl = getLevel(lifetime);
+  const maxRate = maxIncomePerHour();
+  const curRate = totalIncomePerHour();
+  const npcs = userData.npcs || 0;
+  const cap = effectiveNpcCap();
+  const bizCount = (userData.businesses || []).reduce((s, b) => s + (b.count || 0), 0);
+  const charCount = (userData.characters || []).length;
+  const cash = userData.cash || 0;
+  const created = userData.created_at ? new Date(userData.created_at) : null;
+  const days = created ? Math.max(1, Math.floor((Date.now() - created.getTime()) / 86400000)) : 1;
+
+  const tiles = [
+    { icon: '👑',  val: lvl.name.toUpperCase(),       lbl: `LV ${lvl.level} TIER` },
+    { icon: '💰',  val: '$' + fmtCash(lifetime),       lbl: 'LIFETIME CASH'        },
+    { icon: '⚡',  val: '$' + fmtCash(maxRate) + '/H', lbl: 'PEAK $/HR'             },
+    { icon: '📈',  val: '$' + fmtCash(curRate) + '/H', lbl: 'CURRENT $/HR'          },
+    { icon: '🏢',  val: bizCount,                       lbl: 'BUSINESS UNITS'       },
+    { icon: '🧍',  val: `${npcs} / ${cap}`,            lbl: 'NPC / CAP'             },
+    { icon: '🎭',  val: charCount,                       lbl: 'CHARACTERS'           },
+    { icon: '📅',  val: days,                            lbl: 'DAYS PLAYED'          }
+  ];
+
+  const host = document.createElement('div'); host.className = 'mg-host';
+  host.innerHTML = `
+    <div class="modal-overlay" data-testid="trophy-room-modal" onclick="if(event.target===this)window.closeTrophyRoom()">
+      <div class="mg-modal">
+        <div class="mg-title">🏙️ SKY PENTHOUSE</div>
+        <div class="mg-sub">Trophy Room · Your Empire At A Glance</div>
+        <div class="trophy-grid">
+          ${tiles.map(t => `
+            <div class="trophy-tile">
+              <div class="trophy-tile-icon">${t.icon}</div>
+              <div class="trophy-tile-val">${t.val}</div>
+              <div class="trophy-tile-lbl">${escapeHtml(t.lbl)}</div>
+            </div>`).join('')}
+        </div>
+        <div class="mg-stat-row" style="justify-content:center;margin-top:8px">
+          <span class="lbl">Cash on hand</span>
+          <span class="val" style="margin-left:14px" data-testid="trophy-cash">$${fmtCash(cash)}</span>
+        </div>
+        <button onclick="window.closeTrophyRoom()" data-testid="trophy-close" style="margin-top:14px">CLOSE</button>
+      </div>
+    </div>`;
+  document.body.appendChild(host);
+};
+window.closeTrophyRoom = function() { _closeMiniGame(); };
+
+// ----------------- SLOTS (Royal Casino, Lv 5, daily cap 10) -----------------
+const SLOT_SYMBOLS = ['🍒','🍋','🔔','⭐','7️⃣','💎'];
+// Payout multipliers (× bet). House edge ~7%.
+const SLOT_PAYOUTS = {
+  '7️⃣7️⃣7️⃣': 50,
+  '💎💎💎': 25,
+  '⭐⭐⭐':  10,
+  '🔔🔔🔔': 6,
+  '🍋🍋🍋': 4,
+  '🍒🍒🍒': 3
+};
+
+function _spinSlotResult() {
+  const r = [];
+  for (let i = 0; i < 3; i++) r.push(SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)]);
+  const key = r.join('');
+  let mult = SLOT_PAYOUTS[key] || 0;
+  if (mult === 0) {
+    if (r[0] === r[1] || r[1] === r[2] || r[0] === r[2]) mult = 1.2;
+  }
+  return { reels: r, mult };
+}
+
+window.openSlotsModal = function() {
+  _closeMiniGame();
+  const tries = getDailyTries('slotsLeft', SLOTS_DAILY_MAX);
+  const cash = userData.cash || 0;
+  const host = document.createElement('div'); host.className = 'mg-host';
+  host.innerHTML = `
+    <div class="modal-overlay" data-testid="slots-modal" onclick="if(event.target===this)window.closeSlots()">
+      <div class="mg-modal">
+        <div class="mg-title">🎰 ROYAL CASINO</div>
+        <div class="mg-sub">Live Slots · Bet $${fmtCash(SLOTS_BET)} Per Spin</div>
+        <div class="mg-stat-row">
+          <span class="lbl">💰 Cash</span><span class="val" data-testid="slots-cash">$${fmtCash(cash)}</span>
+        </div>
+        <div class="mg-stat-row">
+          <span class="lbl">🎟️ Spins Today</span><span class="val" data-testid="slots-tries">${tries} / ${SLOTS_DAILY_MAX}</span>
+        </div>
+        <div class="slots-frame">
+          <div class="slots-reels">
+            <div class="slot-reel" id="slotReel0"><div class="slot-reel-inner">🎰</div></div>
+            <div class="slot-reel" id="slotReel1"><div class="slot-reel-inner">🎰</div></div>
+            <div class="slot-reel" id="slotReel2"><div class="slot-reel-inner">🎰</div></div>
+          </div>
+          <div class="slot-result" id="slotResult" data-testid="slots-result">PULL THE LEVER</div>
+          <div class="slot-actions">
+            <button class="btn-secondary" onclick="window.closeSlots()" data-testid="slots-close">Leave</button>
+            <button onclick="window.spinSlots()" data-testid="slots-spin"
+              ${(tries <= 0 || cash < SLOTS_BET) ? 'disabled' : ''}>
+              ${tries <= 0 ? 'Daily Cap Hit' : (cash < SLOTS_BET ? 'Need $' + fmtCash(SLOTS_BET - cash) : '🎲 Spin')}
+            </button>
+          </div>
+        </div>
+        <div class="slot-paytable">
+          <b>Paytable (× bet):</b><br>
+          7️⃣7️⃣7️⃣ <b>50×</b> · 💎💎💎 <b>25×</b> · ⭐⭐⭐ <b>10×</b> · 🔔🔔🔔 <b>6×</b> · 🍋🍋🍋 <b>4×</b> · 🍒🍒🍒 <b>3×</b> · any 2 match <b>1.2×</b>
+          <br>House edge ~7% · resets daily.
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(host);
+};
+window.closeSlots = function() { _closeMiniGame(); };
+
+let _slotsBusy = false;
+window.spinSlots = async function() {
+  if (_slotsBusy) return;
+  const cash = userData.cash || 0;
+  if (cash < SLOTS_BET) { toast('Need $' + fmtCash(SLOTS_BET)); return; }
+  if (getDailyTries('slotsLeft', SLOTS_DAILY_MAX) <= 0) { toast('Daily spin cap hit'); return; }
+  _slotsBusy = true;
+
+  const result = _spinSlotResult();
+  for (let i = 0; i < 3; i++) {
+    const inner = document.querySelector(`#slotReel${i} .slot-reel-inner`);
+    if (inner) {
+      inner.dataset.cycler = '1';
+      const cycler = setInterval(() => {
+        if (!inner.dataset.cycler) { clearInterval(cycler); return; }
+        inner.textContent = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
+      }, 60);
+      setTimeout(() => {
+        clearInterval(cycler);
+        delete inner.dataset.cycler;
+        inner.textContent = result.reels[i];
+      }, 700 + i * 350);
+    }
+  }
+  await new Promise(r => setTimeout(r, 1900));
+
+  const okConsume = await consumeDailyTry('slotsLeft', SLOTS_DAILY_MAX);
+  if (!okConsume) { _slotsBusy = false; toast('Daily cap hit'); return; }
+
+  const payout = Math.floor(SLOTS_BET * result.mult);
+  const net = payout - SLOTS_BET;
+  const newCash = (userData.cash || 0) + net;
+  await updateDoc(doc(db, 'users', currentUser.uid), { cash: newCash });
+  userData.cash = newCash;
+
+  const resEl = document.getElementById('slotResult');
+  if (resEl) {
+    if (net > 0) {
+      resEl.className = 'slot-result win';
+      resEl.textContent = `WIN  +$${fmtCash(net)}  (${result.mult}×)`;
+    } else if (net === 0) {
+      resEl.className = 'slot-result';
+      resEl.textContent = 'PUSH';
+    } else {
+      resEl.className = 'slot-result lose';
+      resEl.textContent = `-$${fmtCash(-net)}  Try Again`;
+    }
+  }
+  const cashEl = document.querySelector('[data-testid="slots-cash"]');
+  if (cashEl) cashEl.textContent = '$' + fmtCash(userData.cash);
+  const triesEl = document.querySelector('[data-testid="slots-tries"]');
+  if (triesEl) triesEl.textContent = `${getDailyTries('slotsLeft', SLOTS_DAILY_MAX)} / ${SLOTS_DAILY_MAX}`;
+  const spinBtn = document.querySelector('[data-testid="slots-spin"]');
+  if (spinBtn) {
+    const tries = getDailyTries('slotsLeft', SLOTS_DAILY_MAX);
+    const c = userData.cash || 0;
+    spinBtn.disabled = (tries <= 0 || c < SLOTS_BET);
+    spinBtn.textContent = tries <= 0 ? 'Daily Cap Hit' : (c < SLOTS_BET ? 'Need $' + fmtCash(SLOTS_BET - c) : '🎲 Spin');
+  }
+  _slotsBusy = false;
+};
+
+// ----------------- POKER (Yacht Club, Lv 7, daily cap 5) -----------------
+const SUITS = ['♠','♥','♦','♣'];
+const RANKS = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+function _drawCard() {
+  const r = Math.floor(Math.random() * 13);
+  const s = Math.floor(Math.random() * 4);
+  return { rank: RANKS[r], suit: SUITS[s], value: r };
+}
+function _cardHtml(card, hidden) {
+  if (hidden) return `<div class="poker-card back"><div class="poker-card-rank">?</div><div class="poker-card-suit">★</div></div>`;
+  const red = (card.suit === '♥' || card.suit === '♦') ? 'red' : '';
+  return `<div class="poker-card ${red}"><div class="poker-card-rank">${card.rank}</div><div class="poker-card-suit">${card.suit}</div></div>`;
+}
+
+window.openPokerModal = function() {
+  _closeMiniGame();
+  const tries = getDailyTries('pokerLeft', POKER_DAILY_MAX);
+  const cash = userData.cash || 0;
+  const host = document.createElement('div'); host.className = 'mg-host';
+  host.innerHTML = `
+    <div class="modal-overlay" data-testid="poker-modal" onclick="if(event.target===this)window.closePoker()">
+      <div class="mg-modal">
+        <div class="mg-title">⛵ YACHT CLUB</div>
+        <div class="mg-sub">VIP High-Card Poker · Bet $${fmtCash(POKER_BET)}</div>
+        <div class="mg-stat-row">
+          <span class="lbl">💰 Cash</span><span class="val" data-testid="poker-cash">$${fmtCash(cash)}</span>
+        </div>
+        <div class="mg-stat-row">
+          <span class="lbl">🎟️ Hands Today</span><span class="val" data-testid="poker-tries">${tries} / ${POKER_DAILY_MAX}</span>
+        </div>
+        <div class="poker-table" id="pokerTable">
+          <div class="poker-side">
+            <div class="poker-side-name">YOU</div>
+            <div id="pokerYou">${_cardHtml(null, true)}</div>
+          </div>
+          <div class="poker-side">
+            <div class="poker-side-name">DEALER</div>
+            <div id="pokerDealer">${_cardHtml(null, true)}</div>
+          </div>
+        </div>
+        <div class="poker-result" id="pokerResult" data-testid="poker-result">DEAL TO PLAY</div>
+        <div class="slot-actions">
+          <button class="btn-secondary" onclick="window.closePoker()" data-testid="poker-close">Leave</button>
+          <button onclick="window.dealPoker()" data-testid="poker-deal"
+            ${(tries <= 0 || cash < POKER_BET) ? 'disabled' : ''}>
+            ${tries <= 0 ? 'Daily Cap Hit' : (cash < POKER_BET ? 'Need $' + fmtCash(POKER_BET - cash) : '🃏 Deal')}
+          </button>
+        </div>
+        <div class="slot-paytable">
+          <b>Rules:</b> Higher card wins (Ace high). Win pays <b>1.9×</b> bet · push returns bet · lose forfeits bet. Daily cap ${POKER_DAILY_MAX} hands.
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(host);
+};
+window.closePoker = function() { _closeMiniGame(); };
+
+let _pokerBusy = false;
+window.dealPoker = async function() {
+  if (_pokerBusy) return;
+  const cash = userData.cash || 0;
+  if (cash < POKER_BET) { toast('Need $' + fmtCash(POKER_BET)); return; }
+  if (getDailyTries('pokerLeft', POKER_DAILY_MAX) <= 0) { toast('Daily hand cap hit'); return; }
+  _pokerBusy = true;
+
+  const youCard = _drawCard();
+  const dealerCard = _drawCard();
+  const youEl = document.getElementById('pokerYou');
+  const deEl  = document.getElementById('pokerDealer');
+  const resEl = document.getElementById('pokerResult');
+  if (youEl) youEl.innerHTML = _cardHtml(youCard, false);
+  if (resEl) { resEl.className = 'poker-result'; resEl.textContent = 'DEALER...'; }
+  await new Promise(r => setTimeout(r, 700));
+  if (deEl) deEl.innerHTML = _cardHtml(dealerCard, false);
+  await new Promise(r => setTimeout(r, 350));
+
+  const okConsume = await consumeDailyTry('pokerLeft', POKER_DAILY_MAX);
+  if (!okConsume) { _pokerBusy = false; toast('Daily cap hit'); return; }
+
+  let net = 0, txt = '', cls = '';
+  if (youCard.value > dealerCard.value) {
+    net = Math.floor(POKER_BET * 1.9) - POKER_BET;
+    cls = 'win';  txt = `WIN  +$${fmtCash(net)}`;
+  } else if (youCard.value < dealerCard.value) {
+    net = -POKER_BET;
+    cls = 'lose'; txt = `LOSE  -$${fmtCash(POKER_BET)}`;
+  } else {
+    net = 0; cls = 'push'; txt = `PUSH (tie) — bet returned`;
+  }
+  const newCash = (userData.cash || 0) + net;
+  await updateDoc(doc(db, 'users', currentUser.uid), { cash: newCash });
+  userData.cash = newCash;
+
+  if (resEl) { resEl.className = 'poker-result ' + cls; resEl.textContent = txt; }
+  const cashEl = document.querySelector('[data-testid="poker-cash"]');
+  if (cashEl) cashEl.textContent = '$' + fmtCash(userData.cash);
+  const triesEl = document.querySelector('[data-testid="poker-tries"]');
+  if (triesEl) triesEl.textContent = `${getDailyTries('pokerLeft', POKER_DAILY_MAX)} / ${POKER_DAILY_MAX}`;
+  const dealBtn = document.querySelector('[data-testid="poker-deal"]');
+  if (dealBtn) {
+    const tries = getDailyTries('pokerLeft', POKER_DAILY_MAX);
+    const c = userData.cash || 0;
+    dealBtn.disabled = (tries <= 0 || c < POKER_BET);
+    dealBtn.textContent = tries <= 0 ? 'Daily Cap Hit' : (c < POKER_BET ? 'Need $' + fmtCash(POKER_BET - c) : '🃏 Deal');
+  }
+  _pokerBusy = false;
+};
+// ===== END MINI-GAMES =====
 
 
 // We ship a kill-switch SW that purges old caches and unregisters itself.
