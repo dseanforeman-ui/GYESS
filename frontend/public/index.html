@@ -337,6 +337,70 @@ input::placeholder{color:var(--text2)}
 .trophy-tile-val{font-family:'Audiowide',sans-serif;font-size:18px;letter-spacing:1.5px;background:linear-gradient(135deg,#ffd700,#00f0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2}
 .trophy-tile-lbl{font-size:9px;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-top:4px}
 
+/* Penthouse — Vice-City sunset home for the equipped character */
+.ph-modal{max-width:560px}
+.ph-scene{position:relative;width:100%;height:340px;border-radius:14px;overflow:hidden;border:2px solid var(--gold);box-shadow:inset 0 0 40px rgba(0,0,0,0.55),0 0 28px rgba(255,0,110,0.4);margin:14px 0;background:#0a0413}
+.ph-sky{position:absolute;inset:0;background:linear-gradient(180deg,#1a0033 0%,#5b0a5e 18%,#c2185b 38%,#ff5e62 58%,#ff9966 78%,#0a0413 100%)}
+.ph-sky::after{content:'';position:absolute;left:55%;top:30%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#ffe66d 0%,#ffb04d 50%,rgba(255,176,77,0) 70%);box-shadow:0 0 50px 15px rgba(255,200,100,0.55)}
+.ph-skyline{position:absolute;left:0;right:0;bottom:36%;height:30%;background:
+  linear-gradient(180deg,transparent 60%,#0a0413 100%),
+  conic-gradient(from 0deg at 50% 100%,#0a0413 0deg);
+  -webkit-mask-image:
+    linear-gradient(90deg,
+      transparent 0%, transparent 4%,
+      #000 4%, #000 9%,  transparent 9%,  transparent 11%,
+      #000 11%, #000 14%, transparent 14%, transparent 16%,
+      #000 16%, #000 22%, transparent 22%, transparent 24%,
+      #000 24%, #000 28%, transparent 28%, transparent 30%,
+      #000 30%, #000 36%, transparent 36%, transparent 39%,
+      #000 39%, #000 44%, transparent 44%, transparent 47%,
+      #000 47%, #000 53%, transparent 53%, transparent 56%,
+      #000 56%, #000 61%, transparent 61%, transparent 63%,
+      #000 63%, #000 68%, transparent 68%, transparent 71%,
+      #000 71%, #000 77%, transparent 77%, transparent 79%,
+      #000 79%, #000 84%, transparent 84%, transparent 86%,
+      #000 86%, #000 92%, transparent 92%, transparent 95%,
+      #000 95%, #000 100%);
+  mask-image:
+    linear-gradient(90deg,
+      transparent 0%, transparent 4%,
+      #000 4%, #000 9%,  transparent 9%,  transparent 11%,
+      #000 11%, #000 14%, transparent 14%, transparent 16%,
+      #000 16%, #000 22%, transparent 22%, transparent 24%,
+      #000 24%, #000 28%, transparent 28%, transparent 30%,
+      #000 30%, #000 36%, transparent 36%, transparent 39%,
+      #000 39%, #000 44%, transparent 44%, transparent 47%,
+      #000 47%, #000 53%, transparent 53%, transparent 56%,
+      #000 56%, #000 61%, transparent 61%, transparent 63%,
+      #000 63%, #000 68%, transparent 68%, transparent 71%,
+      #000 71%, #000 77%, transparent 77%, transparent 79%,
+      #000 79%, #000 84%, transparent 84%, transparent 86%,
+      #000 86%, #000 92%, transparent 92%, transparent 95%,
+      #000 95%, #000 100%);
+  background-color:#1a0033;
+  filter:drop-shadow(0 0 6px rgba(255,0,110,0.4))
+}
+.ph-skyline-back{bottom:42%;height:18%;background-color:#3a0d4a;opacity:0.6;filter:none}
+.ph-window-frame{position:absolute;left:6%;right:6%;top:6%;bottom:36%;border:3px solid rgba(0,240,255,0.5);border-radius:6px;box-shadow:inset 0 0 30px rgba(0,240,255,0.12),0 0 20px rgba(0,240,255,0.25);pointer-events:none}
+.ph-window-frame::before{content:'';position:absolute;top:50%;left:0;right:0;border-top:2px solid rgba(0,240,255,0.35)}
+.ph-window-frame::after{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:2px solid rgba(0,240,255,0.35)}
+.ph-floor{position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(180deg,#1a0b2e 0%,#0a0413 100%);border-top:2px solid var(--gold);box-shadow:0 -6px 16px rgba(255,0,110,0.45)}
+.ph-rug{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:62%;height:10%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,0,110,0.55) 0%,rgba(255,0,110,0.1) 60%,transparent 100%);filter:blur(2px)}
+.ph-palm{position:absolute;bottom:30%;font-size:78px;filter:drop-shadow(0 0 8px rgba(0,0,0,0.7));pointer-events:none;opacity:0.92}
+.ph-palm-l{left:-2%;transform:scaleX(-1) rotate(-6deg)}
+.ph-palm-r{right:-2%;transform:rotate(6deg)}
+.ph-char{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:42%;height:55%;display:flex;align-items:flex-end;justify-content:center;z-index:3}
+.ph-char .char-img{width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.7))}
+.ph-sign{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:'Audiowide',sans-serif;font-size:14px;letter-spacing:6px;background:linear-gradient(135deg,#ff006e,#00f0ff,#ff006e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 8px rgba(255,0,110,0.7));z-index:4;pointer-events:none}
+.ph-name-tag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-family:'Audiowide',sans-serif;font-size:10px;letter-spacing:3px;color:var(--gold2);text-shadow:0 0 8px rgba(0,240,255,0.7);z-index:4;background:rgba(0,0,0,0.55);padding:3px 12px;border-radius:14px;border:1px solid var(--gold2)}
+.ph-flavor{text-align:center;font-size:11px;letter-spacing:1.5px;color:var(--text2);font-style:italic;margin-top:4px;line-height:1.5}
+.ph-locked-wrap{position:relative}
+.ph-locked-wrap .ph-scene{filter:saturate(0.5) brightness(0.55)}
+.ph-locked-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(10,4,19,0.55),rgba(10,4,19,0.85));border-radius:14px;text-align:center;padding:20px;z-index:5}
+.ph-lock-icon{font-size:54px;filter:drop-shadow(0 0 14px rgba(255,0,110,0.7));margin-bottom:8px}
+.ph-lock-title{font-family:'Audiowide',sans-serif;font-size:14px;letter-spacing:3px;color:#fff;text-shadow:0 0 10px rgba(255,0,110,0.7);margin-bottom:8px}
+.ph-lock-sub{font-size:11px;letter-spacing:1px;color:var(--text2);max-width:80%;line-height:1.5}
+
 @media (max-width: 600px){#emergent-badge{display:none !important}}
 </style>
 </head>
@@ -595,6 +659,42 @@ const BUSINESSES = {
     tile: '#5fe3c0',           // mint-teal
     tileAccent: '#a8f0dc',
     desc: 'Locals grab groceries every hour. Earn $160/hr per aisle.'
+  },
+  pizzeria: {
+    name: "Ricci's Pizzeria",
+    icon: '🍕',
+    cost: 60000,
+    incomePerHrPerUnit: 120,
+    unitLabel: 'oven',
+    tile: '#ff5c39',           // tomato-neon
+    tileAccent: '#ffb84d',
+    desc: 'Hand-tossed slices, 24/7. Earn $120/hr per oven.',
+    unlockLevel: 1,
+    offSite: true
+  },
+  barber: {
+    name: 'Chrome & Clippers',
+    icon: '💈',
+    cost: 80000,
+    incomePerHrPerUnit: 150,
+    unitLabel: 'chair',
+    tile: '#ff10f0',           // hot magenta
+    tileAccent: '#00f0ff',     // chrome cyan
+    desc: '80s Miami fades & fresh cuts. Earn $150/hr per chair.',
+    unlockLevel: 2,
+    offSite: true
+  },
+  bar: {
+    name: 'Coral Cocktail Saloon',
+    icon: '🍹',
+    cost: 120000,
+    incomePerHrPerUnit: 220,
+    unitLabel: 'bartender',
+    tile: '#ff6b9d',           // coral pink
+    tileAccent: '#ffd166',     // tropical gold
+    desc: 'Beachfront rum, palms, neon. Earn $220/hr per bartender.',
+    unlockLevel: 3,
+    offSite: true
   },
   casino: {
     name: 'Royal Casino',
@@ -2780,7 +2880,7 @@ const WORLD_POI_STATIC = [
   { id: 'board_dist',name: 'Hall of Fame',   category: 'Districts', icon: '🏆',  gx: 36, gy: 60, screen: 'board' },
 
   // ----- Locked future scenes (level-gated) -----
-  { id: 'penthouse', name: 'Sky Penthouse',  category: 'Locked',    icon: '🏙️', gx: 18, gy: 18, unlockLevel: 3, action: 'trophy' },
+  { id: 'penthouse', name: 'Sky Penthouse',  category: 'Locked',    icon: '🏙️', gx: 18, gy: 18, unlockLevel: 3, action: 'home' },
   { id: 'casino',    name: 'Royal Casino',   category: 'Locked',    icon: '🎰',  gx: 54, gy: 18, unlockLevel: 5, action: 'slots'  },
   { id: 'yacht',     name: 'Yacht Club',     category: 'Locked',    icon: '⛵',  gx: 54, gy: 54, unlockLevel: 7, action: 'poker'  }
 ];
@@ -3112,6 +3212,7 @@ window.fastTravel = function(id) {
   // Mini-game / scene actions
   if (poi.action === 'slots')  { setTimeout(() => window.openSlotsModal(),  120); return; }
   if (poi.action === 'poker')  { setTimeout(() => window.openPokerModal(),  120); return; }
+  if (poi.action === 'home')   { setTimeout(() => window.openPenthouseHome(), 120); return; }
   if (poi.action === 'trophy') { setTimeout(() => window.openTrophyRoom(), 120); return; }
 
   if (poi.screen) {
@@ -3173,56 +3274,110 @@ function _closeMiniGame() {
   document.querySelector('.mg-host')?.remove();
 }
 
-// ----------------- TROPHY ROOM (Sky Penthouse, Lv 3, vanity, no daily cap) -----------------
-window.openTrophyRoom = function() {
-  _closeMiniGame();
-  const lifetime = userData.lifetimeCash || 0;
-  const lvl = getLevel(lifetime);
-  const maxRate = maxIncomePerHour();
-  const curRate = totalIncomePerHour();
-  const npcs = userData.npcs || 0;
-  const cap = effectiveNpcCap();
-  const bizCount = (userData.businesses || []).reduce((s, b) => s + (b.count || 0), 0);
-  const charCount = (userData.characters || []).length;
-  const cash = userData.cash || 0;
-  const created = userData.created_at ? new Date(userData.created_at) : null;
-  const days = created ? Math.max(1, Math.floor((Date.now() - created.getTime()) / 86400000)) : 1;
+// ----------------- PENTHOUSE HOME (Sky Penthouse, Lv 3, premium IAP per-character) -----------------
+// Real-money purchase per-equipped-character. While TEST_PAYMENTS=true the test
+// checkout grants ownership instantly. Each character has their own penthouse
+// (`userData.penthouseOwned = ['chris','sofia',...]`).
+const PENTHOUSE_PRICE = 9.99;
 
-  const tiles = [
-    { icon: '👑',  val: lvl.name.toUpperCase(),       lbl: `LV ${lvl.level} TIER` },
-    { icon: '💰',  val: '$' + fmtCash(lifetime),       lbl: 'LIFETIME CASH'        },
-    { icon: '⚡',  val: '$' + fmtCash(maxRate) + '/H', lbl: 'PEAK $/HR'             },
-    { icon: '📈',  val: '$' + fmtCash(curRate) + '/H', lbl: 'CURRENT $/HR'          },
-    { icon: '🏢',  val: bizCount,                       lbl: 'BUSINESS UNITS'       },
-    { icon: '🧍',  val: `${npcs} / ${cap}`,            lbl: 'NPC / CAP'             },
-    { icon: '🎭',  val: charCount,                       lbl: 'CHARACTERS'           },
-    { icon: '📅',  val: days,                            lbl: 'DAYS PLAYED'          }
-  ];
+function _ownsPenthouse(charKey) {
+  const list = userData?.penthouseOwned || [];
+  return list.includes(charKey);
+}
+
+function _renderPenthouseScene(charKey) {
+  const ch = CHARACTERS[charKey];
+  const charImg = ch ? ch.img : '/char-chris.png';
+  const charName = ch ? ch.name : 'Chris';
+  // Vice-City sunset penthouse: layered gradients + skyline silhouette + palms
+  return `
+    <div class="ph-scene" data-testid="penthouse-scene">
+      <div class="ph-sky"></div>
+      <div class="ph-skyline"></div>
+      <div class="ph-skyline ph-skyline-back"></div>
+      <div class="ph-window-frame"></div>
+      <div class="ph-floor"></div>
+      <div class="ph-palm ph-palm-l">🌴</div>
+      <div class="ph-palm ph-palm-r">🌴</div>
+      <div class="ph-rug"></div>
+      <div class="ph-char">
+        <img class="char-img" src="${charImg}" alt="${escapeHtml(charName)} at home">
+      </div>
+      <div class="ph-sign">PENTHOUSE</div>
+      <div class="ph-name-tag">${escapeHtml(charName.toUpperCase())}'S CRIB</div>
+    </div>`;
+}
+
+window.openTrophyRoom = function() { window.openPenthouseHome(); };  // back-compat alias
+window.openPenthouseHome = function() {
+  _closeMiniGame();
+  const charKey = userData.activeCharacter || 'chris';
+  const ch = CHARACTERS[charKey] || CHARACTERS.chris;
+  const owned = _ownsPenthouse(charKey);
 
   const host = document.createElement('div'); host.className = 'mg-host';
-  host.innerHTML = `
-    <div class="modal-overlay" data-testid="trophy-room-modal" onclick="if(event.target===this)window.closeTrophyRoom()">
-      <div class="mg-modal">
-        <div class="mg-title">🏙️ SKY PENTHOUSE</div>
-        <div class="mg-sub">Trophy Room · Your Empire At A Glance</div>
-        <div class="trophy-grid">
-          ${tiles.map(t => `
-            <div class="trophy-tile">
-              <div class="trophy-tile-icon">${t.icon}</div>
-              <div class="trophy-tile-val">${t.val}</div>
-              <div class="trophy-tile-lbl">${escapeHtml(t.lbl)}</div>
-            </div>`).join('')}
+  if (owned) {
+    host.innerHTML = `
+      <div class="modal-overlay" data-testid="penthouse-modal" onclick="if(event.target===this)window.closePenthouse()">
+        <div class="mg-modal ph-modal">
+          <div class="mg-title">🏙️ SKY PENTHOUSE</div>
+          <div class="mg-sub">${escapeHtml(ch.name)}'s Home · Lv 3 District</div>
+          ${_renderPenthouseScene(charKey)}
+          <div class="ph-flavor" data-testid="penthouse-flavor">
+            <span>🌴</span> Sunset over the strip. ${escapeHtml(ch.name)} kicks back after a long day.
+          </div>
+          <button onclick="window.closePenthouse()" data-testid="penthouse-close" style="margin-top:14px">CLOSE</button>
         </div>
-        <div class="mg-stat-row" style="justify-content:center;margin-top:8px">
-          <span class="lbl">Cash on hand</span>
-          <span class="val" style="margin-left:14px" data-testid="trophy-cash">$${fmtCash(cash)}</span>
+      </div>`;
+  } else {
+    host.innerHTML = `
+      <div class="modal-overlay" data-testid="penthouse-modal" onclick="if(event.target===this)window.closePenthouse()">
+        <div class="mg-modal ph-modal">
+          <div class="mg-title">🏙️ SKY PENTHOUSE</div>
+          <div class="mg-sub">Real-Estate · Premium Unlock Per Character</div>
+          <div class="ph-locked-wrap">
+            ${_renderPenthouseScene(charKey)}
+            <div class="ph-locked-overlay">
+              <div class="ph-lock-icon">🔒</div>
+              <div class="ph-lock-title">${escapeHtml(ch.name.toUpperCase())} HAS NO HOME YET</div>
+              <div class="ph-lock-sub">Buy ${escapeHtml(ch.name)}'s Penthouse to give them a place to crash between hustles.</div>
+            </div>
+          </div>
+          <div class="mg-stat-row" style="justify-content:space-between;margin-top:14px">
+            <span class="lbl">${escapeHtml(ch.name)}'s Penthouse</span>
+            <span class="val" data-testid="penthouse-price">$${PENTHOUSE_PRICE.toFixed(2)}</span>
+          </div>
+          <div class="slot-actions">
+            <button class="btn-secondary" onclick="window.closePenthouse()" data-testid="penthouse-cancel">Maybe Later</button>
+            <button onclick="window.buyPenthouse('${charKey}')" data-testid="penthouse-buy">
+              ${TEST_PAYMENTS ? '⚡ Test Buy $' + PENTHOUSE_PRICE.toFixed(2) : 'Buy $' + PENTHOUSE_PRICE.toFixed(2)}
+            </button>
+          </div>
+          <div class="slot-paytable" style="text-align:center">
+            ${TEST_PAYMENTS ? '⚡ TEST MODE — purchase faked' : 'Real-money IAP · per-character'}<br>
+            One-time unlock per character. Switch character + buy again to unlock more homes.
+          </div>
         </div>
-        <button onclick="window.closeTrophyRoom()" data-testid="trophy-close" style="margin-top:14px">CLOSE</button>
-      </div>
-    </div>`;
+      </div>`;
+  }
   document.body.appendChild(host);
 };
 window.closeTrophyRoom = function() { _closeMiniGame(); };
+window.closePenthouse  = function() { _closeMiniGame(); };
+
+window.buyPenthouse = async (charKey) => {
+  const ch = CHARACTERS[charKey];
+  if (!ch) return;
+  if (!TEST_PAYMENTS) { return startCheckout('penthouse_' + charKey); }
+  const owned = [...(userData.penthouseOwned || [])];
+  if (owned.includes(charKey)) { toast('Already owned'); return; }
+  owned.push(charKey);
+  await updateDoc(doc(db, 'users', currentUser.uid), { penthouseOwned: owned });
+  userData.penthouseOwned = owned;
+  toast(`🏙️ Test Purchase — ${ch.name}'s Penthouse unlocked!`);
+  // Re-open immediately to show the home
+  window.openPenthouseHome();
+};
 
 // ----------------- SLOTS (Royal Casino, Lv 5, daily cap 10) -----------------
 const SLOT_SYMBOLS = ['🍒','🍋','🔔','⭐','7️⃣','💎'];

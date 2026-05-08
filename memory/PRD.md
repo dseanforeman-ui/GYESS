@@ -9,6 +9,18 @@
 - Auth: JWT (HS256) in httpOnly `access_token` cookie, 7-day TTL. Bearer header also accepted.
 - Mongo: db `test_database`, collection `users` (single doc per user, mixes auth + game fields). Unique indexes on `email` and `id`.
 
+## What's been implemented (2026-05-08 · Penthouse + 3 Vice-City businesses)
+- **Sky Penthouse → premium real-money home** (replaces Trophy Room).
+  - Per-character ownership tracked in `userData.penthouseOwned = ['chris','sofia',...]` (mirrors `premiumOwned` pattern).
+  - Lv 3 Map POI unlock; inside, the modal shows either the OWNED scene (active char in Vice-City sunset penthouse: magenta sky, sun behind neon skyline silhouette, palm trees, character image center stage, neon "PENTHOUSE" sign + name tag) OR the BUY CTA dimmed lock overlay at $9.99.
+  - `buyPenthouse(charKey)` mirrors `buyPremiumChar()` — uses `TEST_PAYMENTS=true` test checkout for now; real Stripe/IAP wiring stays at `startCheckout()` (existing backlog).
+  - Per-char re-buy: switch active character → re-open POI → buy that character's home separately.
+- **3 new businesses** (all `offSite: true`, BIZ shop only — no iso-world rendering needed):
+  - 🍕 **Ricci's Pizzeria** — $60K, $120/hr/oven, unlock Lv 1
+  - 💈 **Chrome & Clippers** (barbershop) — $80K, $150/hr/chair, unlock Lv 2
+  - 🍹 **Coral Cocktail Saloon** (beachfront bar) — $120K, $220/hr/bartender, unlock Lv 3
+  - All obey the same NPC-gated income formula as gym/juice/hotel/grocery/casino. Total business catalog: 8 types.
+
 ## What's been implemented (2026-05-08 · Mini-games)
 - **Royal Casino** (Lv 5 POI + 5th business in BIZ shop): owning slot machines pays passive $/hr like other businesses ($600/hr/unit, NPC-gated). `BUSINESSES.casino` has `unlockLevel: 5` + `offSite: true` (no iso-world rendering, lives at the casino district). Visiting via Map opens **Live Slots** mini-game (3 reels, 6 symbols, daily cap 10 spins, $1K bet, 7-7-7 = 50× payout, ~7% house edge).
 - **Sky Penthouse** (Lv 3 POI): **Trophy Room** modal — 8 stat tiles (tier, lifetime cash, peak $/hr, current $/hr, business units, NPC/cap, characters, days played) + cash on hand. Pure vanity, no daily cap.
